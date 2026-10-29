@@ -34,25 +34,25 @@ data class ChallengeStage(
             ChallengeStage(
                 id = 1,
                 name = "Mèo con chăm học",
-                roundsRange = 1..8,
+                roundsRange = 1..6,
                 basicRatio = 70,
                 advancedRatio = 30,
-                description = "70% Kiến thức cơ bản SGK + 30% Nâng cao nhẹ",
+                description = "70% Cơ bản SGK + 30% Nâng cao nhẹ",
                 badgeIconName = "pets"
             ),
             ChallengeStage(
                 id = 2,
                 name = "Khám phá thế giới",
-                roundsRange = 9..12,
+                roundsRange = 7..12,
                 basicRatio = 70,
                 advancedRatio = 30,
-                description = "70% Cơ bản SGK + 30% Nâng cao tổng hợp",
+                description = "70% Cơ bản SGK + 30% Nâng cao",
                 badgeIconName = "explore"
             ),
             ChallengeStage(
                 id = 3,
                 name = "Bay tới ngân hà",
-                roundsRange = 13..16,
+                roundsRange = 13..15,
                 basicRatio = 50,
                 advancedRatio = 50,
                 description = "50% Cơ bản + 50% Nâng cao tư duy logic",
@@ -61,10 +61,10 @@ data class ChallengeStage(
             ChallengeStage(
                 id = 4,
                 name = "Chinh phục đỉnh cao",
-                roundsRange = 17..20,
+                roundsRange = 16..18,
                 basicRatio = 30,
                 advancedRatio = 70,
-                description = "30% Cơ bản + 70% Nâng cao chuyên sâu",
+                description = "30% Cơ bản + 70% Nâng cao tư duy chuyên sâu",
                 badgeIconName = "emoji_events"
             )
         )

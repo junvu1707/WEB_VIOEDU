@@ -229,20 +229,13 @@ fun HomeScreen(
 
                         Spacer(modifier = Modifier.width(12.dp))
 
-                        // Center Title & Subtitle
+                        // Center Title
                         Column(modifier = Modifier.weight(1f)) {
                             Text(
                                 text = "Ôn Luyện Vio",
-                                fontSize = 18.sp,
+                                fontSize = 23.sp,
                                 fontWeight = FontWeight.Black,
                                 color = Color(0xFF991B1B)
-                            )
-
-                            Text(
-                                text = "Lớp 1 - Lớp 9",
-                                fontSize = 16.sp,
-                                fontWeight = FontWeight.Black,
-                                color = Color(0xFF15803D)
                             )
 
                             Spacer(modifier = Modifier.height(4.dp))
@@ -265,21 +258,21 @@ fun HomeScreen(
 
                         Spacer(modifier = Modifier.width(6.dp))
 
-                        // Right Buttons: Huy Hiệu, Tài Khoản & Tủ Đồ
-                        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                            // Button 1: Huy Hiệu
+                        // Right Buttons: Tủ Đồ & Tài Khoản
+                        Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                            // Button 1: Tủ Đồ
                             Box(
                                 modifier = Modifier
                                     .clip(RoundedCornerShape(12.dp))
                                     .background(Color(0xFFFEF3C7))
                                     .border(1.5.dp, Color(0xFFF59E0B), RoundedCornerShape(12.dp))
-                                    .clickable { showBadgesModal = true }
-                                    .padding(horizontal = 8.dp, vertical = 4.dp)
+                                    .clickable { showWardrobeModal = true }
+                                    .padding(horizontal = 10.dp, vertical = 5.dp)
                             ) {
                                 Row(verticalAlignment = Alignment.CenterVertically) {
-                                    Text("🏆", fontSize = 11.sp)
-                                    Spacer(modifier = Modifier.width(3.dp))
-                                    Text("Huy Hiệu", fontSize = 10.sp, fontWeight = FontWeight.ExtraBold, color = Color(0xFF78350F))
+                                    Text("✨", fontSize = 11.sp)
+                                    Spacer(modifier = Modifier.width(4.dp))
+                                    Text("Tủ Đồ", fontSize = 11.sp, fontWeight = FontWeight.ExtraBold, color = Color(0xFF78350F))
                                 }
                             }
 
@@ -290,28 +283,12 @@ fun HomeScreen(
                                     .background(Color.White)
                                     .border(1.5.dp, Color(0xFFFDE047), RoundedCornerShape(12.dp))
                                     .clickable { showAccountModal = true }
-                                    .padding(horizontal = 8.dp, vertical = 4.dp)
+                                    .padding(horizontal = 10.dp, vertical = 5.dp)
                             ) {
                                 Row(verticalAlignment = Alignment.CenterVertically) {
                                     Icon(Icons.Default.Person, contentDescription = null, tint = Color(0xFF0284C7), modifier = Modifier.size(13.dp))
-                                    Spacer(modifier = Modifier.width(3.dp))
-                                    Text("Tài Khoản", fontSize = 10.sp, fontWeight = FontWeight.ExtraBold, color = Color(0xFF0F172A))
-                                }
-                            }
-
-                            // Button 3: Tủ Đồ
-                            Box(
-                                modifier = Modifier
-                                    .clip(RoundedCornerShape(12.dp))
-                                    .background(Color(0xFFFEF9C3))
-                                    .border(1.5.dp, Color(0xFFFDE047), RoundedCornerShape(12.dp))
-                                    .clickable { showWardrobeModal = true }
-                                    .padding(horizontal = 8.dp, vertical = 4.dp)
-                            ) {
-                                Row(verticalAlignment = Alignment.CenterVertically) {
-                                    Text("🎭", fontSize = 11.sp)
-                                    Spacer(modifier = Modifier.width(3.dp))
-                                    Text("Tủ Đồ", fontSize = 10.sp, fontWeight = FontWeight.ExtraBold, color = Color(0xFF0F172A))
+                                    Spacer(modifier = Modifier.width(4.dp))
+                                    Text("Tài Khoản", fontSize = 11.sp, fontWeight = FontWeight.ExtraBold, color = Color(0xFF0F172A))
                                 }
                             }
                         }
@@ -468,9 +445,9 @@ fun HomeScreen(
                 }
             }
 
-            // SECTION: HỆ THỐNG 20 THỬ THÁCH (CHIA THEO 4 CHẶNG)
+            // SECTION: HỆ THỐNG 18 THỬ THÁCH (CHIA THEO 4 CHẶNG)
             Text(
-                text = "📌 Hệ Thống 20 Thử Thách (4 Chặng)",
+                text = "📌 Hệ Thống 18 Thử Thách (4 Chặng)",
                 fontSize = 15.sp,
                 fontWeight = FontWeight.ExtraBold,
                 color = Color(0xFF991B1B)
@@ -518,49 +495,35 @@ fun HomeScreen(
                         }
                     }
 
-                    // Grid of Rounds in this stage
+                    // Grid of Rounds in this stage (3 rounds per row)
                     val roundsList = stage.roundsRange.toList()
-                    val rowCount = (roundsList.size + 1) / 2
+                    val itemsPerRow = 3
+                    val rowCount = (roundsList.size + itemsPerRow - 1) / itemsPerRow
                     for (row in 0 until rowCount) {
-                        val idx1 = row * 2
-                        val idx2 = row * 2 + 1
-                        val r1 = roundsList[idx1]
-
                         Row(
                             modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.spacedBy(8.dp)
+                            horizontalArrangement = Arrangement.spacedBy(6.dp)
                         ) {
-                            RoundCardItem(
-                                round = r1,
-                                isUnlocked = r1 <= userProfile.unlockedRound || r1 <= 3,
-                                isFree = r1 <= 3,
-                                modifier = Modifier.weight(1f),
-                                onClick = {
-                                    if (r1 <= 3 || userProfile.vipTier != VipTier.FREE) {
-                                        onStartExamClick(selectedGrade, selectedSubjects.toList(), r1)
-                                    } else {
-                                        showAdDialogForRound = r1
-                                    }
-                                }
-                            )
-
-                            if (idx2 < roundsList.size) {
-                                val r2 = roundsList[idx2]
-                                RoundCardItem(
-                                    round = r2,
-                                    isUnlocked = r2 <= userProfile.unlockedRound || r2 <= 3,
-                                    isFree = r2 <= 3,
-                                    modifier = Modifier.weight(1f),
-                                    onClick = {
-                                        if (r2 <= 3 || userProfile.vipTier != VipTier.FREE) {
-                                            onStartExamClick(selectedGrade, selectedSubjects.toList(), r2)
-                                        } else {
-                                            showAdDialogForRound = r2
+                            for (col in 0 until itemsPerRow) {
+                                val idx = row * itemsPerRow + col
+                                if (idx < roundsList.size) {
+                                    val r = roundsList[idx]
+                                    RoundCardItem(
+                                        round = r,
+                                        isUnlocked = r <= userProfile.unlockedRound || r <= 3,
+                                        isFree = r <= 3,
+                                        modifier = Modifier.weight(1f),
+                                        onClick = {
+                                            if (r <= 3 || userProfile.vipTier != VipTier.FREE) {
+                                                onStartExamClick(selectedGrade, selectedSubjects.toList(), r)
+                                            } else {
+                                                showAdDialogForRound = r
+                                            }
                                         }
-                                    }
-                                )
-                            } else {
-                                Spacer(modifier = Modifier.weight(1f))
+                                    )
+                                } else {
+                                    Spacer(modifier = Modifier.weight(1f))
+                                }
                             }
                         }
                     }

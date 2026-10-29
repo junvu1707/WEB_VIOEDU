@@ -44,7 +44,7 @@ fun ChallengeMapScreen(
                 Icon(Icons.Default.ArrowBack, contentDescription = "Quay lại")
             }
             Text(
-                text = "Bản Đồ 20 Vòng Thử Thách",
+                text = "Bản Đồ 18 Vòng Thử Thách",
                 fontSize = 20.sp,
                 fontWeight = FontWeight.Bold,
                 modifier = Modifier.padding(start = 8.dp)
@@ -96,45 +96,59 @@ fun ChallengeMapScreen(
 
                         Spacer(modifier = Modifier.height(14.dp))
 
-                        // Grid of rounds inside this stage
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.spacedBy(8.dp)
-                        ) {
-                            stage.roundsRange.forEach { roundNum ->
-                                val isUnlocked = roundNum <= userProfile.unlockedRound
+                        // Grid of rounds inside this stage (3 per row)
+                        val roundsList = stage.roundsRange.toList()
+                        val itemsPerRow = 3
+                        val rowCount = (roundsList.size + itemsPerRow - 1) / itemsPerRow
 
-                                Card(
-                                    modifier = Modifier
-                                        .weight(1f)
-                                        .clickable(enabled = isUnlocked) { onSelectRound(roundNum) },
-                                    shape = RoundedCornerShape(10.dp),
-                                    colors = CardDefaults.cardColors(
-                                        containerColor = if (isUnlocked) EmeraldGreen.copy(alpha = 0.15f) else Color(0xFFF1F5F9)
-                                    ),
-                                    border = BorderStroke(1.dp, if (isUnlocked) EmeraldGreen else BorderLight)
+                        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                            for (row in 0 until rowCount) {
+                                Row(
+                                    modifier = Modifier.fillMaxWidth(),
+                                    horizontalArrangement = Arrangement.spacedBy(8.dp)
                                 ) {
-                                    Column(
-                                        modifier = Modifier
-                                            .fillMaxWidth()
-                                            .padding(vertical = 12.dp),
-                                        horizontalAlignment = Alignment.CenterHorizontally
-                                    ) {
-                                        Text(
-                                            text = "Vòng $roundNum",
-                                            fontWeight = FontWeight.Bold,
-                                            fontSize = 12.sp,
-                                            color = if (isUnlocked) TextPrimary else TextSecondary
-                                        )
+                                    for (col in 0 until itemsPerRow) {
+                                        val idx = row * itemsPerRow + col
+                                        if (idx < roundsList.size) {
+                                            val roundNum = roundsList[idx]
+                                            val isUnlocked = roundNum <= userProfile.unlockedRound
 
-                                        Spacer(modifier = Modifier.height(4.dp))
+                                            Card(
+                                                modifier = Modifier
+                                                    .weight(1f)
+                                                    .clickable(enabled = isUnlocked) { onSelectRound(roundNum) },
+                                                shape = RoundedCornerShape(10.dp),
+                                                colors = CardDefaults.cardColors(
+                                                    containerColor = if (isUnlocked) EmeraldGreen.copy(alpha = 0.15f) else Color(0xFFF1F5F9)
+                                                ),
+                                                border = BorderStroke(1.dp, if (isUnlocked) EmeraldGreen else BorderLight)
+                                            ) {
+                                                Column(
+                                                    modifier = Modifier
+                                                        .fillMaxWidth()
+                                                        .padding(vertical = 12.dp),
+                                                    horizontalAlignment = Alignment.CenterHorizontally
+                                                ) {
+                                                    Text(
+                                                        text = "Vòng $roundNum",
+                                                        fontWeight = FontWeight.Bold,
+                                                        fontSize = 12.sp,
+                                                        color = if (isUnlocked) TextPrimary else TextSecondary
+                                                    )
 
-                                        Icon(
-                                            imageVector = if (isUnlocked) Icons.Default.Star else Icons.Default.Lock,
-                                            contentDescription = null,
-                                            tint = if (isUnlocked) AmberGold else TextSecondary,
-                                            modifier = Modifier.size(16.dp)
-                                        )
+                                                    Spacer(modifier = Modifier.height(4.dp))
+
+                                                    Icon(
+                                                        imageVector = if (isUnlocked) Icons.Default.Star else Icons.Default.Lock,
+                                                        contentDescription = null,
+                                                        tint = if (isUnlocked) AmberGold else TextSecondary,
+                                                        modifier = Modifier.size(16.dp)
+                                                    )
+                                                }
+                                            }
+                                        } else {
+                                            Spacer(modifier = Modifier.weight(1f))
+                                        }
                                     }
                                 }
                             }
