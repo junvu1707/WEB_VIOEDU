@@ -290,7 +290,7 @@ fun ResultScreen(
                 )
 
                 Text(
-                    text = "Chúc mừng thí sinh ${userProfile.studentName} đã hoàn thành Vòng thi!",
+                    text = "Chúc mừng thí sinh ${userProfile.studentName} đã hoàn thành Chặng thi!",
                     fontSize = 12.sp,
                     color = Color(0xFF475569)
                 )

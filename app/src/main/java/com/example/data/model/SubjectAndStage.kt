@@ -27,7 +27,8 @@ data class ChallengeStage(
     val basicRatio: Int,
     val advancedRatio: Int,
     val description: String,
-    val badgeIconName: String
+    val badgeIconName: String,
+    val emojiIcon: String = "🐱"
 ) {
     companion object {
         val ALL_STAGES = listOf(
@@ -38,7 +39,8 @@ data class ChallengeStage(
                 basicRatio = 70,
                 advancedRatio = 30,
                 description = "70% Cơ bản SGK + 30% Nâng cao nhẹ",
-                badgeIconName = "pets"
+                badgeIconName = "pets",
+                emojiIcon = "🐱"
             ),
             ChallengeStage(
                 id = 2,
@@ -47,7 +49,8 @@ data class ChallengeStage(
                 basicRatio = 70,
                 advancedRatio = 30,
                 description = "70% Cơ bản SGK + 30% Nâng cao",
-                badgeIconName = "explore"
+                badgeIconName = "explore",
+                emojiIcon = "🌍"
             ),
             ChallengeStage(
                 id = 3,
@@ -56,7 +59,8 @@ data class ChallengeStage(
                 basicRatio = 50,
                 advancedRatio = 50,
                 description = "50% Cơ bản + 50% Nâng cao tư duy logic",
-                badgeIconName = "rocket_launch"
+                badgeIconName = "rocket_launch",
+                emojiIcon = "🚀"
             ),
             ChallengeStage(
                 id = 4,
@@ -65,7 +69,8 @@ data class ChallengeStage(
                 basicRatio = 30,
                 advancedRatio = 70,
                 description = "30% Cơ bản + 70% Nâng cao tư duy chuyên sâu",
-                badgeIconName = "emoji_events"
+                badgeIconName = "emoji_events",
+                emojiIcon = "🏆"
             )
         )
 

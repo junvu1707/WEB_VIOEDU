@@ -81,7 +81,7 @@ fun ChallengeMapScreen(
 
                             Column {
                                 Text(
-                                    text = "Chặng ${stage.id}: ${stage.name}",
+                                    text = stage.name,
                                     fontWeight = FontWeight.Bold,
                                     fontSize = 16.sp,
                                     color = TextPrimary
@@ -130,7 +130,14 @@ fun ChallengeMapScreen(
                                                     horizontalAlignment = Alignment.CenterHorizontally
                                                 ) {
                                                     Text(
-                                                        text = "Vòng $roundNum",
+                                                        text = stage.emojiIcon,
+                                                        fontSize = 18.sp
+                                                    )
+
+                                                    Spacer(modifier = Modifier.height(2.dp))
+
+                                                    Text(
+                                                        text = "Chặng $roundNum",
                                                         fontWeight = FontWeight.Bold,
                                                         fontSize = 12.sp,
                                                         color = if (isUnlocked) TextPrimary else TextSecondary

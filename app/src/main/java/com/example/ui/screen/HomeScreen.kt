@@ -325,8 +325,8 @@ fun HomeScreen(
                                 modifier = Modifier
                                     .weight(1f)
                                     .clip(RoundedCornerShape(10.dp))
-                                    .background(if (isSelected) Color(0xFFDC2626) else Color(0xFFFEF9C3))
-                                    .border(1.dp, if (isSelected) Color(0xFF991B1B) else Color(0xFFFDE047), RoundedCornerShape(10.dp))
+                                    .background(if (isSelected) Color(0xFFDC2626) else Color(0xFFE0F2FE))
+                                    .border(1.dp, if (isSelected) Color(0xFF991B1B) else Color(0xFF38BDF8), RoundedCornerShape(10.dp))
                                     .clickable {
                                         selectedGrade = g
                                         onGradeSelected(g)
@@ -338,7 +338,7 @@ fun HomeScreen(
                                     text = "Lớp $g",
                                     fontSize = 11.sp,
                                     fontWeight = FontWeight.Bold,
-                                    color = if (isSelected) Color.White else Color(0xFF1E293B)
+                                    color = if (isSelected) Color.White else Color(0xFF0369A1)
                                 )
                             }
                         }
@@ -365,8 +365,8 @@ fun HomeScreen(
                                 modifier = Modifier
                                     .weight(1f)
                                     .clip(RoundedCornerShape(10.dp))
-                                    .background(if (isSelected) Color(0xFFDC2626) else Color(0xFFFEF9C3))
-                                    .border(1.dp, if (isSelected) Color(0xFF991B1B) else Color(0xFFFDE047), RoundedCornerShape(10.dp))
+                                    .background(if (isSelected) Color(0xFFDC2626) else Color(0xFFE0F2FE))
+                                    .border(1.dp, if (isSelected) Color(0xFF991B1B) else Color(0xFF38BDF8), RoundedCornerShape(10.dp))
                                     .clickable {
                                         selectedGrade = g
                                         onGradeSelected(g)
@@ -378,7 +378,7 @@ fun HomeScreen(
                                     text = "Lớp $g",
                                     fontSize = 11.sp,
                                     fontWeight = FontWeight.Bold,
-                                    color = if (isSelected) Color.White else Color(0xFF1E293B)
+                                    color = if (isSelected) Color.White else Color(0xFF0369A1)
                                 )
                             }
                         }
@@ -386,7 +386,7 @@ fun HomeScreen(
 
                     Spacer(modifier = Modifier.height(12.dp))
 
-                    // MULTI-SUBJECT SELECTION BUTTONS (Yellow unselected, Orange/Green/Blue selected)
+                    // MULTI-SUBJECT SELECTION BUTTONS
                     Text(
                         text = "📚 CHỌN MÔN THI (Bấm chọn nhiều môn cùng lúc):",
                         fontSize = 12.sp,
@@ -416,11 +416,11 @@ fun HomeScreen(
                                     .weight(1f)
                                     .clip(RoundedCornerShape(12.dp))
                                     .background(
-                                        if (isChecked) selectedBgColor else Color(0xFFFEF9C3) // Vàng nhạt khi chưa chọn
+                                        if (isChecked) selectedBgColor else Color(0xFFE0F2FE)
                                     )
                                     .border(
                                         width = if (isChecked) 2.dp else 1.dp,
-                                        color = if (isChecked) selectedBgColor else Color(0xFFFDE047),
+                                        color = if (isChecked) selectedBgColor else Color(0xFF38BDF8),
                                         shape = RoundedCornerShape(12.dp)
                                     )
                                     .clickable {
@@ -437,7 +437,7 @@ fun HomeScreen(
                                     text = subj.name,
                                     fontSize = 11.sp,
                                     fontWeight = FontWeight.ExtraBold,
-                                    color = if (isChecked) Color.White else Color(0xFF78350F)
+                                    color = if (isChecked) Color.White else Color(0xFF0369A1)
                                 )
                             }
                         }
@@ -454,6 +454,11 @@ fun HomeScreen(
             )
 
             ChallengeStage.ALL_STAGES.forEach { stage ->
+                val stageBg = Color(0xFFE0F2FE) // Unify to light sky blue
+                val stageBorder = Color(0xFF38BDF8)
+                val stageCircleBg = Color(0xFF0284C7)
+                val stageTextColor = Color(0xFF075985)
+
                 Column(
                     modifier = Modifier.fillMaxWidth(),
                     verticalArrangement = Arrangement.spacedBy(6.dp)
@@ -463,16 +468,16 @@ fun HomeScreen(
                         modifier = Modifier
                             .fillMaxWidth()
                             .clip(RoundedCornerShape(10.dp))
-                            .background(Color(0xFFFEF3C7))
-                            .border(1.dp, Color(0xFFFDE047), RoundedCornerShape(10.dp))
-                            .padding(horizontal = 10.dp, vertical = 6.dp),
+                            .background(stageBg)
+                            .border(1.dp, stageBorder, RoundedCornerShape(10.dp))
+                            .padding(horizontal = 10.dp, vertical = 8.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Box(
                             modifier = Modifier
                                 .size(24.dp)
                                 .clip(CircleShape)
-                                .background(Color(0xFFDC2626)),
+                                .background(stageCircleBg),
                             contentAlignment = Alignment.Center
                         ) {
                             Text("${stage.id}", fontSize = 11.sp, fontWeight = FontWeight.ExtraBold, color = Color.White)
@@ -480,19 +485,12 @@ fun HomeScreen(
 
                         Spacer(modifier = Modifier.width(8.dp))
 
-                        Column {
-                            Text(
-                                text = "Chặng ${stage.id}: \"${stage.name}\" (Vòng ${stage.roundsRange.first}–${stage.roundsRange.last})",
-                                fontSize = 12.sp,
-                                fontWeight = FontWeight.Bold,
-                                color = Color(0xFF78350F)
-                            )
-                            Text(
-                                text = stage.description,
-                                fontSize = 10.sp,
-                                color = Color(0xFFB45309)
-                            )
-                        }
+                        Text(
+                            text = stage.name,
+                            fontSize = 13.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = stageTextColor
+                        )
                     }
 
                     // Grid of Rounds in this stage (3 rounds per row)
@@ -580,8 +578,8 @@ fun HomeScreen(
     showAdDialogForRound?.let { roundNum ->
         AlertDialog(
             onDismissRequest = { showAdDialogForRound = null },
-            title = { Text("Xem Quảng Cáo Để Thi Vòng $roundNum") },
-            text = { Text("Từ Vòng 4 trở đi, bạn có thể xem 1 đoạn quảng cáo video ngắn để mở khóa thi miễn phí Vòng $roundNum!") },
+            title = { Text("Xem Quảng Cáo Để Thi Chặng $roundNum") },
+            text = { Text("Từ Chặng 4 trở đi, bạn có thể xem 1 đoạn quảng cáo video ngắn để mở khóa thi miễn phí Chặng $roundNum!") },
             confirmButton = {
                 Button(
                     onClick = {
@@ -613,6 +611,8 @@ private fun RoundCardItem(
     modifier: Modifier = Modifier,
     onClick: () -> Unit
 ) {
+    val stage = ChallengeStage.getStageForRound(round)
+
     Card(
         modifier = modifier
             .clip(RoundedCornerShape(14.dp))
@@ -638,39 +638,24 @@ private fun RoundCardItem(
                     .padding(horizontal = 8.dp, vertical = 2.dp)
             ) {
                 Text(
-                    text = if (isFree) "Khám Phá ✨" else if (isUnlocked) "Đã Mở 🔓" else "Khóa 🔒",
+                    text = if (isFree) "Khám Phá ✨" else if (isUnlocked) "Đã Mở 🔓" else "Mở Khóa 🔓",
                     fontSize = 10.sp,
                     fontWeight = FontWeight.Bold,
                     color = Color.White
                 )
             }
 
-            Spacer(modifier = Modifier.height(2.dp))
+            Spacer(modifier = Modifier.height(4.dp))
 
-            Text("📜", fontSize = 20.sp)
-
-            Spacer(modifier = Modifier.height(2.dp))
-
-            Text(
-                text = "Vòng $round",
-                fontSize = 14.sp,
-                fontWeight = FontWeight.ExtraBold,
-                color = Color(0xFF1E293B)
-            )
-
-            Text(
-                text = "Tự luyện • Minigame",
-                fontSize = 10.sp,
-                color = Color(0xFF64748B)
-            )
+            Text(stage.emojiIcon, fontSize = 24.sp)
 
             Spacer(modifier = Modifier.height(4.dp))
 
             Text(
-                text = if (isUnlocked || isFree) "Vào Thi >" else "Xem QC >",
-                fontSize = 11.sp,
-                fontWeight = FontWeight.Bold,
-                color = if (isUnlocked || isFree) Color(0xFFB45309) else Color(0xFF64748B)
+                text = "Chặng $round",
+                fontSize = 14.sp,
+                fontWeight = FontWeight.ExtraBold,
+                color = Color(0xFF1E293B)
             )
         }
     }

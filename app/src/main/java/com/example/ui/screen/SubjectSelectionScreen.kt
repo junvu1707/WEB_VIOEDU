@@ -247,7 +247,7 @@ fun SubjectSelectionScreen(
 
                 val stage = ChallengeStage.getStageForRound(selectedRound)
                 Text(
-                    text = "Vòng thi: Vòng $selectedRound (${stage.name})",
+                    text = "Chặng thi: Chặng $selectedRound (${stage.name})",
                     fontSize = 12.sp,
                     fontWeight = FontWeight.Bold,
                     color = TextPrimary
