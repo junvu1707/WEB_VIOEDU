@@ -208,6 +208,10 @@ class ExamViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
+    fun updateStudentName(name: String) {
+        preferencesRepo.updateStudentName(name)
+    }
+
     fun selectGrade(grade: Int) {
         preferencesRepo.updateGrade(grade)
     }

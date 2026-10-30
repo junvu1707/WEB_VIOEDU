@@ -38,8 +38,12 @@ fun HomeScreen(
     onStartExamClick: (grade: Int, subjects: List<String>, round: Int) -> Unit,
     onVipStoreClick: () -> Unit,
     onSelectAvatar: (String) -> Unit,
+    onEquipHair: (String) -> Unit = {},
+    onEquipClothes: (String) -> Unit = {},
+    onEquipAccessory: (String) -> Unit = {},
     onBuyAvatarWithStars: (String, Int) -> Unit,
-    onToggleSound: () -> Unit
+    onToggleSound: () -> Unit,
+    onUpdateStudentName: (String) -> Unit = {}
 ) {
     var selectedGrade by remember { mutableStateOf(userProfile.selectedGrade) }
     var selectedSubjects by remember { mutableStateOf(mutableSetOf("toan", "tv", "tta", "ta")) }
@@ -79,56 +83,75 @@ fun HomeScreen(
                     verticalAlignment = Alignment.CenterVertically,
                     modifier = Modifier.clickable { showAccountModal = true }
                 ) {
-                    Box(
-                        modifier = Modifier
-                            .size(38.dp)
-                            .clip(CircleShape)
-                            .background(Color(0xFFFEF08A))
-                            .border(2.dp, Color(0xFFEAB308), CircleShape),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Text(activeAvatar.emojiIcon, fontSize = 22.sp)
-                    }
+                    com.example.ui.components.CompositeAvatarView(
+                        userProfile = userProfile,
+                        sizeDp = 38,
+                        fontSizeSp = 22
+                    )
 
                     Spacer(modifier = Modifier.width(8.dp))
 
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(6.dp)
+                    // 2-LINE BANNER BESIDE CHIBI AVATAR
+                    Column(
+                        verticalArrangement = Arrangement.Center
                     ) {
-                        Text(
-                            text = if (userProfile.studentName.length > 8) "A" else userProfile.studentName,
-                            fontSize = 15.sp,
-                            fontWeight = FontWeight.ExtraBold,
-                            color = Color.White
-                        )
-                        Icon(Icons.Default.Edit, contentDescription = null, tint = Color.White, modifier = Modifier.size(14.dp))
-
-                        Box(
-                            modifier = Modifier
-                                .clip(RoundedCornerShape(12.dp))
-                                .background(Color(0xFF78350F)) // Brown grade pill
-                                .padding(horizontal = 8.dp, vertical = 3.dp)
+                        // Dòng 1: Tên tài khoản hoặc tên nhân vật Chibi
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(4.dp)
                         ) {
-                            Text("Lớp $selectedGrade", fontSize = 11.sp, fontWeight = FontWeight.Bold, color = Color.White)
-                        }
-
-                        Box(
-                            modifier = Modifier
-                                .clip(RoundedCornerShape(12.dp))
-                                .background(Color(0xFF15803D)) // Green status pill matching screenshot
-                                .padding(horizontal = 8.dp, vertical = 3.dp)
-                        ) {
+                            val displayName = userProfile.studentName.ifBlank { activeAvatar.name }
                             Text(
-                                text = when (userProfile.vipTier) {
-                                    VipTier.VIP_LEVEL_2 -> "VIP 2"
-                                    VipTier.VIP_LEVEL_1 -> "VIP 1"
-                                    VipTier.FREE -> "Thường"
-                                },
-                                fontSize = 11.sp,
-                                fontWeight = FontWeight.Bold,
+                                text = displayName,
+                                fontSize = 14.sp,
+                                fontWeight = FontWeight.ExtraBold,
                                 color = Color.White
                             )
+                            Icon(
+                                imageVector = Icons.Default.Edit,
+                                contentDescription = "Đổi tên/ID",
+                                tint = Color(0xFFFEF08A),
+                                modifier = Modifier.size(13.dp)
+                            )
+                        }
+
+                        Spacer(modifier = Modifier.height(2.dp))
+
+                        // Dòng 2: Lớp, loại tài khoản
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(4.dp)
+                        ) {
+                            Box(
+                                modifier = Modifier
+                                    .clip(RoundedCornerShape(8.dp))
+                                    .background(Color(0xFF78350F))
+                                    .padding(horizontal = 6.dp, vertical = 2.dp)
+                            ) {
+                                Text("Lớp $selectedGrade", fontSize = 10.sp, fontWeight = FontWeight.Bold, color = Color.White)
+                            }
+
+                            val tierText = if (userProfile.isAdmin) "Admin VIP ⚡" else when (userProfile.vipTier) {
+                                VipTier.SIEU_VIP -> "SIÊU VIP 👑"
+                                VipTier.VIP_LEVEL_2 -> "VIP 2"
+                                VipTier.VIP_LEVEL_1 -> "VIP 1"
+                                VipTier.FREE -> "Thường"
+                            }
+                            val tierBg = if (userProfile.isAdmin) Color(0xFF2563EB) else Color(0xFF15803D)
+
+                            Box(
+                                modifier = Modifier
+                                    .clip(RoundedCornerShape(8.dp))
+                                    .background(tierBg)
+                                    .padding(horizontal = 6.dp, vertical = 2.dp)
+                            ) {
+                                Text(
+                                    text = tierText,
+                                    fontSize = 10.sp,
+                                    fontWeight = FontWeight.Bold,
+                                    color = Color.White
+                                )
+                            }
                         }
                     }
                 }
@@ -213,19 +236,11 @@ fun HomeScreen(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         // Left Circular Logo Badge
-                        Box(
-                            modifier = Modifier
-                                .size(76.dp)
-                                .clip(CircleShape)
-                                .background(Color(0xFFFEF9C3))
-                                .border(3.dp, Color(0xFFFDE047), CircleShape),
-                            contentAlignment = Alignment.Center
-                        ) {
-                            Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                                Text("👦🏻👧🏻", fontSize = 26.sp)
-                                Text("📖📜", fontSize = 14.sp)
-                            }
-                        }
+                        com.example.ui.components.CompositeAvatarView(
+                            userProfile = userProfile,
+                            sizeDp = 76,
+                            fontSizeSp = 42
+                        )
 
                         Spacer(modifier = Modifier.width(12.dp))
 
@@ -445,9 +460,9 @@ fun HomeScreen(
                 }
             }
 
-            // SECTION: HỆ THỐNG 18 THỬ THÁCH (CHIA THEO 4 CHẶNG)
+            // SECTION: HỆ THỐNG 18 THỬ THÁCH
             Text(
-                text = "📌 Hệ Thống 18 Thử Thách (4 Chặng)",
+                text = "📌 Hệ Thống 18 Thử Thách",
                 fontSize = 15.sp,
                 fontWeight = FontWeight.ExtraBold,
                 color = Color(0xFF991B1B)
@@ -506,13 +521,16 @@ fun HomeScreen(
                                 val idx = row * itemsPerRow + col
                                 if (idx < roundsList.size) {
                                     val r = roundsList[idx]
+                                    val isUnlocked = userProfile.isAdmin || r <= userProfile.unlockedRound || r <= 3
+                                    val isFree = r <= 3 || userProfile.isAdmin
+
                                     RoundCardItem(
                                         round = r,
-                                        isUnlocked = r <= userProfile.unlockedRound || r <= 3,
-                                        isFree = r <= 3,
+                                        isUnlocked = isUnlocked,
+                                        isFree = isFree,
                                         modifier = Modifier.weight(1f),
                                         onClick = {
-                                            if (r <= 3 || userProfile.vipTier != VipTier.FREE) {
+                                            if (r <= 3 || userProfile.vipTier != VipTier.FREE || userProfile.isAdmin) {
                                                 onStartExamClick(selectedGrade, selectedSubjects.toList(), r)
                                             } else {
                                                 showAdDialogForRound = r
@@ -546,7 +564,8 @@ fun HomeScreen(
                 showAccountModal = false
                 showBadgesModal = true
             },
-            onToggleSound = onToggleSound
+            onToggleSound = onToggleSound,
+            onUpdateStudentName = onUpdateStudentName
         )
     }
 
@@ -559,6 +578,9 @@ fun HomeScreen(
                 onSelectAvatar(id)
                 showWardrobeModal = false
             },
+            onEquipHair = onEquipHair,
+            onEquipClothes = onEquipClothes,
+            onEquipAccessory = onEquipAccessory,
             onBuyAvatarWithStars = { id, stars ->
                 onBuyAvatarWithStars(id, stars)
             },
@@ -574,35 +596,122 @@ fun HomeScreen(
         )
     }
 
-    // Watch Ad to Unlock Round Dialog
+    // Watch Ad to Unlock Round Dialog (Matching Screenshot 3)
     showAdDialogForRound?.let { roundNum ->
-        AlertDialog(
-            onDismissRequest = { showAdDialogForRound = null },
-            title = { Text("Xem Quảng Cáo Để Thi Chặng $roundNum") },
-            text = { Text("Từ Chặng 4 trở đi, bạn có thể xem 1 đoạn quảng cáo video ngắn để mở khóa thi miễn phí Chặng $roundNum!") },
-            confirmButton = {
-                Button(
-                    onClick = {
-                        showAdDialogForRound = null
-                        onStartExamClick(selectedGrade, selectedSubjects.toList(), roundNum)
-                    },
-                    colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF10B981))
+        androidx.compose.ui.window.Dialog(
+            onDismissRequest = { showAdDialogForRound = null }
+        ) {
+            Surface(
+                shape = RoundedCornerShape(22.dp),
+                color = Color.White,
+                border = BorderStroke(3.dp, Color(0xFFF59E0B)),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 16.dp)
+            ) {
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(20.dp)
                 ) {
-                    Icon(Icons.Default.PlayCircleFilled, contentDescription = null)
-                    Spacer(modifier = Modifier.width(4.dp))
-                    Text("Xem Quảng Cáo & Thi Ngay")
-                }
-            },
-            dismissButton = {
-                TextButton(onClick = { showAdDialogForRound = null }) {
-                    Text("Đóng")
+                    // Top Right Close Button
+                    IconButton(
+                        onClick = { showAdDialogForRound = null },
+                        modifier = Modifier
+                            .align(Alignment.TopEnd)
+                            .size(28.dp)
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.Close,
+                            contentDescription = "Đóng",
+                            tint = Color(0xFF94A3B8)
+                        )
+                    }
+
+                    Column(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalAlignment = Alignment.CenterHorizontally
+                    ) {
+                        // Ticket Icon in Yellow Container
+                        Box(
+                            modifier = Modifier
+                                .size(68.dp)
+                                .clip(RoundedCornerShape(18.dp))
+                                .background(Color(0xFFFEF9C3))
+                                .border(1.5.dp, Color(0xFFFDE047), RoundedCornerShape(18.dp)),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Text("🎟️", fontSize = 32.sp)
+                        }
+
+                        Spacer(modifier = Modifier.height(14.dp))
+
+                        Text(
+                            text = "Mở 1 Lượt Thi Vòng $roundNum",
+                            fontSize = 19.sp,
+                            fontWeight = FontWeight.Black,
+                            color = Color(0xFF991B1B)
+                        )
+
+                        Spacer(modifier = Modifier.height(20.dp))
+
+                        // Green Button: Xem Video
+                        Button(
+                            onClick = {
+                                showAdDialogForRound = null
+                                onStartExamClick(selectedGrade, selectedSubjects.toList(), roundNum)
+                            },
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .height(48.dp),
+                            shape = RoundedCornerShape(14.dp),
+                            colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF10B981))
+                        ) {
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                Text("🎬", fontSize = 16.sp)
+                                Spacer(modifier = Modifier.width(6.dp))
+                                Text(
+                                    text = "Xem Video (Nhận 1 Lượt Thi)",
+                                    fontSize = 14.sp,
+                                    fontWeight = FontWeight.Bold,
+                                    color = Color.White
+                                )
+                            }
+                        }
+
+                        Spacer(modifier = Modifier.height(10.dp))
+
+                        // Orange/Gold Button: Nâng Cấp VIP
+                        Button(
+                            onClick = {
+                                showAdDialogForRound = null
+                                onVipStoreClick()
+                            },
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .height(48.dp),
+                            shape = RoundedCornerShape(14.dp),
+                            colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFF59E0B))
+                        ) {
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                Text("👑", fontSize = 16.sp)
+                                Spacer(modifier = Modifier.width(6.dp))
+                                Text(
+                                    text = "Nâng Cấp VIP (Mở 18 Vòng Trọn Đời)",
+                                    fontSize = 13.5.sp,
+                                    fontWeight = FontWeight.ExtraBold,
+                                    color = Color.White
+                                )
+                            }
+                        }
+                    }
                 }
             }
-        )
+        }
     }
 }
 
-// COMPACT VERTICAL ROUND CARD ITEM
+// COMPACT SQUARE ROUND CARD ITEM (Matching Screenshot 20261030_065923)
 @Composable
 private fun RoundCardItem(
     round: Int,
@@ -613,50 +722,123 @@ private fun RoundCardItem(
 ) {
     val stage = ChallengeStage.getStageForRound(round)
 
-    Card(
+    Box(
         modifier = modifier
-            .clip(RoundedCornerShape(14.dp))
-            .clickable { onClick() },
-        colors = CardDefaults.cardColors(
-            containerColor = if (isUnlocked) Color.White else Color(0xFFF8FAFC)
-        ),
-        border = BorderStroke(
-            width = 1.5.dp,
-            color = if (isUnlocked) Color(0xFFFDE047) else Color(0xFFCBD5E1)
-        )
+            .padding(top = 8.dp)
     ) {
-        Column(
+        Card(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 8.dp, vertical = 6.dp),
-            horizontalAlignment = Alignment.CenterHorizontally
+                .aspectRatio(1f)
+                .clip(RoundedCornerShape(16.dp))
+                .clickable { onClick() },
+            colors = CardDefaults.cardColors(
+                containerColor = if (isUnlocked) Color.White else Color(0xFFFAFAFA)
+            ),
+            border = BorderStroke(
+                width = 1.5.dp,
+                color = if (isUnlocked) Color(0xFF4ADE80) else Color(0xFF86EFAC)
+            )
         ) {
-            Box(
+            Column(
                 modifier = Modifier
-                    .clip(RoundedCornerShape(8.dp))
-                    .background(if (isFree) Color(0xFF10B981) else if (isUnlocked) Color(0xFFF59E0B) else Color(0xFF64748B))
-                    .padding(horizontal = 8.dp, vertical = 2.dp)
+                    .fillMaxSize()
+                    .padding(vertical = 10.dp, horizontal = 4.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.SpaceBetween
+            ) {
+                Spacer(modifier = Modifier.height(2.dp))
+
+                // Center Icon (Stage themed icon / emoji)
+                Box(
+                    modifier = Modifier
+                        .size(38.dp)
+                        .clip(CircleShape)
+                        .background(Color(0xFFFEF3C7))
+                        .border(1.dp, Color(0xFFFDE68A), CircleShape),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Text(
+                        text = stage.emojiIcon,
+                        fontSize = 20.sp
+                    )
+                }
+
+                // Title & Subtitle
+                Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                    Text(
+                        text = "Chặng $round",
+                        fontSize = 11.5.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = Color(0xFF1E293B)
+                    )
+
+                    val shortName = when (stage.id) {
+                        1 -> "Mèo Con"
+                        2 -> "Khu Vườn"
+                        3 -> "Ngân Hà"
+                        4 -> "Đỉnh Cao"
+                        else -> "Thử Thách"
+                    }
+                    Text(
+                        text = "$shortName • 30 câu",
+                        fontSize = 8.5.sp,
+                        fontWeight = FontWeight.Medium,
+                        color = Color(0xFF64748B)
+                    )
+                }
+
+                // Bottom Button ("Khám Phá" if unlocked, "Mở Khóa >" if locked)
+                Box(
+                    modifier = Modifier
+                        .height(24.dp)
+                        .aspectRatio(2.4f)
+                        .clip(RoundedCornerShape(12.dp))
+                        .background(if (isUnlocked) Color(0xFFF59E0B) else Color(0xFFE2E8F0))
+                        .border(
+                            width = if (isUnlocked) 0.dp else 1.dp,
+                            color = if (isUnlocked) Color.Transparent else Color(0xFFCBD5E1),
+                            shape = RoundedCornerShape(12.dp)
+                        ),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Text(
+                        text = if (isUnlocked) "Khám Phá" else "Mở Khóa >",
+                        fontSize = 8.5.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = if (isUnlocked) Color.White else Color(0xFF0284C7)
+                    )
+                }
+            }
+        }
+
+        // Floating Top Badge
+        Box(
+            modifier = Modifier
+                .align(Alignment.TopCenter)
+                .offset(y = (-7).dp)
+                .height(24.dp)
+                .aspectRatio(2.4f)
+                .clip(RoundedCornerShape(12.dp))
+                .background(if (isUnlocked) Color(0xFF10B981) else Color(0xFF94A3B8)),
+            contentAlignment = Alignment.Center
+        ) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(3.dp)
             ) {
                 Text(
-                    text = if (isFree) "Khám Phá ✨" else if (isUnlocked) "Đã Mở 🔓" else "Mở Khóa 🔓",
-                    fontSize = 10.sp,
-                    fontWeight = FontWeight.Bold,
+                    text = if (isUnlocked) "Đã Mở" else "Khóa",
+                    fontSize = 8.5.sp,
+                    fontWeight = FontWeight.ExtraBold,
+                    color = Color.White
+                )
+                Text(
+                    text = if (isUnlocked) "✔" else "🔒",
+                    fontSize = 8.sp,
                     color = Color.White
                 )
             }
-
-            Spacer(modifier = Modifier.height(4.dp))
-
-            Text(stage.emojiIcon, fontSize = 24.sp)
-
-            Spacer(modifier = Modifier.height(4.dp))
-
-            Text(
-                text = "Chặng $round",
-                fontSize = 14.sp,
-                fontWeight = FontWeight.ExtraBold,
-                color = Color(0xFF1E293B)
-            )
         }
     }
 }

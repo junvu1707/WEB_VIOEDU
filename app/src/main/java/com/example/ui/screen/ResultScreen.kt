@@ -39,6 +39,9 @@ fun ResultScreen(
     onSelectOtherExamClick: () -> Unit,
     onWatchAdRewardClick: () -> Unit,
     onSelectAvatar: (String) -> Unit,
+    onEquipHair: (String) -> Unit = {},
+    onEquipClothes: (String) -> Unit = {},
+    onEquipAccessory: (String) -> Unit = {},
     onBuyAvatarWithStars: (String, Int) -> Unit
 ) {
     var showDetailedReview by remember { mutableStateOf(false) }
@@ -92,16 +95,11 @@ fun ResultScreen(
                     verticalAlignment = Alignment.CenterVertically,
                     modifier = Modifier.clickable { showWardrobeModal = true }
                 ) {
-                    Box(
-                        modifier = Modifier
-                            .size(38.dp)
-                            .clip(CircleShape)
-                            .background(Color.White)
-                            .border(2.dp, Color(0xFFFDE047), CircleShape),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Text(activeAvatar.emojiIcon, fontSize = 22.sp)
-                    }
+                    com.example.ui.components.CompositeAvatarView(
+                        userProfile = userProfile,
+                        sizeDp = 38,
+                        fontSizeSp = 22
+                    )
 
                     Spacer(modifier = Modifier.width(8.dp))
 
@@ -290,7 +288,7 @@ fun ResultScreen(
                 )
 
                 Text(
-                    text = "Chúc mừng thí sinh ${userProfile.studentName} đã hoàn thành Chặng thi!",
+                    text = "Chúc mừng thí sinh ${userProfile.studentName} đã hoàn thành Thử thách!",
                     fontSize = 12.sp,
                     color = Color(0xFF475569)
                 )
@@ -498,6 +496,9 @@ fun ResultScreen(
                 onSelectAvatar(id)
                 showWardrobeModal = false
             },
+            onEquipHair = onEquipHair,
+            onEquipClothes = onEquipClothes,
+            onEquipAccessory = onEquipAccessory,
             onBuyAvatarWithStars = { id, stars ->
                 onBuyAvatarWithStars(id, stars)
             },

@@ -7,10 +7,10 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.*
+import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.Movie
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -22,24 +22,26 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.data.model.ChibiAvatarItem
 import com.example.data.model.UserProfile
-import com.example.ui.theme.*
 
 @Composable
 fun ChibiWardrobeModal(
     userProfile: UserProfile,
     onDismiss: () -> Unit,
     onSelectAvatar: (String) -> Unit,
-    onBuyAvatarWithStars: (String, Int) -> Unit,
-    onWatchAdForStars: () -> Unit
+    onEquipHair: (String) -> Unit = {},
+    onEquipClothes: (String) -> Unit = {},
+    onEquipAccessory: (String) -> Unit = {},
+    onBuyAvatarWithStars: (String, Int) -> Unit = { _, _ -> },
+    onWatchAdForStars: () -> Unit = {}
 ) {
-    var selectedCategory by remember { mutableStateOf("Set Mẫu") }
+    var selectedCategory by remember { mutableStateOf("Hình Mẫu") }
 
-    val categories = listOf("✨ Set Mẫu", "👓 Kính Mắt", "👗 Quần Áo", "🎀 Phụ Kiện")
+    val categories = listOf("✨ Hình Mẫu", "💇 Kiểu Tóc", "👘 Quần Áo", "🎀 Phụ Kiện")
 
     val currentItems = when (selectedCategory) {
-        "👓 Kính Mắt" -> ChibiAvatarItem.GLASSES_ITEMS
-        "👗 Quần Áo" -> ChibiAvatarItem.CLOTHES_ITEMS
-        "🎀 Phụ Kiện" -> ChibiAvatarItem.ACCESSORY_ITEMS
+        "Kiểu Tóc", "💇 Kiểu Tóc" -> ChibiAvatarItem.HAIR_ITEMS
+        "Quần Áo", "👘 Quần Áo" -> ChibiAvatarItem.CLOTHES_ITEMS
+        "Phụ Kiện", "🎀 Phụ Kiện" -> ChibiAvatarItem.ACCESSORY_ITEMS
         else -> ChibiAvatarItem.SAMPLE_AVATARS
     }
 
@@ -51,7 +53,7 @@ fun ChibiWardrobeModal(
             .fillMaxSize()
             .padding(12.dp),
         shape = RoundedCornerShape(24.dp),
-        color = Color(0xFFFEFCE8), // Warm cream background matching Image 3
+        color = Color(0xFFFEFCE8), // Warm cream background matching Screenshots 1-4
         border = BorderStroke(3.dp, Color(0xFFEAB308))
     ) {
         Column(
@@ -68,7 +70,7 @@ fun ChibiWardrobeModal(
                 Box(
                     modifier = Modifier
                         .clip(RoundedCornerShape(20.dp))
-                        .background(Color(0xFFDC2626)) // Red header
+                        .background(Color(0xFFDC2626)) // Red header badge
                         .padding(horizontal = 14.dp, vertical = 6.dp)
                 ) {
                     Text(
@@ -109,7 +111,7 @@ fun ChibiWardrobeModal(
 
             Spacer(modifier = Modifier.height(12.dp))
 
-            // Current Equipped Chibi Avatar Card
+            // Current Active Avatar Card Preview (Dynamically updates when glasses, clothes, accessories change)
             Card(
                 modifier = Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(16.dp),
@@ -122,22 +124,17 @@ fun ChibiWardrobeModal(
                         .padding(12.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Box(
-                        modifier = Modifier
-                            .size(72.dp)
-                            .clip(CircleShape)
-                            .background(Color.White)
-                            .border(3.dp, Color(0xFFEAB308), CircleShape),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Text(activeAvatar.emojiIcon, fontSize = 42.sp)
-                    }
+                    CompositeAvatarView(
+                        userProfile = userProfile,
+                        sizeDp = 140,
+                        fontSizeSp = 78
+                    )
 
                     Spacer(modifier = Modifier.width(14.dp))
 
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
-                            text = activeAvatar.name,
+                            text = userProfile.studentName.ifBlank { activeAvatar.name },
                             fontWeight = FontWeight.ExtraBold,
                             fontSize = 16.sp,
                             color = Color(0xFF1E293B)
@@ -160,21 +157,22 @@ fun ChibiWardrobeModal(
 
             Spacer(modifier = Modifier.height(12.dp))
 
-            // Category Tab Buttons Row
+            // Category Tab Buttons Row (Matching Reference Screenshots)
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(6.dp)
             ) {
                 categories.forEach { cat ->
-                    val rawName = cat.replace(Regex("[^a-zA-Z0-9 Á-ỹ]"), "").trim()
-                    val isSelected = selectedCategory.contains(rawName)
+                    val isSelected = selectedCategory == cat || selectedCategory.contains(cat.replace(Regex("[^a-zA-Z0-9 Á-ỹ]"), "").trim())
 
                     Box(
                         modifier = Modifier
                             .weight(1f)
                             .clip(RoundedCornerShape(12.dp))
                             .background(if (isSelected) Color(0xFFDC2626) else Color(0xFFE0F2FE))
-                            .clickable { selectedCategory = rawName }
+                            .clickable {
+                                selectedCategory = cat.replace(Regex("[^a-zA-Z0-9 Á-ỹ]"), "").trim()
+                            }
                             .padding(vertical = 8.dp),
                         contentAlignment = Alignment.Center
                     ) {
@@ -190,22 +188,28 @@ fun ChibiWardrobeModal(
 
             Spacer(modifier = Modifier.height(12.dp))
 
-            // Avatar & Accessory List
+            // Items List
             LazyColumn(
                 modifier = Modifier.weight(1f),
                 verticalArrangement = Arrangement.spacedBy(10.dp)
             ) {
                 items(currentItems) { item ->
-                    val isSelected = userProfile.currentAvatarId == item.id
-                    val isUnlocked = userProfile.unlockedAvatarIds.contains(item.id) || item.priceStars == 0
+                    val isEquipped = when (item.category) {
+                        "Kiểu Tóc" -> userProfile.equippedHairId == item.id
+                        "Quần Áo" -> userProfile.equippedClothesId == item.id
+                        "Phụ Kiện" -> userProfile.equippedAccessoryId == item.id
+                        else -> userProfile.currentAvatarId == item.id
+                    }
+
+                    val isUnlocked = userProfile.isAdmin || userProfile.unlockedAvatarIds.contains(item.id) || item.priceStars == 0
 
                     Card(
                         modifier = Modifier.fillMaxWidth(),
                         shape = RoundedCornerShape(14.dp),
                         colors = CardDefaults.cardColors(containerColor = Color.White),
                         border = BorderStroke(
-                            width = if (isSelected) 2.dp else 1.dp,
-                            color = if (isSelected) Color(0xFFDC2626) else Color(0xFFFDE047)
+                            width = if (isEquipped) 2.dp else 1.dp,
+                            color = if (isEquipped) Color(0xFFDC2626) else Color(0xFFFDE047)
                         )
                     ) {
                         Row(
@@ -243,7 +247,7 @@ fun ChibiWardrobeModal(
 
                             Spacer(modifier = Modifier.width(8.dp))
 
-                            if (isSelected) {
+                            if (isEquipped) {
                                 Button(
                                     onClick = {},
                                     enabled = false,
@@ -251,25 +255,53 @@ fun ChibiWardrobeModal(
                                     contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp),
                                     shape = RoundedCornerShape(12.dp)
                                 ) {
-                                    Text("Đang chọn ✓", fontSize = 11.sp, fontWeight = FontWeight.Bold, color = Color.White)
+                                    Text(
+                                        text = if (item.category == "Hình Mẫu") "Đang chọn ✓" else "Đang dùng ✓",
+                                        fontSize = 11.sp,
+                                        fontWeight = FontWeight.Bold,
+                                        color = Color.White
+                                    )
                                 }
                             } else if (isUnlocked) {
                                 Button(
-                                    onClick = { onSelectAvatar(item.id) },
+                                    onClick = {
+                                        when (item.category) {
+                                            "Kiểu Tóc" -> onEquipHair(item.id)
+                                            "Quần Áo" -> onEquipClothes(item.id)
+                                            "Phụ Kiện" -> onEquipAccessory(item.id)
+                                            else -> onSelectAvatar(item.id)
+                                        }
+                                    },
                                     colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF10B981)),
                                     contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp),
                                     shape = RoundedCornerShape(12.dp)
                                 ) {
-                                    Text("Chọn avatar", fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                                    Text(
+                                        text = if (item.category == "Hình Mẫu") "Chọn avatar" else "Mặc ngay",
+                                        fontSize = 11.sp,
+                                        fontWeight = FontWeight.Bold,
+                                        color = Color.White
+                                    )
                                 }
                             } else {
-                                Button(
-                                    onClick = { onBuyAvatarWithStars(item.id, item.priceStars) },
-                                    colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFF59E0B)),
-                                    contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp),
-                                    shape = RoundedCornerShape(12.dp)
-                                ) {
-                                    Text("Mua ${item.priceStars} ⭐", fontSize = 11.sp, fontWeight = FontWeight.Bold, color = Color.White)
+                                Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                                    Button(
+                                        onClick = {
+                                            if (onBuyAvatarWithStars(item.id, item.priceStars) == Unit) {
+                                                when (item.category) {
+                                                    "Kiểu Tóc" -> onEquipHair(item.id)
+                                                    "Quần Áo" -> onEquipClothes(item.id)
+                                                    "Phụ Kiện" -> onEquipAccessory(item.id)
+                                                    else -> onSelectAvatar(item.id)
+                                                }
+                                            }
+                                        },
+                                        colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFF59E0B)),
+                                        contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp),
+                                        shape = RoundedCornerShape(12.dp)
+                                    ) {
+                                        Text("Đổi ${item.priceStars} ⭐", fontSize = 10.5.sp, fontWeight = FontWeight.Bold, color = Color.White)
+                                    }
                                 }
                             }
                         }
@@ -277,15 +309,25 @@ fun ChibiWardrobeModal(
                 }
             }
 
-            Spacer(modifier = Modifier.height(10.dp))
+            Spacer(modifier = Modifier.height(6.dp))
+
+            Text(
+                text = "Hoàn thành vòng thi để nhận thêm Sao!",
+                fontSize = 11.sp,
+                fontWeight = FontWeight.Medium,
+                color = Color(0xFF64748B),
+                modifier = Modifier.align(Alignment.CenterHorizontally)
+            )
+
+            Spacer(modifier = Modifier.height(6.dp))
 
             // Footer Close Button
             Button(
                 onClick = onDismiss,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(48.dp),
-                colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFCBD5E1)),
+                    .height(44.dp),
+                colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFE2E8F0)),
                 shape = RoundedCornerShape(12.dp)
             ) {
                 Text("Đóng Tủ Đồ", fontWeight = FontWeight.Bold, color = Color(0xFF334155))

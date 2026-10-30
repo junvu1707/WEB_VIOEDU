@@ -86,7 +86,7 @@ fun ExamScreen(
                         Text("🏛️", fontSize = 16.sp)
                         Spacer(modifier = Modifier.width(6.dp))
                         Text(
-                            text = "Lớp ${currentQuestion.grade}  Chặng ${stage.id}",
+                            text = "Lớp ${currentQuestion.grade}  Thử thách ${stage.id}",
                             fontSize = 15.sp,
                             fontWeight = FontWeight.Bold,
                             color = Color.White
@@ -392,7 +392,7 @@ fun ExamScreen(
         AlertDialog(
             onDismissRequest = { showExitDialog = false },
             title = { Text("Thoát Bài Thi?") },
-            text = { Text("Bạn có chắc muốn dừng bài thi Chặng này không?") },
+            text = { Text("Bạn có chắc muốn dừng bài thi Thử thách này không?") },
             confirmButton = {
                 TextButton(onClick = {
                     showExitDialog = false

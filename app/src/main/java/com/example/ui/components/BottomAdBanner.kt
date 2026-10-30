@@ -22,12 +22,12 @@ fun BottomAdBanner(
     userProfile: UserProfile,
     modifier: Modifier = Modifier
 ) {
-    if (userProfile.vipTier == VipTier.VIP_LEVEL_2) {
-        // VIP 2 users have ads disabled
+    if (userProfile.vipTier == VipTier.VIP_LEVEL_2 || userProfile.vipTier == VipTier.SIEU_VIP || userProfile.isAdmin) {
+        // VIP users have ads disabled
         Surface(
             modifier = modifier
                 .fillMaxWidth()
-                .height(44.dp),
+                .height(40.dp),
             color = Color(0xFFFEF3C7)
         ) {
             Box(
@@ -35,7 +35,7 @@ fun BottomAdBanner(
                 contentAlignment = Alignment.Center
             ) {
                 Text(
-                    text = "👑 Tài Khoản VIP 2: Đã Tắt Hoàn Toàn Quảng Cáo",
+                    text = "👑 Tài Khoản VIP: Đã Tắt Hoàn Toàn Quảng Cáo",
                     fontSize = 11.sp,
                     fontWeight = FontWeight.Bold,
                     color = Color(0xFFB45309)

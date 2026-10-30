@@ -29,8 +29,12 @@ fun AccountInfoModal(
     onVipStoreClick: () -> Unit,
     onWardrobeClick: () -> Unit,
     onBadgesClick: () -> Unit = {},
-    onToggleSound: () -> Unit
+    onToggleSound: () -> Unit,
+    onUpdateStudentName: (String) -> Unit = {}
 ) {
+    var showEditNameDialog by remember { mutableStateOf(false) }
+    var inputName by remember { mutableStateOf(userProfile.studentName) }
+
     val activeAvatar = ChibiAvatarItem.SAMPLE_AVATARS.find { it.id == userProfile.currentAvatarId }
         ?: ChibiAvatarItem.SAMPLE_AVATARS.first()
 
@@ -85,28 +89,31 @@ fun AccountInfoModal(
                         .padding(16.dp),
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
-                    Box(
-                        modifier = Modifier
-                            .size(72.dp)
-                            .clip(CircleShape)
-                            .background(Color(0xFFFEF08A))
-                            .border(3.dp, Color(0xFFEAB308), CircleShape)
-                            .clickable { onWardrobeClick() },
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Text(activeAvatar.emojiIcon, fontSize = 42.sp)
-                    }
+                    CompositeAvatarView(
+                        userProfile = userProfile,
+                        modifier = Modifier.clickable { onWardrobeClick() },
+                        sizeDp = 72,
+                        fontSizeSp = 42
+                    )
 
                     Spacer(modifier = Modifier.height(8.dp))
 
-                    Text(
-                        text = userProfile.studentName,
-                        fontSize = 18.sp,
-                        fontWeight = FontWeight.ExtraBold,
-                        color = Color(0xFF0F172A)
-                    )
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.Center,
+                        modifier = Modifier.clickable { showEditNameDialog = true }
+                    ) {
+                        Text(
+                            text = userProfile.studentName,
+                            fontSize = 18.sp,
+                            fontWeight = FontWeight.ExtraBold,
+                            color = Color(0xFF0F172A)
+                        )
+                        Spacer(modifier = Modifier.width(6.dp))
+                        Icon(Icons.Default.Edit, contentDescription = "Đổi ID / Tên", tint = Color(0xFF0284C7), modifier = Modifier.size(16.dp))
+                    }
 
-                    Spacer(modifier = Modifier.height(4.dp))
+                    Spacer(modifier = Modifier.height(6.dp))
 
                     Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                         Box(
@@ -118,18 +125,22 @@ fun AccountInfoModal(
                             Text("Đang học: Lớp ${userProfile.selectedGrade}", fontSize = 11.sp, fontWeight = FontWeight.Bold, color = Color.White)
                         }
 
+                        val statusBg = if (userProfile.isAdmin) Color(0xFF2563EB) else Color(0xFF10B981)
+                        val statusText = if (userProfile.isAdmin) "ADMIN VIP ⚡" else when (userProfile.vipTier) {
+                            VipTier.SIEU_VIP -> "SIÊU VIP TOÀN DIỆN 👑"
+                            VipTier.VIP_LEVEL_2 -> "VIP 2 TRỌN ĐỜI"
+                            VipTier.VIP_LEVEL_1 -> "VIP 1 (HỌC KỲ)"
+                            VipTier.FREE -> "Tài Khoản Thường"
+                        }
+
                         Box(
                             modifier = Modifier
                                 .clip(RoundedCornerShape(8.dp))
-                                .background(Color(0xFF10B981))
+                                .background(statusBg)
                                 .padding(horizontal = 10.dp, vertical = 4.dp)
                         ) {
                             Text(
-                                text = when (userProfile.vipTier) {
-                                    VipTier.VIP_LEVEL_2 -> "VIP 2 TOÀN DIỆN"
-                                    VipTier.VIP_LEVEL_1 -> "VIP 1 (1 CẤP)"
-                                    VipTier.FREE -> "Tài Khoản Thường"
-                                },
+                                text = statusText,
                                 fontSize = 11.sp,
                                 fontWeight = FontWeight.Bold,
                                 color = Color.White
@@ -137,6 +148,42 @@ fun AccountInfoModal(
                         }
                     }
                 }
+            }
+
+            if (showEditNameDialog) {
+                AlertDialog(
+                    onDismissRequest = { showEditNameDialog = false },
+                    title = { Text("Đổi Tên Tài Khoản / ID", fontWeight = FontWeight.Bold) },
+                    text = {
+                        Column {
+                            Text("Nhập tên học sinh hoặc ID Admin (testapp / uyenlp1310) để kích hoạt toàn bộ quyền Admin:", fontSize = 13.sp)
+                            Spacer(modifier = Modifier.height(10.dp))
+                            OutlinedTextField(
+                                value = inputName,
+                                onValueChange = { inputName = it },
+                                singleLine = true,
+                                label = { Text("Tên tài khoản / ID") },
+                                modifier = Modifier.fillMaxWidth()
+                            )
+                        }
+                    },
+                    confirmButton = {
+                        Button(
+                            onClick = {
+                                onUpdateStudentName(inputName.trim())
+                                showEditNameDialog = false
+                            },
+                            colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF0284C7))
+                        ) {
+                            Text("Lưu Tên / ID")
+                        }
+                    },
+                    dismissButton = {
+                        TextButton(onClick = { showEditNameDialog = false }) {
+                            Text("Hủy")
+                        }
+                    }
+                )
             }
 
             Spacer(modifier = Modifier.height(16.dp))

@@ -79,8 +79,12 @@ fun AppNavigation(
             },
             onVipStoreClick = { currentRoute = ScreenRoute.VIP_STORE },
             onSelectAvatar = { avatarId -> viewModel.preferencesRepo.selectAvatar(avatarId) },
+            onEquipHair = { id -> viewModel.preferencesRepo.equipHair(id) },
+            onEquipClothes = { id -> viewModel.preferencesRepo.equipClothes(id) },
+            onEquipAccessory = { id -> viewModel.preferencesRepo.equipAccessory(id) },
             onBuyAvatarWithStars = { avatarId, stars -> viewModel.preferencesRepo.unlockAvatarWithStars(avatarId, stars) },
-            onToggleSound = { viewModel.preferencesRepo.toggleSound() }
+            onToggleSound = { viewModel.preferencesRepo.toggleSound() },
+            onUpdateStudentName = { name -> viewModel.updateStudentName(name) }
         )
 
         ScreenRoute.SUBJECT_SELECTION -> SubjectSelectionScreen(
@@ -152,6 +156,9 @@ fun AppNavigation(
                         viewModel.preferencesRepo.addRewards(30, 30)
                     },
                     onSelectAvatar = { avatarId -> viewModel.preferencesRepo.selectAvatar(avatarId) },
+                    onEquipHair = { id -> viewModel.preferencesRepo.equipHair(id) },
+                    onEquipClothes = { id -> viewModel.preferencesRepo.equipClothes(id) },
+                    onEquipAccessory = { id -> viewModel.preferencesRepo.equipAccessory(id) },
                     onBuyAvatarWithStars = { avatarId, stars -> viewModel.preferencesRepo.unlockAvatarWithStars(avatarId, stars) }
                 )
             } else {
