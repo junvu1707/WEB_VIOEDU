@@ -80,20 +80,28 @@ fun HomeScreen(
             ) {
                 // User Avatar, Name & Badges
                 Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    modifier = Modifier.clickable { showAccountModal = true }
+                    verticalAlignment = Alignment.CenterVertically
                 ) {
-                    com.example.ui.components.CompositeAvatarView(
-                        userProfile = userProfile,
-                        sizeDp = 38,
-                        fontSizeSp = 22
-                    )
+                    Box(
+                        modifier = Modifier
+                            .clip(CircleShape)
+                            .clickable { showWardrobeModal = true }
+                    ) {
+                        com.example.ui.components.CompositeAvatarView(
+                            userProfile = userProfile,
+                            sizeDp = 38,
+                            fontSizeSp = 22
+                        )
+                    }
 
                     Spacer(modifier = Modifier.width(8.dp))
 
                     // 2-LINE BANNER BESIDE CHIBI AVATAR
                     Column(
-                        verticalArrangement = Arrangement.Center
+                        verticalArrangement = Arrangement.Center,
+                        modifier = Modifier
+                            .clickable { showAccountModal = true }
+                            .padding(4.dp)
                     ) {
                         // Dòng 1: Tên tài khoản hoặc tên nhân vật Chibi
                         Row(
@@ -235,12 +243,20 @@ fun HomeScreen(
                         modifier = Modifier.fillMaxWidth(),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        // Left Circular Logo Badge
-                        com.example.ui.components.CompositeAvatarView(
-                            userProfile = userProfile,
-                            sizeDp = 76,
-                            fontSizeSp = 42
-                        )
+                        // Left Circular App Logo Badge
+                        Box(
+                            modifier = Modifier
+                                .size(76.dp)
+                                .clip(CircleShape)
+                                .border(2.dp, Color(0xFFF59E0B), CircleShape)
+                        ) {
+                            androidx.compose.foundation.Image(
+                                painter = androidx.compose.ui.res.painterResource(id = com.example.R.drawable.app_logo),
+                                contentDescription = "Logo App",
+                                modifier = Modifier.fillMaxSize(),
+                                contentScale = androidx.compose.ui.layout.ContentScale.Crop
+                            )
+                        }
 
                         Spacer(modifier = Modifier.width(12.dp))
 
