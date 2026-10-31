@@ -44,6 +44,7 @@ fun ChibiWardrobeModal(
         when (selectedGenderFilter) {
             "Bé Gái" -> allItems.filter { it.category == "Bé Gái" }
             "Bé Trai" -> allItems.filter { it.category == "Bé Trai" }
+            "Thú cưng" -> allItems.filter { it.category == "Thú cưng" }
             else -> allItems
         }
     }
@@ -167,17 +168,18 @@ fun ChibiWardrobeModal(
 
             Spacer(modifier = Modifier.height(10.dp))
 
-            // Gender Filter Tabs (Không hiện tổng số lượng)
+            // Gender / Category Filter Tabs
             Row(
                 modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
+                horizontalArrangement = Arrangement.spacedBy(6.dp)
             ) {
-                val filters = listOf("Tất cả", "Bé Gái", "Bé Trai")
+                val filters = listOf("Tất cả", "Bé Gái", "Bé Trai", "Thú cưng")
                 filters.forEach { filter ->
                     val isSelected = selectedGenderFilter == filter
                     val label = when (filter) {
                         "Bé Gái" -> "👧 Bé Gái"
                         "Bé Trai" -> "👦 Bé Trai"
+                        "Thú cưng" -> "🐾 Thú cưng"
                         else -> "✨ Tất cả"
                     }
 
@@ -193,7 +195,7 @@ fun ChibiWardrobeModal(
                     ) {
                         Text(
                             text = label,
-                            fontSize = 11.5.sp,
+                            fontSize = 10.5.sp,
                             fontWeight = FontWeight.Bold,
                             color = if (isSelected) Color.White else Color(0xFF854D0E)
                         )
@@ -211,7 +213,7 @@ fun ChibiWardrobeModal(
                 items(filteredItems) { item ->
                     val isEquipped = userProfile.currentAvatarId == item.id
                     val isPreviewing = previewAvatarId == item.id
-                    val isUnlocked = userProfile.isAdmin || userProfile.unlockedAvatarIds.contains(item.id) || item.priceStars == 0
+                    val isUnlocked = userProfile.isAdmin || (item.id in userProfile.unlockedAvatarIds) || (item.priceStars == 0)
                     val itemBitmap = rememberAssetBitmap(item.assetFileName)
 
                     Card(
@@ -312,21 +314,21 @@ fun ChibiWardrobeModal(
                                     )
                                 }
                             } else {
-                                // Locked character: Line 1 -> Đổi 300 ⭐ | Line 2 -> Xem 🎬
+                                // Locked character: Line 1 -> Đổi [mức sao] ⭐ | Line 2 -> Xem 🎬
                                 Column(
                                     verticalArrangement = Arrangement.spacedBy(3.dp),
                                     horizontalAlignment = Alignment.End
                                 ) {
-                                    // Line 1: Đổi 300 ⭐
+                                    // Line 1: Đổi {item.priceStars} ⭐
                                     Button(
                                         onClick = {
-                                            if (userProfile.totalStars >= 300) {
-                                                onBuyAvatarWithStars(item.id, 300)
+                                            if (userProfile.totalStars >= item.priceStars) {
+                                                onBuyAvatarWithStars(item.id, item.priceStars)
                                                 previewAvatarId = item.id
                                                 onSelectAvatar(item.id)
                                             }
                                         },
-                                        enabled = userProfile.totalStars >= 300,
+                                        enabled = userProfile.totalStars >= item.priceStars,
                                         colors = ButtonDefaults.buttonColors(
                                             containerColor = Color(0xFFF59E0B),
                                             disabledContainerColor = Color(0xFFCBD5E1)
@@ -335,7 +337,7 @@ fun ChibiWardrobeModal(
                                         shape = RoundedCornerShape(8.dp)
                                     ) {
                                         Text(
-                                            text = if (userProfile.totalStars >= 300) "Đổi 300 ⭐" else "Cần 300 ⭐",
+                                            text = if (userProfile.totalStars >= item.priceStars) "Đổi ${item.priceStars} ⭐" else "Cần ${item.priceStars} ⭐",
                                             fontSize = 10.sp,
                                             fontWeight = FontWeight.Bold,
                                             color = Color.White

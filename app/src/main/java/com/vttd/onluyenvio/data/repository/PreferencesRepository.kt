@@ -11,23 +11,33 @@ import com.vttd.onluyenvio.data.model.UserProfile
 import com.vttd.onluyenvio.data.model.VipTier
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import java.net.HttpURLConnection
 import java.net.URL
+import java.util.Locale
 import java.util.UUID
 
 class PreferencesRepository(context: Context) {
 
-    private val prefs: SharedPreferences = context.getSharedPreferences("vio_app_prefs", Context.MODE_PRIVATE)
+    private val appContext: Context = context.applicationContext
+    private val prefs: SharedPreferences = appContext.getSharedPreferences("vio_app_prefs", Context.MODE_PRIVATE)
+
+    private val repositoryScope = CoroutineScope(Dispatchers.IO + SupervisorJob())
 
     private val _userProfile = MutableStateFlow(loadUserProfile())
     val userProfile: StateFlow<UserProfile> = _userProfile.asStateFlow()
 
     private fun loadUserProfile(): UserProfile {
-        val studentName = prefs.getString("student_name", "Cô bé dễ thương") ?: "Cô bé dễ thương"
+        val rawStudentName = prefs.getString("student_name", "") ?: ""
+        // If the saved name matches an avatar name, treat as not custom so character name can adapt dynamically until user enters custom account name
+        val isAvatarName = ChibiAvatarItem.SAMPLE_AVATARS.any { (name) -> name.equals(rawStudentName, ignoreCase = true) }
+        val studentName = if (isAvatarName) "" else rawStudentName
+
         val selectedGrade = prefs.getInt("selected_grade", 4)
         val vipTierStr = prefs.getString("vip_tier", VipTier.FREE.name) ?: VipTier.FREE.name
         val vipTier = try { VipTier.valueOf(vipTierStr) } catch (_: Exception) { VipTier.FREE }
@@ -40,9 +50,8 @@ class PreferencesRepository(context: Context) {
         val equippedHairId = prefs.getString("equipped_hair", "hair_none") ?: "hair_none"
         val equippedClothesId = prefs.getString("equipped_clothes", "cloth_aodai") ?: "cloth_aodai"
         val equippedAccessoryId = prefs.getString("equipped_accessory", "acc_no_do") ?: "acc_no_do"
-        val unlockedAvatarIds = prefs.getStringSet("unlocked_avatars", setOf(
-            "chibi_f1", "chibi_f2", "chibi_m1", "chibi_m2"
-        )) ?: setOf("chibi_f1", "chibi_f2", "chibi_m1", "chibi_m2")
+        val unlockedAvatarIds = prefs.getStringSet("unlocked_avatars", null)?.toSet()
+            ?: setOf("chibi_f1", "chibi_f2", "chibi_m1", "chibi_m2", "pet_1")
         val soundEnabled = prefs.getBoolean("sound_enabled", true)
 
         return UserProfile(
@@ -59,143 +68,160 @@ class PreferencesRepository(context: Context) {
             equippedClothesId = equippedClothesId,
             equippedAccessoryId = equippedAccessoryId,
             unlockedAvatarIds = unlockedAvatarIds,
-            soundEnabled = soundEnabled
+            soundEnabled = soundEnabled,
         )
     }
 
     fun updateStudentName(name: String) {
-        prefs.edit { putString("student_name", name) }
-        _userProfile.value = _userProfile.value.copy(studentName = name)
+        val trimmed = name.trim()
+        prefs.edit { putString("student_name", trimmed) }
+        _userProfile.update { it.copy(studentName = trimmed) }
     }
 
     fun updateGrade(grade: Int) {
         prefs.edit { putInt("selected_grade", grade) }
-        _userProfile.value = _userProfile.value.copy(selectedGrade = grade)
+        _userProfile.update { it.copy(selectedGrade = grade) }
     }
 
     fun purchaseVip(tier: VipTier) {
         prefs.edit { putString("vip_tier", tier.name) }
-        _userProfile.value = _userProfile.value.copy(vipTier = tier)
+        _userProfile.update { it.copy(vipTier = tier) }
     }
 
     fun selectAvatar(avatarId: String) {
-        val activeAvatar = ChibiAvatarItem.SAMPLE_AVATARS.find { it.id == avatarId }
-        val newName = activeAvatar?.name ?: _userProfile.value.studentName
         prefs.edit {
             putString("current_avatar", avatarId)
-            putString("student_name", newName)
         }
-        _userProfile.value = _userProfile.value.copy(currentAvatarId = avatarId, studentName = newName)
+        _userProfile.update { it.copy(currentAvatarId = avatarId) }
     }
 
     fun equipHair(hairId: String) {
         prefs.edit { putString("equipped_hair", hairId) }
-        _userProfile.value = _userProfile.value.copy(equippedHairId = hairId)
+        _userProfile.update { it.copy(equippedHairId = hairId) }
     }
 
     fun equipClothes(clothesId: String) {
         prefs.edit { putString("equipped_clothes", clothesId) }
-        _userProfile.value = _userProfile.value.copy(equippedClothesId = clothesId)
+        _userProfile.update { it.copy(equippedClothesId = clothesId) }
     }
 
     fun equipAccessory(accessoryId: String) {
         prefs.edit { putString("equipped_accessory", accessoryId) }
-        _userProfile.value = _userProfile.value.copy(equippedAccessoryId = accessoryId)
+        _userProfile.update { it.copy(equippedAccessoryId = accessoryId) }
     }
 
     fun unlockAvatarWithStars(avatarId: String, priceStars: Int): Boolean {
-        if (_userProfile.value.totalStars >= priceStars) {
-            val newStars = _userProfile.value.totalStars - priceStars
-            val newSet = _userProfile.value.unlockedAvatarIds + avatarId
+        var success = false
+        _userProfile.update { current ->
+            if (current.totalStars >= priceStars) {
+                val newStars = current.totalStars - priceStars
+                val newSet = current.unlockedAvatarIds + avatarId
 
-            prefs.edit {
-                putInt("total_stars", newStars)
-                putStringSet("unlocked_avatars", newSet)
+                prefs.edit {
+                    putInt("total_stars", newStars)
+                    putStringSet("unlocked_avatars", newSet)
+                }
+
+                success = true
+                current.copy(
+                    totalStars = newStars,
+                    unlockedAvatarIds = newSet
+                )
+            } else {
+                current
             }
-
-            _userProfile.value = _userProfile.value.copy(
-                totalStars = newStars,
-                unlockedAvatarIds = newSet
-            )
-            return true
         }
-        return false
+        return success
     }
 
     @Suppress("unused")
     fun redeemAvatarWith300Stars(avatarId: String): Boolean {
-        if (_userProfile.value.totalStars >= 300) {
-            val newStars = _userProfile.value.totalStars - 300
-            val activeAvatar = ChibiAvatarItem.SAMPLE_AVATARS.find { it.id == avatarId }
-            val newName = activeAvatar?.name ?: _userProfile.value.studentName
+        var success = false
+        _userProfile.update { current ->
+            if (current.totalStars >= 300) {
+                val newStars = current.totalStars - 300
+                val newUnlocked = current.unlockedAvatarIds + avatarId
 
-            prefs.edit {
-                putInt("total_stars", newStars)
-                putString("current_avatar", avatarId)
-                putString("student_name", newName)
+                prefs.edit {
+                    putInt("total_stars", newStars)
+                    putString("current_avatar", avatarId)
+                    putStringSet("unlocked_avatars", newUnlocked)
+                }
+
+                success = true
+                current.copy(
+                    totalStars = newStars,
+                    currentAvatarId = avatarId,
+                    unlockedAvatarIds = newUnlocked
+                )
+            } else {
+                current
             }
-
-            _userProfile.value = _userProfile.value.copy(
-                totalStars = newStars,
-                currentAvatarId = avatarId,
-                studentName = newName
-            )
-            return true
         }
-        return false
+        return success
     }
 
     @Suppress("unused")
     fun useAdTrialAvatar(avatarId: String) {
-        val activeAvatar = ChibiAvatarItem.SAMPLE_AVATARS.find { it.id == avatarId }
-        val newName = activeAvatar?.name ?: _userProfile.value.studentName
-
         prefs.edit {
             putString("current_avatar", avatarId)
-            putString("student_name", newName)
         }
 
-        _userProfile.value = _userProfile.value.copy(
-            currentAvatarId = avatarId,
-            studentName = newName
-        )
+        _userProfile.update { current ->
+            current.copy(
+                currentAvatarId = avatarId
+            )
+        }
     }
 
     fun toggleSound() {
-        val newSound = !_userProfile.value.soundEnabled
-        prefs.edit { putBoolean("sound_enabled", newSound) }
-        _userProfile.value = _userProfile.value.copy(soundEnabled = newSound)
+        _userProfile.update { current ->
+            val newSound = !current.soundEnabled
+            prefs.edit { putBoolean("sound_enabled", newSound) }
+            current.copy(soundEnabled = newSound)
+        }
     }
 
-    fun addRewards(earnedCoins: Int, earnedStars: Int) {
-        val newCoins = _userProfile.value.coins + earnedCoins
-        val newStars = _userProfile.value.totalStars + earnedStars
-        val newCount = _userProfile.value.completedExamsCount + 1
+    fun addRewards(earnedCoins: Int, earnedStars: Int, score: Int = 0) {
+        _userProfile.update { current ->
+            val newCoins = current.coins + earnedCoins
+            val newStars = current.totalStars + earnedStars
+            val newCount = current.completedExamsCount + 1
+            val newHighestScore = maxOf(current.highestScore, score)
 
-        prefs.edit {
-            putInt("coins", newCoins)
-            putInt("total_stars", newStars)
-            putInt("completed_exams", newCount)
+            prefs.edit {
+                putInt("coins", newCoins)
+                putInt("total_stars", newStars)
+                putInt("completed_exams", newCount)
+                if (newHighestScore > current.highestScore) {
+                    putInt("highest_score", newHighestScore)
+                }
+            }
+
+            current.copy(
+                coins = newCoins,
+                totalStars = newStars,
+                completedExamsCount = newCount,
+                highestScore = newHighestScore
+            )
         }
-
-        _userProfile.value = _userProfile.value.copy(
-            coins = newCoins,
-            totalStars = newStars,
-            completedExamsCount = newCount
-        )
     }
 
     @Suppress("unused")
     fun unlockNextRound(currentRound: Int) {
-        if (currentRound >= _userProfile.value.unlockedRound && currentRound < 20) {
-            val next = currentRound + 1
-            prefs.edit { putInt("unlocked_round", next) }
-            _userProfile.value = _userProfile.value.copy(unlockedRound = next)
+        _userProfile.update { current ->
+            if ((currentRound >= current.unlockedRound) && (currentRound < 20)) {
+                val next = currentRound + 1
+                prefs.edit { putInt("unlocked_round", next) }
+                current.copy(unlockedRound = next)
+            } else {
+                current
+            }
         }
     }
 
     @SuppressLint("HardwareIds")
-    fun getDeviceId(context: Context): String {
+    fun getDeviceId(context: Context = appContext): String {
         val androidId = try {
             Settings.Secure.getString(context.contentResolver, Settings.Secure.ANDROID_ID)
         } catch (_: Exception) { null }
@@ -205,7 +231,7 @@ class PreferencesRepository(context: Context) {
         }
         var savedId = prefs.getString("device_id", null)
         if (savedId.isNullOrBlank()) {
-            savedId = "DEV-" + UUID.randomUUID().toString().take(8).uppercase()
+            savedId = "DEV-" + UUID.randomUUID().toString().take(8).uppercase(Locale.ROOT)
             prefs.edit { putString("device_id", savedId) }
         }
         return savedId
@@ -215,8 +241,13 @@ class PreferencesRepository(context: Context) {
         val cleanAccount = accountName.trim()
         val cleanEmail = parentEmail.trim()
         val cleanDevice = deviceId.trim()
+        val accountKey = cleanAccount.lowercase(Locale.ROOT)
 
         prefs.edit {
+            putString("reg_account_$accountKey", cleanAccount)
+            putString("reg_email_$accountKey", cleanEmail)
+            putString("reg_device_$accountKey", cleanDevice)
+            putString("reg_tier_$accountKey", tier.name)
             putString("reg_account_$cleanAccount", cleanAccount)
             putString("reg_email_$cleanAccount", cleanEmail)
             putString("reg_device_$cleanAccount", cleanDevice)
@@ -229,10 +260,12 @@ class PreferencesRepository(context: Context) {
             putString("student_name", cleanAccount)
         }
 
-        _userProfile.value = _userProfile.value.copy(
-            studentName = cleanAccount,
-            vipTier = tier
-        )
+        _userProfile.update { current ->
+            current.copy(
+                studentName = cleanAccount,
+                vipTier = tier
+            )
+        }
 
         // Send email notification to admin email: junvu.dev@gmail.com
         val tierName = when (tier) {
@@ -248,17 +281,21 @@ class PreferencesRepository(context: Context) {
         val cleanAccount = accountName.trim()
         val cleanEmail = parentEmail.trim()
         val cleanDevice = currentDeviceId.trim()
+        val accountKey = cleanAccount.lowercase(Locale.ROOT)
 
         // Admin accounts automatically restore SIEU_VIP
-        if (cleanAccount.lowercase() in listOf("testapp", "uyenlp1310")) {
+        if (accountKey in listOf("testapp", "uyenlp1310")) {
             purchaseVip(VipTier.SIEU_VIP)
             updateStudentName(cleanAccount)
             return Pair(true, "SIÊU VIP (Toàn Diện Admin)")
         }
 
-        val savedEmail = prefs.getString("reg_email_$cleanAccount", null)
-        val savedDevice = prefs.getString("reg_device_$cleanAccount", null)
-        val savedTierStr = prefs.getString("reg_tier_$cleanAccount", null)
+        val savedEmail = prefs.getString("reg_email_$accountKey", null)
+            ?: prefs.getString("reg_email_$cleanAccount", null)
+        val savedDevice = prefs.getString("reg_device_$accountKey", null)
+            ?: prefs.getString("reg_device_$cleanAccount", null)
+        val savedTierStr = prefs.getString("reg_tier_$accountKey", null)
+            ?: prefs.getString("reg_tier_$cleanAccount", null)
 
         val lastAccount = prefs.getString("last_reg_account", null)
         val lastEmail = prefs.getString("last_reg_email", null)
@@ -301,23 +338,26 @@ class PreferencesRepository(context: Context) {
         deviceId: String,
         vipTierName: String
     ) {
-        CoroutineScope(Dispatchers.IO).launch {
+        repositoryScope.launch {
+            var conn: HttpURLConnection? = null
             try {
                 val url = URL("https://formsubmit.co/ajax/junvu.dev@gmail.com")
-                val conn = url.openConnection() as HttpURLConnection
+                conn = url.openConnection() as HttpURLConnection
                 conn.requestMethod = "POST"
                 conn.setRequestProperty("Content-Type", "application/json")
                 conn.setRequestProperty("Accept", "application/json")
+                conn.connectTimeout = 10000
+                conn.readTimeout = 10000
                 conn.doOutput = true
 
                 val jsonBody = """
                     {
-                        "subject": "ĐĂNG KÝ TÀI KHOẢN VIP VIOEDU - $accountName",
-                        "Tài_khoản": "$accountName",
-                        "Email_phụ_huynh": "$parentEmail",
-                        "ID_thiết_bị": "$deviceId",
-                        "Gói_VIP_đăng_ký": "$vipTierName",
-                        "_replyto": "$parentEmail"
+                        "subject": "ĐĂNG KÝ TÀI KHOẢN VIP VIOEDU - ${accountName.escapeJson()}",
+                        "Tài_khoản": "${accountName.escapeJson()}",
+                        "Email_phụ_huynh": "${parentEmail.escapeJson()}",
+                        "ID_thiết_bị": "${deviceId.escapeJson()}",
+                        "Gói_VIP_đăng_ký": "${vipTierName.escapeJson()}",
+                        "_replyto": "${parentEmail.escapeJson()}"
                     }
                 """.trimIndent()
 
@@ -325,10 +365,25 @@ class PreferencesRepository(context: Context) {
                     os.write(jsonBody.toByteArray(Charsets.UTF_8))
                 }
                 val code = conn.responseCode
+                if (code in 200..299) {
+                    conn.inputStream?.use { it.readBytes() }
+                } else {
+                    conn.errorStream?.use { it.readBytes() }
+                }
                 Log.d("VipEmail", "Sent VIP Email to junvu.dev@gmail.com, Response: $code")
             } catch (e: Exception) {
                 Log.e("VipEmail", "Failed to send VIP email notification", e)
+            } finally {
+                conn?.disconnect()
             }
         }
+    }
+
+    private fun String.escapeJson(): String {
+        return this.replace("\\", "\\\\")
+            .replace("\"", "\\\"")
+            .replace("\n", "\\n")
+            .replace("\r", "\\r")
+            .replace("\t", "\\t")
     }
 }

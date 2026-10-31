@@ -108,25 +108,40 @@ data class ChibiAvatarItem(
             // --- BÉ GÁI (FEMALE) ---
             ChibiAvatarItem("chibi_f1", "Cô bé gấu nâu", "", "Bé Gái", 0, "🐻", "Screenshot 2026-10-30 225531.png"),
             ChibiAvatarItem("chibi_f2", "Công chúa tóc mây", "", "Bé Gái", 0, "💐", "Screenshot 2026-10-30 223121.png"),
-            ChibiAvatarItem("chibi_f3", "Tóc ngắn tinh nghịch", "", "Bé Gái", 300, "💇‍♀️", "Screenshot 2026-10-30 223229.png"),
-            ChibiAvatarItem("chibi_f4", "Cô bé hoa đào", "", "Bé Gái", 300, "🌸", "Screenshot 2026-10-30 223421.png"),
+            ChibiAvatarItem("chibi_f3", "Tóc ngắn tinh nghịch", "", "Bé Gái", 200, "💇‍♀️", "Screenshot 2026-10-30 223229.png"),
+            ChibiAvatarItem("chibi_f4", "Cô bé hoa đào", "", "Bé Gái", 200, "🌸", "Screenshot 2026-10-30 223421.png"),
             ChibiAvatarItem("chibi_f5", "Cô bé ham ăn", "", "Bé Gái", 300, "🍡", "Screenshot 2026-10-30 223528.png"),
             ChibiAvatarItem("chibi_f6", "Cô bé đầm dưa hấu", "", "Bé Gái", 300, "🍉", "Screenshot 2026-10-30 223559.png"),
             ChibiAvatarItem("chibi_f7", "Cô bé tinh nghịch", "", "Bé Gái", 300, "🌱", "Screenshot 2026-10-31 100100.png"),
-            ChibiAvatarItem("chibi_f8", "Cô bé dễ thương", "", "Bé Gái", 300, "🐰", "Screenshot 2026-10-31 100135.png"),
-            ChibiAvatarItem("chibi_f9", "Cô bé nhút nhát", "", "Bé Gái", 300, "🎀", "Screenshot 2026-10-31 100145.png"),
-            ChibiAvatarItem("chibi_f10", "Cô bé năng động", "", "Bé Gái", 300, "✨", "Screenshot 2026-10-31 100426.png"),
-            ChibiAvatarItem("chibi_f11", "Công chúa mộng mơ", "", "Bé Gái", 300, "👑", "Screenshot 2026-10-31 100434.png"),
+            ChibiAvatarItem("chibi_f8", "Cô bé dễ thương", "", "Bé Gái", 400, "🐰", "Screenshot 2026-10-31 100135.png"),
+            ChibiAvatarItem("chibi_f9", "Cô bé nhút nhát", "", "Bé Gái", 400, "🎀", "Screenshot 2026-10-31 100145.png"),
+            ChibiAvatarItem("chibi_f10", "Cô bé năng động", "", "Bé Gái", 500, "✨", "Screenshot 2026-10-31 100426.png"),
+            ChibiAvatarItem("chibi_f11", "Công chúa mộng mơ", "", "Bé Gái", 500, "👑", "Screenshot 2026-10-31 100434.png"),
 
             // --- BÉ TRAI (MALE) ---
             ChibiAvatarItem("chibi_m1", "Cậu bé tai thỏ trắng", "", "Bé Trai", 0, "🐰", "Screenshot 2026-10-30 223312.png"),
             ChibiAvatarItem("chibi_m2", "Cậu bé chăm chỉ", "", "Bé Trai", 0, "🎒", "Screenshot 2026-10-30 223342.png"),
-            ChibiAvatarItem("chibi_m3", "Cậu bé sành điệu", "", "Bé Trai", 300, "👑", "Screenshot 2026-10-30 230632.png"),
-            ChibiAvatarItem("chibi_m4", "Cậu bé thể thao", "", "Bé Trai", 300, "🧢", "Screenshot 2026-10-30 230640.png"),
-            ChibiAvatarItem("chibi_m5", "Trạng nguyên nhí", "", "Bé Trai", 300, "🎓", "Screenshot 2026-10-30 230645.png"),
+            ChibiAvatarItem("chibi_m11", "Cậu bé thủy thủ", "", "Bé Trai", 200, "⚓", "Screenshot 2026-10-31 100748.png"),
+            ChibiAvatarItem("chibi_m4", "Cậu bé thể thao", "", "Bé Trai", 200, "🧢", "Screenshot 2026-10-30 230640.png"),
+            ChibiAvatarItem("chibi_m5", "Trạng nguyên nhí", "", "Bé Trai", 200, "🎓", "Screenshot 2026-10-30 230645.png"),
             ChibiAvatarItem("chibi_m7", "Chiến sĩ nhí", "", "Bé Trai", 300, "🐱", "Screenshot 2026-10-31 100628.png"),
-            ChibiAvatarItem("chibi_m9", "Nam sinh thanh lịch", "", "Bé Trai", 300, "👓", "Screenshot 2026-10-31 100713.png"),
-            ChibiAvatarItem("chibi_m10", "Cậu bé đáng yêu", "", "Bé Trai", 300, "🐻", "Screenshot 2026-10-31 100736.png")
+            ChibiAvatarItem("chibi_m9", "Nam sinh thanh lịch", "", "Bé Trai", 400, "👓", "Screenshot 2026-10-31 100713.png"),
+            ChibiAvatarItem("chibi_m10", "Cậu bé đáng yêu", "", "Bé Trai", 400, "🐻", "Screenshot 2026-10-31 100736.png"),
+            ChibiAvatarItem("chibi_m3", "Cậu bé sành điệu", "", "Bé Trai", 500, "👑", "Screenshot 2026-10-30 230632.png"),
+
+            // --- THÚ CƯNG (PETS) ---
+            ChibiAvatarItem("pet_1", "Mèo con chăm học", "", "Thú cưng", 0, "🐱", "mèo con chăm học.png"),
+            ChibiAvatarItem("pet_5", "Lợn hồng xinh xắn", "", "Thú cưng", 300, "🐷", "Screenshot 2026-10-31 130340.png"),
+            ChibiAvatarItem("pet_6", "Rồng xanh vui tính", "", "Thú cưng", 300, "🐲", "Screenshot 2026-10-31 130348.png"),
+            ChibiAvatarItem("pet_7", "Bé lân cute", "", "Thú cưng", 300, "🦄", "Screenshot 2026-10-31 130401.png"),
+            ChibiAvatarItem("pet_8", "Mèo xám tinh nghịch", "", "Thú cưng", 400, "🐱", "Screenshot 2026-10-31 130420.png"),
+            ChibiAvatarItem("pet_9", "Cừu vui vẻ", "", "Thú cưng", 400, "🐑", "Screenshot 2026-10-31 130428.png"),
+            ChibiAvatarItem("pet_10", "Thỏ trắng đáng yêu", "", "Thú cưng", 400, "🐰", "Screenshot 2026-10-31 130443.png"),
+            ChibiAvatarItem("pet_11", "Bò sữa hay cười", "", "Thú cưng", 400, "🐮", "Screenshot 2026-10-31 130522.png"),
+            ChibiAvatarItem("pet_12", "Đôi bạn cùng tiến", "", "Thú cưng", 500, "👥", "Screenshot 2026-10-31 130547.png"),
+            ChibiAvatarItem("pet_13", "Rồng cute", "", "Thú cưng", 500, "🐉", "Screenshot 2026-10-31 130606.png"),
+            ChibiAvatarItem("pet_14", "Cún con vui vẻ", "", "Thú cưng", 500, "🐶", "Screenshot 2026-10-31 130619.png"),
+            ChibiAvatarItem("pet_15", "Cáo mắt nai", "", "Thú cưng", 500, "🦊", "Screenshot 2026-10-31 130645.png")
         )
 
         val HAIR_ITEMS = emptyList<ChibiAvatarItem>()
@@ -136,7 +151,7 @@ data class ChibiAvatarItem(
 }
 
 data class UserProfile(
-    val studentName: String = "Cô bé dễ thương",
+    val studentName: String = "",
     val selectedGrade: Int = 4, // 1..9
     val vipTier: VipTier = VipTier.FREE,
     val unlockedRound: Int = 3, // 1..20
@@ -149,10 +164,17 @@ data class UserProfile(
     val equippedClothesId: String = "cloth_none",
     val equippedAccessoryId: String = "acc_none",
     val unlockedAvatarIds: Set<String> = setOf(
-        "chibi_f1", "chibi_f2", "chibi_m1", "chibi_m2"
+        "chibi_f1", "chibi_f2", "chibi_m1", "chibi_m2", "pet_1"
     ),
     val soundEnabled: Boolean = true
 ) {
+    val displayName: String
+        get() {
+            if (studentName.isNotBlank()) return studentName
+            val activeAvatar = ChibiAvatarItem.SAMPLE_AVATARS.find { it.id == currentAvatarId }
+            return activeAvatar?.name ?: "Bé Thông Thái"
+        }
+
     val isAdmin: Boolean
         get() {
             val name = studentName.trim().lowercase()

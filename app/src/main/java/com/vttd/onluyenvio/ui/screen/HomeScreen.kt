@@ -144,10 +144,11 @@ fun HomeScreen(
                             Box(
                                 modifier = Modifier
                                     .clip(RoundedCornerShape(8.dp))
-                                    .background(Color(0xFF78350F))
+                                    .background(Color(0xFFFEF3C7))
+                                    .border(1.dp, Color(0xFFF59E0B), RoundedCornerShape(8.dp))
                                     .padding(horizontal = 6.dp, vertical = 2.dp)
                             ) {
-                                Text("Lớp $selectedGrade", fontSize = 9.5.sp, fontWeight = FontWeight.Bold, color = Color.White)
+                                Text("Lớp $selectedGrade", fontSize = 9.5.sp, fontWeight = FontWeight.Bold, color = Color(0xFF92400E))
                             }
 
                             val tierText = if (userProfile.isAdmin) "Admin VIP ⚡" else when (userProfile.vipTier) {
@@ -156,70 +157,43 @@ fun HomeScreen(
                                 VipTier.VIP_LEVEL_1 -> "VIP 1"
                                 VipTier.FREE -> "Thường"
                             }
-                            val tierBg = if (userProfile.isAdmin) Color(0xFF2563EB) else Color(0xFF15803D)
+                            val tierBg = if (userProfile.isAdmin) Color(0xFFDBEAFE) else Color(0xFFDCFCE7)
+                            val tierBorder = if (userProfile.isAdmin) Color(0xFF2563EB) else Color(0xFF16A34A)
+                            val tierTextColor = if (userProfile.isAdmin) Color(0xFF1E40AF) else Color(0xFF166534)
 
                             Box(
                                 modifier = Modifier
                                     .clip(RoundedCornerShape(8.dp))
                                     .background(tierBg)
+                                    .border(1.dp, tierBorder, RoundedCornerShape(8.dp))
                                     .padding(horizontal = 6.dp, vertical = 2.dp)
                             ) {
                                 Text(
                                     text = tierText,
                                     fontSize = 9.5.sp,
                                     fontWeight = FontWeight.Bold,
-                                    color = Color.White
+                                    color = tierTextColor
                                 )
                             }
                         }
                     }
                 }
 
-                // RIGHT SIDE: 2 Rows of Controls on Left, Logo Badge on EXTREME FAR RIGHT (Ngoài cùng bên phải)
+                // RIGHT SIDE: Star button & Logo Badge on EXTREME FAR RIGHT
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(6.dp)
                 ) {
-                    // 2 Rows of Controls arranged on the LEFT of the Logo
-                    Column(
-                        verticalArrangement = Arrangement.spacedBy(4.dp),
-                        horizontalAlignment = Alignment.End
+                    // Star count button (Nút số sao) - Soft pastel gold style
+                    Box(
+                        modifier = Modifier
+                            .clip(RoundedCornerShape(12.dp))
+                            .background(Color(0xFFFEF3C7))
+                            .border(1.dp, Color(0xFFF59E0B), RoundedCornerShape(12.dp))
+                            .clickable { showWardrobeModal = true }
+                            .padding(horizontal = 9.dp, vertical = 4.dp)
                     ) {
-                        // Row 1: Huy hiệu (🏆) & VIP (👑) - Green Background (Màu xanh)
-                        Row(horizontalArrangement = Arrangement.spacedBy(5.dp)) {
-                            Box(
-                                modifier = Modifier
-                                    .size(28.dp)
-                                    .clip(CircleShape)
-                                    .background(Color(0xFF16A34A))
-                                    .clickable { showBadgesModal = true },
-                                contentAlignment = Alignment.Center
-                            ) {
-                                Text("🏆", fontSize = 14.sp)
-                            }
-
-                            Box(
-                                modifier = Modifier
-                                    .size(28.dp)
-                                    .clip(CircleShape)
-                                    .background(Color(0xFF16A34A))
-                                    .clickable { onVipStoreClick() },
-                                contentAlignment = Alignment.Center
-                            ) {
-                                Text("👑", fontSize = 14.sp)
-                            }
-                        }
-
-                        // Row 2: Số sao (⭐) - Loa đã xóa theo yêu cầu!
-                        Box(
-                            modifier = Modifier
-                                .clip(RoundedCornerShape(12.dp))
-                                .background(Color(0xFF78350F))
-                                .clickable { showWardrobeModal = true }
-                                .padding(horizontal = 8.dp, vertical = 3.dp)
-                        ) {
-                            Text("⭐ ${userProfile.totalStars}", fontSize = 10.sp, fontWeight = FontWeight.Bold, color = Color.White)
-                        }
+                        Text("⭐ ${userProfile.totalStars}", fontSize = 11.sp, fontWeight = FontWeight.Bold, color = Color(0xFF92400E))
                     }
 
                     // Logo Badge on EXTREME FAR RIGHT (Ngoài cùng bên phải - Tràn to toàn bộ hình tròn)
@@ -424,7 +398,6 @@ fun HomeScreen(
             ChallengeStage.ALL_STAGES.forEach { stage ->
                 val stageBg = Color(0xFFE0F2FE) // Unify to light sky blue
                 val stageBorder = Color(0xFF38BDF8)
-                val stageCircleBg = Color(0xFF0284C7)
                 val stageTextColor = Color(0xFF075985)
 
                 Column(
@@ -438,24 +411,12 @@ fun HomeScreen(
                             .clip(RoundedCornerShape(10.dp))
                             .background(stageBg)
                             .border(1.dp, stageBorder, RoundedCornerShape(10.dp))
-                            .padding(horizontal = 10.dp, vertical = 8.dp),
+                            .padding(horizontal = 12.dp, vertical = 8.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        Box(
-                            modifier = Modifier
-                                .size(24.dp)
-                                .clip(CircleShape)
-                                .background(stageCircleBg),
-                            contentAlignment = Alignment.Center
-                        ) {
-                            Text("${stage.id}", fontSize = 11.sp, fontWeight = FontWeight.ExtraBold, color = Color.White)
-                        }
-
-                        Spacer(modifier = Modifier.width(8.dp))
-
                         Text(
-                            text = stage.name,
-                            fontSize = 13.sp,
+                            text = "${stage.id}. ${stage.name}",
+                            fontSize = 14.sp,
                             fontWeight = FontWeight.Bold,
                             color = stageTextColor
                         )
@@ -682,24 +643,24 @@ private fun RoundCardItem(
         Card(
             modifier = Modifier
                 .fillMaxWidth()
-                .aspectRatio(1f)
+                .aspectRatio(if (isUnlocked) 1f else 1.11f)
                 .clip(RoundedCornerShape(16.dp))
                 .clickable { onClick() },
             colors = CardDefaults.cardColors(
-                containerColor = if (isUnlocked) Color.White else Color(0xFFFAFAFA)
+                containerColor = if (isUnlocked) Color.White else Color(0xFFFEF3C7)
             ),
             border = BorderStroke(
                 width = 1.5.dp,
-                color = if (isUnlocked) Color(0xFF4ADE80) else Color(0xFF86EFAC)
+                color = if (isUnlocked) Color(0xFF4ADE80) else Color(0xFFF59E0B)
             )
         ) {
             Column(
                 modifier = Modifier
                     .fillMaxSize()
-                    .padding(top = 12.dp, bottom = 8.dp, start = 4.dp, end = 4.dp),
+                    .padding(top = 8.dp, bottom = 6.dp, start = 4.dp, end = 4.dp),
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
-                // Center Icon (Stage themed icon / emoji) placed in center box
+                // Center Icon (Stage image - 80% size) placed in center box
                 Box(
                     modifier = Modifier
                         .weight(1f)
@@ -708,49 +669,55 @@ private fun RoundCardItem(
                 ) {
                     Box(
                         modifier = Modifier
-                            .size(42.dp)
+                            .size(34.dp)
                             .clip(CircleShape)
-                            .background(Color(0xFFFEF3C7))
+                            .background(Color.White)
                             .border(1.dp, Color(0xFFFDE68A), CircleShape),
                         contentAlignment = Alignment.Center
                     ) {
-                        Text(
-                            text = stage.emojiIcon,
-                            fontSize = 22.sp
-                        )
+                        if (stage.imageRes != 0) {
+                            androidx.compose.foundation.Image(
+                                painter = androidx.compose.ui.res.painterResource(id = stage.imageRes),
+                                contentDescription = "Hình chặng $round",
+                                modifier = Modifier
+                                    .fillMaxSize()
+                                    .clip(CircleShape),
+                                contentScale = ContentScale.Crop
+                            )
+                        } else {
+                            Text(
+                                text = stage.emojiIcon,
+                                fontSize = 18.sp
+                            )
+                        }
                     }
                 }
 
                 // Title "Chặng $round" shifted down lower
                 Text(
                     text = "Chặng $round",
-                    fontSize = 11.5.sp,
+                    fontSize = 11.sp,
                     fontWeight = FontWeight.Bold,
                     color = Color(0xFF1E293B)
                 )
 
-                Spacer(modifier = Modifier.height(4.dp))
+                Spacer(modifier = Modifier.height(3.dp))
 
                 // Bottom Button ("Khám Phá" if unlocked, "Mở Khóa >" if locked)
                 Box(
                     modifier = Modifier
-                        .height(24.dp)
-                        .padding(horizontal = 6.dp)
+                        .height(22.dp)
+                        .padding(horizontal = 4.dp)
                         .fillMaxWidth()
-                        .clip(RoundedCornerShape(12.dp))
-                        .background(if (isUnlocked) Color(0xFFF59E0B) else Color(0xFFE2E8F0))
-                        .border(
-                            width = if (isUnlocked) 0.dp else 1.dp,
-                            color = if (isUnlocked) Color.Transparent else Color(0xFFCBD5E1),
-                            shape = RoundedCornerShape(12.dp)
-                        ),
+                        .clip(RoundedCornerShape(10.dp))
+                        .background(if (isUnlocked) Color(0xFFF59E0B) else Color(0xFFD97706)),
                     contentAlignment = Alignment.Center
                 ) {
                     Text(
                         text = if (isUnlocked) "Khám Phá" else "Mở Khóa >",
                         fontSize = 8.5.sp,
                         fontWeight = FontWeight.Bold,
-                        color = if (isUnlocked) Color.White else Color(0xFF0284C7)
+                        color = Color.White
                     )
                 }
             }

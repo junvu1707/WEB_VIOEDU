@@ -102,7 +102,7 @@ fun AccountInfoModal(
                         modifier = Modifier.clickable { showEditNameDialog = true }
                     ) {
                         Text(
-                            text = userProfile.studentName,
+                            text = userProfile.displayName,
                             fontSize = 18.sp,
                             fontWeight = FontWeight.ExtraBold,
                             color = Color(0xFF0F172A)

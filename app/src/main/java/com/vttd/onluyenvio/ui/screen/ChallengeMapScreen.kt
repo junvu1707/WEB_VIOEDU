@@ -19,6 +19,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.foundation.Image
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -66,40 +69,15 @@ fun ChallengeMapScreen(
                     colors = CardDefaults.cardColors(containerColor = Color.White),
                     border = BorderStroke(1.dp, BorderLight)
                 ) {
-                    Column(modifier = Modifier.padding(16.dp)) {
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            Box(
-                                modifier = Modifier
-                                    .size(36.dp)
-                                    .clip(CircleShape)
-                                    .background(IndigoContainer),
-                                contentAlignment = Alignment.Center
-                            ) {
-                                Text(
-                                    text = "${stage.id}",
-                                    fontWeight = FontWeight.Bold,
-                                    color = IndigoPrimary
-                                )
-                            }
+                    Column(modifier = Modifier.padding(14.dp)) {
+                        Text(
+                            text = "${stage.id}. ${stage.name}",
+                            fontWeight = FontWeight.Bold,
+                            fontSize = 15.sp,
+                            color = TextPrimary
+                        )
 
-                            Spacer(modifier = Modifier.width(10.dp))
-
-                            Column {
-                                Text(
-                                    text = stage.name,
-                                    fontWeight = FontWeight.Bold,
-                                    fontSize = 16.sp,
-                                    color = TextPrimary
-                                )
-                                Text(
-                                    text = stage.description,
-                                    fontSize = 11.sp,
-                                    color = TextSecondary
-                                )
-                            }
-                        }
-
-                        Spacer(modifier = Modifier.height(14.dp))
+                        Spacer(modifier = Modifier.height(12.dp))
 
                         // Grid of rounds inside this stage (3 per row)
                         val roundsList = stage.roundsRange.toList()
@@ -126,24 +104,24 @@ fun ChallengeMapScreen(
                                                 Card(
                                                     modifier = Modifier
                                                         .fillMaxWidth()
-                                                        .aspectRatio(1f)
+                                                        .aspectRatio(if (isUnlocked) 1f else 1.11f)
                                                         .clip(RoundedCornerShape(16.dp))
                                                         .clickable { onSelectRound(roundNum) },
                                                     colors = CardDefaults.cardColors(
-                                                        containerColor = if (isUnlocked) Color.White else Color(0xFFFAFAFA)
+                                                        containerColor = if (isUnlocked) Color.White else Color(0xFFFEF3C7)
                                                     ),
                                                     border = BorderStroke(
                                                         width = 1.5.dp,
-                                                        color = if (isUnlocked) Color(0xFF4ADE80) else Color(0xFF86EFAC)
+                                                        color = if (isUnlocked) Color(0xFF4ADE80) else Color(0xFFF59E0B)
                                                     )
                                                 ) {
                                                     Column(
                                                         modifier = Modifier
                                                             .fillMaxSize()
-                                                            .padding(top = 12.dp, bottom = 8.dp, start = 4.dp, end = 4.dp),
+                                                            .padding(top = 8.dp, bottom = 6.dp, start = 4.dp, end = 4.dp),
                                                         horizontalAlignment = Alignment.CenterHorizontally
                                                     ) {
-                                                        // Center Icon (Stage themed icon / emoji) placed in center box
+                                                        // Center Icon (Stage themed icon - 80% size) placed in center box
                                                         Box(
                                                             modifier = Modifier
                                                                 .weight(1f)
@@ -152,49 +130,55 @@ fun ChallengeMapScreen(
                                                         ) {
                                                             Box(
                                                                 modifier = Modifier
-                                                                    .size(42.dp)
+                                                                    .size(34.dp)
                                                                     .clip(CircleShape)
-                                                                    .background(Color(0xFFFEF3C7))
+                                                                    .background(Color.White)
                                                                     .border(1.dp, Color(0xFFFDE68A), CircleShape),
                                                                 contentAlignment = Alignment.Center
                                                             ) {
-                                                                Text(
-                                                                    text = stage.emojiIcon,
-                                                                    fontSize = 22.sp
-                                                                )
+                                                                if (stage.imageRes != 0) {
+                                                                    Image(
+                                                                        painter = painterResource(id = stage.imageRes),
+                                                                        contentDescription = null,
+                                                                        modifier = Modifier
+                                                                            .fillMaxSize()
+                                                                            .clip(CircleShape),
+                                                                        contentScale = ContentScale.Crop
+                                                                    )
+                                                                } else {
+                                                                    Text(
+                                                                        text = stage.emojiIcon,
+                                                                        fontSize = 18.sp
+                                                                    )
+                                                                }
                                                             }
                                                         }
 
                                                         // Title "Chặng $roundNum" shifted down lower
                                                         Text(
                                                             text = "Chặng $roundNum",
-                                                            fontSize = 11.5.sp,
+                                                            fontSize = 11.sp,
                                                             fontWeight = FontWeight.Bold,
                                                             color = Color(0xFF1E293B)
                                                         )
 
-                                                        Spacer(modifier = Modifier.height(4.dp))
+                                                        Spacer(modifier = Modifier.height(3.dp))
 
                                                         // Bottom Button ("Khám Phá" if unlocked, "Mở Khóa >" if locked)
                                                         Box(
                                                             modifier = Modifier
-                                                                .height(24.dp)
-                                                                .padding(horizontal = 6.dp)
+                                                                .height(22.dp)
+                                                                .padding(horizontal = 4.dp)
                                                                 .fillMaxWidth()
-                                                                .clip(RoundedCornerShape(12.dp))
-                                                                .background(if (isUnlocked) Color(0xFFF59E0B) else Color(0xFFE2E8F0))
-                                                                .border(
-                                                                    width = if (isUnlocked) 0.dp else 1.dp,
-                                                                    color = if (isUnlocked) Color.Transparent else Color(0xFFCBD5E1),
-                                                                    shape = RoundedCornerShape(12.dp)
-                                                                ),
+                                                                .clip(RoundedCornerShape(10.dp))
+                                                                .background(if (isUnlocked) Color(0xFFF59E0B) else Color(0xFFD97706)),
                                                             contentAlignment = Alignment.Center
                                                         ) {
                                                             Text(
                                                                 text = if (isUnlocked) "Khám Phá" else "Mở Khóa >",
                                                                 fontSize = 8.5.sp,
                                                                 fontWeight = FontWeight.Bold,
-                                                                color = if (isUnlocked) Color.White else Color(0xFF0284C7)
+                                                                color = Color.White
                                                             )
                                                         }
                                                     }

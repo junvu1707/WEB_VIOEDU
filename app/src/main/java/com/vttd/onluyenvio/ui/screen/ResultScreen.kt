@@ -105,7 +105,7 @@ fun ResultScreen(
                     Column {
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Text(
-                                text = userProfile.studentName,
+                                text = userProfile.displayName,
                                 fontSize = 13.sp,
                                 fontWeight = FontWeight.Bold,
                                 color = Color.White
@@ -287,7 +287,7 @@ fun ResultScreen(
                 )
 
                 Text(
-                    text = "Chúc mừng thí sinh ${userProfile.studentName} đã hoàn thành Thử thách!",
+                    text = "Chúc mừng thí sinh ${userProfile.displayName} đã hoàn thành Thử thách!",
                     fontSize = 12.sp,
                     color = Color(0xFF475569)
                 )
