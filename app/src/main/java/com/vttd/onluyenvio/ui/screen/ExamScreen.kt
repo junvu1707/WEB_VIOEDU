@@ -1,0 +1,504 @@
+package com.vttd.onluyenvio.ui.screen
+
+import androidx.activity.compose.BackHandler
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.*
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.scale
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.compose.ui.window.Dialog
+import com.vttd.onluyenvio.data.model.ChallengeStage
+import com.vttd.onluyenvio.data.model.Question
+import com.vttd.onluyenvio.ui.components.*
+import com.vttd.onluyenvio.viewmodel.ExamState
+
+@Composable
+fun ExamScreen(
+    activeState: ExamState.Active,
+    onAnswerSubmitted: (questionId: String, answer: Any) -> Unit,
+    onPreviousClick: () -> Unit,
+    onNextClick: () -> Unit,
+    onJumpToQuestion: (index: Int) -> Unit,
+    onSubmitExamClick: () -> Unit,
+    onExitClick: () -> Unit
+) {
+    val currentQuestion = activeState.questions[activeState.currentIndex]
+    val currentAnswer = activeState.userAnswers[currentQuestion.id]
+
+    var showQuestionGrid by remember { mutableStateOf(true) }
+    var showExitDialog by remember { mutableStateOf(false) }
+
+    // Intercept system Back button & back gesture
+    BackHandler {
+        showExitDialog = true
+    }
+
+    val stage = ChallengeStage.getStageForRound(1)
+    val mins = activeState.timeRemainingSeconds / 60
+    val secs = activeState.timeRemainingSeconds % 60
+    val timeFormatted = String.format("%02d:%02d", mins, secs)
+
+    val roundTitle = when (activeState.currentIndex % 4) {
+        0 -> "Bài 1: Bé tinh mắt"
+        1 -> "Bài 2: Bé thông minh"
+        2 -> "Bài 3: Bé học vui"
+        else -> "Bài 5: Bé nhanh tay"
+    }
+
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(Color(0xFFECFDF5)) // Very pale pastel green background
+    ) {
+        // TOP RED/GOLD HEADER CARD (Matching Screenshots 1-7)
+        Card(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(8.dp),
+            shape = RoundedCornerShape(18.dp),
+            colors = CardDefaults.cardColors(containerColor = Color(0xFFB91C1C)), // Dark Red Header
+            border = BorderStroke(2.dp, Color(0xFFFDE047))
+        ) {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(10.dp)
+            ) {
+                // Top Row: Lớp & Round Title
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Text("🏛️", fontSize = 16.sp)
+                        Spacer(modifier = Modifier.width(6.dp))
+                        Text(
+                            text = "Lớp ${currentQuestion.grade}  Thử thách ${stage.id}",
+                            fontSize = 15.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = Color.White
+                        )
+                    }
+
+                    Box(
+                        modifier = Modifier
+                            .clip(RoundedCornerShape(12.dp))
+                            .background(Color(0xFF78350F))
+                            .padding(horizontal = 10.dp, vertical = 4.dp)
+                    ) {
+                        Text(
+                            text = roundTitle,
+                            fontSize = 12.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = Color.White
+                        )
+                    }
+                }
+
+                Spacer(modifier = Modifier.height(8.dp))
+
+                // Bottom Sub-bar Row: Timer, Answered Count, Submit, Exit
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    // Timer Pill
+                    Box(
+                        modifier = Modifier
+                            .clip(RoundedCornerShape(12.dp))
+                            .background(Color(0xFF78350F))
+                            .padding(horizontal = 10.dp, vertical = 4.dp)
+                    ) {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Text("⏱️", fontSize = 12.sp)
+                            Spacer(modifier = Modifier.width(4.dp))
+                            Text(timeFormatted, fontSize = 13.sp, fontWeight = FontWeight.Bold, color = Color.White)
+                        }
+                    }
+
+                    // Answered Count Pill
+                    Box(
+                        modifier = Modifier
+                            .clip(RoundedCornerShape(12.dp))
+                            .background(Color(0xFF78350F))
+                            .clickable { showQuestionGrid = !showQuestionGrid }
+                            .padding(horizontal = 10.dp, vertical = 4.dp)
+                    ) {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Text("📝", fontSize = 12.sp)
+                            Spacer(modifier = Modifier.width(4.dp))
+                            Text(
+                                text = "${activeState.userAnswers.size}/${activeState.questions.size} câu",
+                                fontSize = 12.sp,
+                                fontWeight = FontWeight.Bold,
+                                color = Color(0xFFFDE047)
+                            )
+                        }
+                    }
+
+                    // Nộp Bài Button
+                    Button(
+                        onClick = onSubmitExamClick,
+                        colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFF59E0B)),
+                        contentPadding = PaddingValues(horizontal = 12.dp, vertical = 4.dp),
+                        shape = RoundedCornerShape(10.dp)
+                    ) {
+                        Text("Nộp Bài", fontSize = 12.sp, fontWeight = FontWeight.Bold, color = Color.White)
+                    }
+
+                    // Thoát Button
+                    Button(
+                        onClick = { showExitDialog = true },
+                        colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF78350F)),
+                        contentPadding = PaddingValues(horizontal = 12.dp, vertical = 4.dp),
+                        shape = RoundedCornerShape(10.dp)
+                    ) {
+                        Text("Thoát", fontSize = 12.sp, fontWeight = FontWeight.Bold, color = Color.White)
+                    }
+                }
+            }
+        }
+
+        Column(
+            modifier = Modifier
+                .weight(1f)
+                .padding(horizontal = 8.dp)
+                .verticalScroll(rememberScrollState()),
+            verticalArrangement = Arrangement.spacedBy(10.dp)
+        ) {
+            // QUESTION JUMP MATRIX (Matching Screenshots 6 & 7)
+            AnimatedVisibility(visible = showQuestionGrid) {
+                Card(
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = RoundedCornerShape(16.dp),
+                    colors = CardDefaults.cardColors(containerColor = Color.White),
+                    border = BorderStroke(1.5.dp, Color(0xFFFDE047))
+                ) {
+                    Column(modifier = Modifier.padding(12.dp)) {
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Text(
+                                text = "DANH SÁCH 30 CÂU HỎI (Bấm số để nhảy câu):",
+                                fontSize = 11.sp,
+                                fontWeight = FontWeight.Bold,
+                                color = Color(0xFF1E293B)
+                            )
+                            IconButton(
+                                onClick = { showQuestionGrid = false },
+                                modifier = Modifier.size(24.dp)
+                            ) {
+                                Icon(Icons.Default.ExpandLess, contentDescription = null)
+                            }
+                        }
+
+                        Spacer(modifier = Modifier.height(8.dp))
+
+                        // Grid of 30 buttons (10 items per row x 3 rows)
+                        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                            for (row in 0 until 3) {
+                                Row(
+                                    modifier = Modifier.fillMaxWidth(),
+                                    horizontalArrangement = Arrangement.spacedBy(4.dp)
+                                ) {
+                                    for (col in 0 until 10) {
+                                        val qIdx = row * 10 + col
+                                        if (qIdx < activeState.questions.size) {
+                                            val qId = activeState.questions[qIdx].id
+                                            val isAnswered = activeState.userAnswers.containsKey(qId)
+                                            val isCurrent = qIdx == activeState.currentIndex
+
+                                            Box(
+                                                modifier = Modifier
+                                                    .weight(1f)
+                                                    .aspectRatio(1f)
+                                                    .clip(RoundedCornerShape(6.dp))
+                                                    .background(
+                                                        if (isCurrent) Color(0xFFEA580C)
+                                                        else if (isAnswered) Color(0xFF059669)
+                                                        else Color(0xFFF8FAFC)
+                                                    )
+                                                    .border(
+                                                        1.dp,
+                                                        if (isCurrent) Color(0xFF9A3412) else Color(0xFFCBD5E1),
+                                                        RoundedCornerShape(6.dp)
+                                                    )
+                                                    .clickable { onJumpToQuestion(qIdx) },
+                                                contentAlignment = Alignment.Center
+                                            ) {
+                                                Text(
+                                                    text = "${qIdx + 1}",
+                                                    fontSize = 11.sp,
+                                                    fontWeight = FontWeight.Bold,
+                                                    color = if (isCurrent || isAnswered) Color.White else Color(0xFF334155)
+                                                )
+                                            }
+                                        } else {
+                                            Spacer(modifier = Modifier.weight(1f))
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+
+            // QUESTION CARD CONTAINER
+            Card(
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(20.dp),
+                colors = CardDefaults.cardColors(containerColor = Color.White),
+                border = BorderStroke(1.5.dp, Color(0xFFFDE047))
+            ) {
+                Column(modifier = Modifier.padding(16.dp)) {
+                    // Question Header Tag
+                    val typeLabel = when (currentQuestion.type) {
+                        "tn" -> "Trắc nghiệm"
+                        "noi" -> "Bé tinh mắt: Nối cặp từ"
+                        "sx" -> "Bé nhanh tay: Sắp xếp câu"
+                        "dt" -> "Điền từ còn thiếu"
+                        else -> "Bé thông minh: Phân loại"
+                    }
+
+                    Text(
+                        text = "Câu ${activeState.currentIndex + 1} / ${activeState.questions.size} • $typeLabel (+10 ⭐)",
+                        fontSize = 13.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = Color(0xFFB45309)
+                    )
+
+                    Spacer(modifier = Modifier.height(8.dp))
+
+                    if (currentQuestion.type == "tn") {
+                        Text(
+                            text = currentQuestion.question,
+                            fontSize = 16.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = Color(0xFF0F172A),
+                            lineHeight = 22.sp
+                        )
+                        Spacer(modifier = Modifier.height(14.dp))
+                    }
+
+                    // Render dynamic item
+                    when (currentQuestion.type) {
+                        "tn" -> MultipleChoiceQuestionItem(
+                            question = currentQuestion,
+                            userAnswer = currentAnswer as? String,
+                            onAnswerSelected = { ans -> onAnswerSubmitted(currentQuestion.id, ans) }
+                        )
+                        "dt" -> FillInBlankQuestionItem(
+                            question = currentQuestion,
+                            userAnswer = currentAnswer as? String,
+                            onAnswerEntered = { ans -> onAnswerSubmitted(currentQuestion.id, ans) }
+                        )
+                        "sx" -> SentenceAssemblyQuestionItem(
+                            question = currentQuestion,
+                            userSequence = currentAnswer as? List<String>,
+                            onSequenceChanged = { seq -> onAnswerSubmitted(currentQuestion.id, seq) }
+                        )
+                        "noi" -> MatchingQuestionItem(
+                            question = currentQuestion,
+                            userMatches = currentAnswer as? Map<String, String>,
+                            onMatchesUpdated = { map -> onAnswerSubmitted(currentQuestion.id, map) }
+                        )
+                        else -> CategoryBasketQuestionItem(
+                            question = currentQuestion,
+                            userAnswer = currentAnswer as? Map<String, List<String>>,
+                            onAnswerChanged = { map -> onAnswerSubmitted(currentQuestion.id, map) }
+                        )
+                    }
+
+                    Spacer(modifier = Modifier.height(16.dp))
+
+                    // Previous / Next Question Buttons (Matching Screenshots)
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Button(
+                            onClick = onPreviousClick,
+                            enabled = activeState.currentIndex > 0,
+                            colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFE2E8F0)),
+                            shape = RoundedCornerShape(12.dp)
+                        ) {
+                            Text("◄ Câu trước", fontSize = 12.sp, fontWeight = FontWeight.Bold, color = Color(0xFF334155))
+                        }
+
+                        Button(
+                            onClick = onNextClick,
+                            enabled = activeState.currentIndex < activeState.questions.size - 1,
+                            colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF2563EB)),
+                            shape = RoundedCornerShape(12.dp)
+                        ) {
+                            Text("Câu sau ►", fontSize = 12.sp, fontWeight = FontWeight.Bold, color = Color.White)
+                        }
+                    }
+                }
+            }
+
+            // TEST AD BANNER (Matching bottom in Screenshots)
+            Card(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(vertical = 4.dp),
+                shape = RoundedCornerShape(8.dp),
+                colors = CardDefaults.cardColors(containerColor = Color.White),
+                border = BorderStroke(1.dp, Color(0xFFCBD5E1))
+            ) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 12.dp, vertical = 8.dp),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Box(
+                        modifier = Modifier
+                            .background(Color(0xFFFEF08A), RoundedCornerShape(4.dp))
+                            .padding(horizontal = 6.dp, vertical = 2.dp)
+                    ) {
+                        Text("Nice job!", fontSize = 11.sp, fontWeight = FontWeight.Bold, color = Color(0xFF854D0E))
+                    }
+
+                    Text("This is a 468x60 test ad.", fontSize = 11.sp, color = Color(0xFF64748B))
+
+                    Icon(Icons.Default.Info, contentDescription = null, tint = Color(0xFF0284C7), modifier = Modifier.size(16.dp))
+                }
+            }
+        }
+    }
+
+    // Custom Exit Confirmation Dialog matching User's Screenshot
+    if (showExitDialog) {
+        Dialog(onDismissRequest = { showExitDialog = false }) {
+            Card(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 10.dp),
+                shape = RoundedCornerShape(24.dp),
+                colors = CardDefaults.cardColors(containerColor = Color.White),
+                border = BorderStroke(2.dp, Color(0xFFFBBF24)) // Yellow/Gold border
+            ) {
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 20.dp, vertical = 20.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally
+                ) {
+                    // Top Icon: Blue Kitten Logo of the App (Replacing the scroll icon)
+                    Box(
+                        modifier = Modifier
+                            .size(58.dp)
+                            .clip(CircleShape)
+                            .background(Color.White)
+                            .border(1.5.dp, Color(0xFFF59E0B), CircleShape),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Image(
+                            painter = painterResource(id = com.vttd.onluyenvio.R.drawable.app_logo),
+                            contentDescription = "Logo Mèo Con",
+                            modifier = Modifier
+                                .fillMaxSize()
+                                .scale(1.25f),
+                            contentScale = androidx.compose.ui.layout.ContentScale.Crop
+                        )
+                    }
+
+                    Spacer(modifier = Modifier.height(12.dp))
+
+                    // Title: XÁC NHẬN
+                    Text(
+                        text = "XÁC NHẬN",
+                        fontSize = 18.sp,
+                        fontWeight = FontWeight.ExtraBold,
+                        color = Color(0xFF881337)
+                    )
+
+                    Spacer(modifier = Modifier.height(10.dp))
+
+                    // Message: Bạn muốn thoát bài thi?
+                    Text(
+                        text = "Bạn muốn thoát bài thi?",
+                        fontSize = 15.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = Color(0xFF1E293B)
+                    )
+
+                    Spacer(modifier = Modifier.height(22.dp))
+
+                    // Buttons Row: [ Có ] [ Không ]
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(12.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        // "Có" Button - Red Pill Button
+                        Button(
+                            onClick = {
+                                showExitDialog = false
+                                onExitClick()
+                            },
+                            modifier = Modifier
+                                .weight(1.2f)
+                                .height(46.dp),
+                            shape = RoundedCornerShape(14.dp),
+                            colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFDC2626)),
+                            contentPadding = PaddingValues(0.dp)
+                        ) {
+                            Text(
+                                text = "Có",
+                                fontSize = 15.sp,
+                                fontWeight = FontWeight.Bold,
+                                color = Color.White
+                            )
+                        }
+
+                        // "Không" Button - Light Grey Rounded Button
+                        Button(
+                            onClick = { showExitDialog = false },
+                            modifier = Modifier
+                                .weight(0.8f)
+                                .height(46.dp),
+                            shape = RoundedCornerShape(14.dp),
+                            colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFE2E8F0)),
+                            contentPadding = PaddingValues(0.dp)
+                        ) {
+                            Text(
+                                text = "Không",
+                                fontSize = 15.sp,
+                                fontWeight = FontWeight.Bold,
+                                color = Color(0xFF334155)
+                            )
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,283 @@
+package com.vttd.onluyenvio
+
+import android.os.Bundle
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
+import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.scale
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.lifecycle.viewmodel.compose.viewModel
+import com.vttd.onluyenvio.ui.components.BottomAdBanner
+import com.vttd.onluyenvio.ui.screen.ChallengeMapScreen
+import com.vttd.onluyenvio.ui.screen.ExamScreen
+import com.vttd.onluyenvio.ui.screen.HomeScreen
+import com.vttd.onluyenvio.ui.screen.ResultScreen
+import com.vttd.onluyenvio.ui.screen.SubjectSelectionScreen
+import com.vttd.onluyenvio.ui.screen.SyncScreen
+import com.vttd.onluyenvio.ui.screen.VipStoreScreen
+import com.vttd.onluyenvio.ui.theme.MyApplicationTheme
+import com.vttd.onluyenvio.viewmodel.ExamState
+import com.vttd.onluyenvio.viewmodel.ExamViewModel
+import kotlinx.coroutines.delay
+
+enum class ScreenRoute {
+    SPLASH,
+    HOME,
+    SUBJECT_SELECTION,
+    CHALLENGE_MAP,
+    EXAM,
+    RESULT,
+    VIP_STORE,
+    SYNC
+}
+
+class MainActivity : ComponentActivity() {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        enableEdgeToEdge()
+        setContent {
+            MyApplicationTheme {
+                val viewModel: ExamViewModel = viewModel()
+                val userProfile by viewModel.userProfile.collectAsState()
+
+                Scaffold(
+                    modifier = Modifier.fillMaxSize(),
+                    bottomBar = {
+                        BottomAdBanner(
+                            userProfile = userProfile
+                        )
+                    }
+                ) { innerPadding ->
+                    Box(modifier = Modifier.padding(innerPadding)) {
+                        AppNavigation(viewModel = viewModel)
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+fun AppNavigation(
+    modifier: Modifier = Modifier,
+    viewModel: ExamViewModel
+) {
+    var currentRoute by remember { mutableStateOf(ScreenRoute.SPLASH) }
+    val userProfile by viewModel.userProfile.collectAsState()
+    val examState by viewModel.examState.collectAsState()
+
+    // Automatically transition to RESULT when exam finishes
+    LaunchedEffect(examState) {
+        if (examState is ExamState.Finished) {
+            currentRoute = ScreenRoute.RESULT
+        } else if (examState is ExamState.Active && currentRoute != ScreenRoute.EXAM && currentRoute != ScreenRoute.SPLASH) {
+            currentRoute = ScreenRoute.EXAM
+        }
+    }
+
+    when (currentRoute) {
+        ScreenRoute.SPLASH -> SplashScreen(
+            onSplashFinished = { currentRoute = ScreenRoute.HOME }
+        )
+
+        ScreenRoute.HOME -> HomeScreen(
+            userProfile = userProfile,
+            onGradeSelected = { grade -> viewModel.selectGrade(grade) },
+            onStartExamClick = { grade, subjects, round ->
+                viewModel.startExam(grade, subjects, round, 30)
+                currentRoute = ScreenRoute.EXAM
+            },
+            onVipStoreClick = { currentRoute = ScreenRoute.VIP_STORE },
+            onSelectAvatar = { avatarId -> viewModel.preferencesRepo.selectAvatar(avatarId) },
+            onEquipHair = { id -> viewModel.preferencesRepo.equipHair(id) },
+            onEquipClothes = { id -> viewModel.preferencesRepo.equipClothes(id) },
+            onEquipAccessory = { id -> viewModel.preferencesRepo.equipAccessory(id) },
+            onBuyAvatarWithStars = { avatarId, stars -> viewModel.preferencesRepo.unlockAvatarWithStars(avatarId, stars) },
+            onToggleSound = { viewModel.preferencesRepo.toggleSound() },
+            onUpdateStudentName = { name -> viewModel.updateStudentName(name) }
+        )
+
+        ScreenRoute.SUBJECT_SELECTION -> SubjectSelectionScreen(
+            userProfile = userProfile,
+            onBackClick = { currentRoute = ScreenRoute.HOME },
+            onStartExam = { grade, subjects, round, count ->
+                viewModel.startExam(grade, subjects, round, count)
+                currentRoute = ScreenRoute.EXAM
+            }
+        )
+
+        ScreenRoute.CHALLENGE_MAP -> ChallengeMapScreen(
+            userProfile = userProfile,
+            onBackClick = { currentRoute = ScreenRoute.HOME },
+            onSelectRound = { round ->
+                viewModel.startExam(
+                    grade = userProfile.selectedGrade,
+                    selectedSubjects = listOf("toan", "tv", "tta", "ta"),
+                    round = round,
+                    questionCount = 30
+                )
+                currentRoute = ScreenRoute.EXAM
+            }
+        )
+
+        ScreenRoute.EXAM -> {
+            when (val state = examState) {
+                is ExamState.Active -> ExamScreen(
+                    activeState = state,
+                    onAnswerSubmitted = { qId, ans -> viewModel.submitAnswer(qId, ans) },
+                    onPreviousClick = { viewModel.goToPreviousQuestion() },
+                    onNextClick = { viewModel.goToNextQuestion() },
+                    onJumpToQuestion = { idx -> viewModel.jumpToQuestion(idx) },
+                    onSubmitExamClick = { viewModel.submitExam() },
+                    onExitClick = {
+                        viewModel.resetToIdle()
+                        currentRoute = ScreenRoute.HOME
+                    }
+                )
+                else -> {
+                    SubjectSelectionScreen(
+                        userProfile = userProfile,
+                        onBackClick = { currentRoute = ScreenRoute.HOME },
+                        onStartExam = { g, s, r, c -> viewModel.startExam(g, s, r, c) }
+                    )
+                }
+            }
+        }
+
+        ScreenRoute.RESULT -> {
+            val finishedState = examState as? ExamState.Finished
+            if (finishedState != null) {
+                ResultScreen(
+                    finishedState = finishedState,
+                    userProfile = userProfile,
+                    onRetryClick = {
+                        viewModel.resetToIdle()
+                        currentRoute = ScreenRoute.SUBJECT_SELECTION
+                    },
+                    onHomeClick = {
+                        viewModel.resetToIdle()
+                        currentRoute = ScreenRoute.HOME
+                    },
+                    onSelectOtherExamClick = {
+                        viewModel.resetToIdle()
+                        currentRoute = ScreenRoute.SUBJECT_SELECTION
+                    },
+                    onWatchAdRewardClick = {
+                        viewModel.preferencesRepo.addRewards(30, 30)
+                    },
+                    onSelectAvatar = { avatarId -> viewModel.preferencesRepo.selectAvatar(avatarId) },
+                    onEquipHair = { id -> viewModel.preferencesRepo.equipHair(id) },
+                    onEquipClothes = { id -> viewModel.preferencesRepo.equipClothes(id) },
+                    onEquipAccessory = { id -> viewModel.preferencesRepo.equipAccessory(id) },
+                    onBuyAvatarWithStars = { avatarId, stars -> viewModel.preferencesRepo.unlockAvatarWithStars(avatarId, stars) }
+                )
+            } else {
+                currentRoute = ScreenRoute.HOME
+            }
+        }
+
+        ScreenRoute.VIP_STORE -> VipStoreScreen(
+            userProfile = userProfile,
+            onBackClick = { currentRoute = ScreenRoute.HOME },
+            onBuyVipPackage = { tier -> viewModel.buyVipPackage(tier) }
+        )
+
+        ScreenRoute.SYNC -> SyncScreen(
+            onBackClick = { currentRoute = ScreenRoute.HOME }
+        )
+    }
+}
+
+@Composable
+fun SplashScreen(
+    onSplashFinished: () -> Unit
+) {
+    LaunchedEffect(Unit) {
+        delay(1600)
+        onSplashFinished()
+    }
+
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(
+                Brush.verticalGradient(
+                    colors = listOf(
+                        Color(0xFFFFFBEB),
+                        Color(0xFFFEF08A),
+                        Color(0xFFFDE047)
+                    )
+                )
+            )
+            .clickable { onSplashFinished() },
+        contentAlignment = Alignment.Center
+    ) {
+        Column(
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.Center
+        ) {
+            // Cute Kitten Logo Badge (Tràn to toàn bộ hình tròn)
+            Box(
+                modifier = Modifier
+                    .size(160.dp)
+                    .clip(CircleShape)
+                    .background(Color.White)
+                    .border(4.dp, Color(0xFFF59E0B), CircleShape),
+                contentAlignment = Alignment.Center
+            ) {
+                Image(
+                    painter = painterResource(id = R.drawable.app_logo),
+                    contentDescription = "Logo Mèo Con Vioedu",
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .scale(1.25f),
+                    contentScale = ContentScale.Crop
+                )
+            }
+
+            Spacer(modifier = Modifier.height(20.dp))
+
+            Text(
+                text = "Ôn Luyện Vio",
+                fontSize = 32.sp,
+                fontWeight = FontWeight.ExtraBold,
+                color = Color(0xFF991B1B)
+            )
+
+            Spacer(modifier = Modifier.height(6.dp))
+
+            Text(
+                text = "Cùng Mèo Con Học Giỏi Mỗi Ngày 🐱✨",
+                fontSize = 15.sp,
+                fontWeight = FontWeight.Bold,
+                color = Color(0xFFB45309)
+            )
+
+            Spacer(modifier = Modifier.height(28.dp))
+
+            CircularProgressIndicator(
+                color = Color(0xFFEA580C),
+                modifier = Modifier.size(32.dp)
+            )
+        }
+    }
+}

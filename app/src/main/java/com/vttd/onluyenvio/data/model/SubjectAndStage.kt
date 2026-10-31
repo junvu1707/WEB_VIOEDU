@@ -1,0 +1,167 @@
+package com.vttd.onluyenvio.data.model
+
+import com.vttd.onluyenvio.R
+
+data class Subject(
+    val id: String, // "toan", "tv", "ta", "tta"
+    val name: String, // "Toán", "Tiếng Việt / Ngữ Văn", "Tiếng Anh", "Toán Tiếng Anh"
+    val iconResName: String,
+    val description: String,
+    val primaryColorHex: String
+) {
+    companion object {
+        fun getAllSubjects(grade: Int): List<Subject> {
+            val tvName = if (grade >= 6) "Ngữ Văn" else "Tiếng Việt"
+            return listOf(
+                Subject("toan", "Toán", "functions", "Số học, đại số, hình học & toán đố", "#EAB308"),
+                Subject("tv", tvName, "menu_book", "Từ vựng, ngữ pháp & đọc hiểu", "#EF4444"),
+                Subject("ta", "Tiếng Anh", "language", "Grammar, Vocabulary & Communication", "#8B5CF6"),
+                Subject("tta", "Toán Tiếng Anh", "calculate", "Math in English, thuật ngữ quốc tế", "#3B82F6")
+            )
+        }
+    }
+}
+
+data class ChallengeStage(
+    val id: Int,
+    val name: String,
+    val roundsRange: IntRange,
+    val basicRatio: Int,
+    val advancedRatio: Int,
+    val description: String,
+    val badgeIconName: String,
+    val emojiIcon: String = "🐱",
+    val imageRes: Int = 0
+) {
+    companion object {
+        val ALL_STAGES = listOf(
+            ChallengeStage(
+                id = 1,
+                name = "Mèo con chăm học",
+                roundsRange = 1..6,
+                basicRatio = 70,
+                advancedRatio = 30,
+                description = "70% Cơ bản SGK + 30% Nâng cao nhẹ",
+                badgeIconName = "pets",
+                emojiIcon = "🐱",
+                imageRes = R.drawable.stage_meo_con
+            ),
+            ChallengeStage(
+                id = 2,
+                name = "Khám phá thế giới",
+                roundsRange = 7..12,
+                basicRatio = 70,
+                advancedRatio = 30,
+                description = "70% Cơ bản SGK + 30% Nâng cao",
+                badgeIconName = "explore",
+                emojiIcon = "🌍",
+                imageRes = R.drawable.stage_kham_pha
+            ),
+            ChallengeStage(
+                id = 3,
+                name = "Bay tới ngân hà",
+                roundsRange = 13..15,
+                basicRatio = 50,
+                advancedRatio = 50,
+                description = "50% Cơ bản + 50% Nâng cao tư duy logic",
+                badgeIconName = "rocket_launch",
+                emojiIcon = "🚀",
+                imageRes = R.drawable.stage_bay_ngan_ha
+            ),
+            ChallengeStage(
+                id = 4,
+                name = "Chinh phục đỉnh cao",
+                roundsRange = 16..18,
+                basicRatio = 30,
+                advancedRatio = 70,
+                description = "30% Cơ bản + 70% Nâng cao tư duy chuyên sâu",
+                badgeIconName = "emoji_events",
+                emojiIcon = "🏆",
+                imageRes = R.drawable.stage_chinh_phuc
+            )
+        )
+
+        fun getStageForRound(round: Int): ChallengeStage {
+            return ALL_STAGES.find { round in it.roundsRange } ?: ALL_STAGES.first()
+        }
+    }
+}
+
+enum class VipTier {
+    FREE,
+    VIP_LEVEL_1,
+    VIP_LEVEL_2,
+    SIEU_VIP
+}
+
+data class ChibiAvatarItem(
+    val id: String,
+    val name: String,
+    val description: String = "",
+    val category: String = "Bé Gái", // "Bé Gái" hoặc "Bé Trai"
+    val priceStars: Int = 0,
+    val emojiIcon: String = "👧",
+    val assetFileName: String = ""
+) {
+    companion object {
+        val SAMPLE_AVATARS = listOf(
+            // --- BÉ GÁI (FEMALE) ---
+            ChibiAvatarItem("chibi_f1", "Cô bé gấu nâu", "", "Bé Gái", 0, "🐻", "Screenshot 2026-10-30 225531.png"),
+            ChibiAvatarItem("chibi_f2", "Công chúa tóc mây", "", "Bé Gái", 0, "💐", "Screenshot 2026-10-30 223121.png"),
+            ChibiAvatarItem("chibi_f3", "Tóc ngắn tinh nghịch", "", "Bé Gái", 300, "💇‍♀️", "Screenshot 2026-10-30 223229.png"),
+            ChibiAvatarItem("chibi_f4", "Cô bé hoa đào", "", "Bé Gái", 300, "🌸", "Screenshot 2026-10-30 223421.png"),
+            ChibiAvatarItem("chibi_f5", "Cô bé ham ăn", "", "Bé Gái", 300, "🍡", "Screenshot 2026-10-30 223528.png"),
+            ChibiAvatarItem("chibi_f6", "Cô bé đầm dưa hấu", "", "Bé Gái", 300, "🍉", "Screenshot 2026-10-30 223559.png"),
+            ChibiAvatarItem("chibi_f7", "Cô bé tinh nghịch", "", "Bé Gái", 300, "🌱", "Screenshot 2026-10-31 100100.png"),
+            ChibiAvatarItem("chibi_f8", "Cô bé dễ thương", "", "Bé Gái", 300, "🐰", "Screenshot 2026-10-31 100135.png"),
+            ChibiAvatarItem("chibi_f9", "Cô bé nhút nhát", "", "Bé Gái", 300, "🎀", "Screenshot 2026-10-31 100145.png"),
+            ChibiAvatarItem("chibi_f10", "Cô bé năng động", "", "Bé Gái", 300, "✨", "Screenshot 2026-10-31 100426.png"),
+            ChibiAvatarItem("chibi_f11", "Công chúa mộng mơ", "", "Bé Gái", 300, "👑", "Screenshot 2026-10-31 100434.png"),
+
+            // --- BÉ TRAI (MALE) ---
+            ChibiAvatarItem("chibi_m1", "Cậu bé tai thỏ trắng", "", "Bé Trai", 0, "🐰", "Screenshot 2026-10-30 223312.png"),
+            ChibiAvatarItem("chibi_m2", "Cậu bé chăm chỉ", "", "Bé Trai", 0, "🎒", "Screenshot 2026-10-30 223342.png"),
+            ChibiAvatarItem("chibi_m3", "Cậu bé sành điệu", "", "Bé Trai", 300, "👑", "Screenshot 2026-10-30 230632.png"),
+            ChibiAvatarItem("chibi_m4", "Cậu bé thể thao", "", "Bé Trai", 300, "🧢", "Screenshot 2026-10-30 230640.png"),
+            ChibiAvatarItem("chibi_m5", "Trạng nguyên nhí", "", "Bé Trai", 300, "🎓", "Screenshot 2026-10-30 230645.png"),
+            ChibiAvatarItem("chibi_m7", "Chiến sĩ nhí", "", "Bé Trai", 300, "🐱", "Screenshot 2026-10-31 100628.png"),
+            ChibiAvatarItem("chibi_m9", "Nam sinh thanh lịch", "", "Bé Trai", 300, "👓", "Screenshot 2026-10-31 100713.png"),
+            ChibiAvatarItem("chibi_m10", "Cậu bé đáng yêu", "", "Bé Trai", 300, "🐻", "Screenshot 2026-10-31 100736.png")
+        )
+
+        val HAIR_ITEMS = emptyList<ChibiAvatarItem>()
+        val CLOTHES_ITEMS = emptyList<ChibiAvatarItem>()
+        val ACCESSORY_ITEMS = emptyList<ChibiAvatarItem>()
+    }
+}
+
+data class UserProfile(
+    val studentName: String = "Cô bé dễ thương",
+    val selectedGrade: Int = 4, // 1..9
+    val vipTier: VipTier = VipTier.FREE,
+    val unlockedRound: Int = 3, // 1..20
+    val coins: Int = 180,
+    val totalStars: Int = 180,
+    val completedExamsCount: Int = 5,
+    val highestScore: Int = 300,
+    val currentAvatarId: String = "chibi_f1",
+    val equippedHairId: String = "hair_none",
+    val equippedClothesId: String = "cloth_none",
+    val equippedAccessoryId: String = "acc_none",
+    val unlockedAvatarIds: Set<String> = setOf(
+        "chibi_f1", "chibi_f2", "chibi_m1", "chibi_m2"
+    ),
+    val soundEnabled: Boolean = true
+) {
+    val isAdmin: Boolean
+        get() {
+            val name = studentName.trim().lowercase()
+            return name == "testapp" || name == "uyenlp1310"
+        }
+
+    fun isGradeUnlocked(grade: Int): Boolean {
+        if (isAdmin || vipTier == VipTier.SIEU_VIP) return true
+        if (vipTier == VipTier.VIP_LEVEL_1 || vipTier == VipTier.VIP_LEVEL_2) return true
+        return true
+    }
+}
