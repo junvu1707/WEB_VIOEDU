@@ -31,6 +31,7 @@ fun AccountInfoModal(
     onUpdateStudentName: (String) -> Unit = {}
 ) {
     var showEditNameDialog by remember { mutableStateOf(false) }
+    var showPrivacyPolicyModal by remember { mutableStateOf(false) }
     var inputName by remember { mutableStateOf(userProfile.studentName) }
 
     val activeAvatar = ChibiAvatarItem.SAMPLE_AVATARS.find { it.id == userProfile.currentAvatarId }
@@ -274,7 +275,7 @@ fun AccountInfoModal(
                     onClick = onToggleSound,
                     modifier = Modifier
                         .fillMaxWidth()
-                        .height(48.dp),
+                        .height(44.dp),
                     shape = RoundedCornerShape(12.dp)
                 ) {
                     Icon(
@@ -282,8 +283,27 @@ fun AccountInfoModal(
                         contentDescription = null
                     )
                     Spacer(modifier = Modifier.width(8.dp))
-                    Text(if (userProfile.soundEnabled) "Âm Thanh: ĐANG BẬT 🔊" else "Âm Thanh: ĐÃ TẮT 🔇")
+                    Text(if (userProfile.soundEnabled) "Âm Thanh: ĐANG BẬT 🔊" else "Âm Thanh: ĐÃ TẮT 🔇", fontSize = 12.sp)
                 }
+
+                OutlinedButton(
+                    onClick = { showPrivacyPolicyModal = true },
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(44.dp),
+                    shape = RoundedCornerShape(12.dp),
+                    border = BorderStroke(1.dp, Color(0xFF0284C7))
+                ) {
+                    Icon(Icons.Default.Security, contentDescription = null, tint = Color(0xFF0284C7))
+                    Spacer(modifier = Modifier.width(8.dp))
+                    Text("CHÍNH SÁCH BẢO MẬT & BẢN QUYỀN 🔒", fontWeight = FontWeight.Bold, color = Color(0xFF0284C7), fontSize = 11.5.sp)
+                }
+            }
+
+            if (showPrivacyPolicyModal) {
+                PrivacyPolicyModal(
+                    onDismiss = { showPrivacyPolicyModal = false }
+                )
             }
 
             Spacer(modifier = Modifier.weight(1f))

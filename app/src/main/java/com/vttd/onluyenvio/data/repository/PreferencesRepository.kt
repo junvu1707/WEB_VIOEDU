@@ -352,7 +352,7 @@ class PreferencesRepository(context: Context) {
 
                 val jsonBody = """
                     {
-                        "subject": "ĐĂNG KÝ TÀI KHOẢN VIP VIOEDU - ${accountName.escapeJson()}",
+                        "subject": "ĐĂNG KÝ TÀI KHOẢN VIP ÔN LUYỆN - ${accountName.escapeJson()}",
                         "Tài_khoản": "${accountName.escapeJson()}",
                         "Email_phụ_huynh": "${parentEmail.escapeJson()}",
                         "ID_thiết_bị": "${deviceId.escapeJson()}",

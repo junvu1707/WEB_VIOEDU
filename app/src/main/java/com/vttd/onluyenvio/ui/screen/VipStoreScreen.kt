@@ -360,6 +360,24 @@ fun VipStoreScreen(
                         }
                     }
 
+                    Spacer(modifier = Modifier.height(12.dp))
+
+                    // DISCLAIMER CARD
+                    Card(
+                        modifier = Modifier.fillMaxWidth(),
+                        shape = RoundedCornerShape(12.dp),
+                        colors = CardDefaults.cardColors(containerColor = Color(0xFFFEF2F2)),
+                        border = BorderStroke(1.dp, Color(0xFFFCA5A5))
+                    ) {
+                        Text(
+                            text = "⚠️ Tuyên bố độc lập: Gói VIP hỗ trợ mở khóa tính năng ứng dụng Ôn Luyện Vio. Phần mềm hoàn toàn độc lập và KHÔNG LIÊN QUAN đến cuộc thi VioEdu hay bất kỳ đơn vị tổ chức cuộc thi trực tuyến nào.",
+                            fontSize = 10.5.sp,
+                            color = Color(0xFF991B1B),
+                            lineHeight = 15.sp,
+                            modifier = Modifier.padding(10.dp)
+                        )
+                    }
+
                     Spacer(modifier = Modifier.height(10.dp))
                 }
             }
