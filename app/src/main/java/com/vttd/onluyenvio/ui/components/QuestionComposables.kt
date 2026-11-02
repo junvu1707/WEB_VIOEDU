@@ -293,7 +293,12 @@ fun CategoryBasketQuestionItem(
 
                     if (wordsInBasket.isNotEmpty()) {
                         Spacer(modifier = Modifier.height(6.dp))
-                        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                        @OptIn(ExperimentalLayoutApi::class)
+                        FlowRow(
+                            horizontalArrangement = Arrangement.spacedBy(6.dp),
+                            verticalArrangement = Arrangement.spacedBy(6.dp),
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
                             wordsInBasket.forEach { w ->
                                 Box(
                                     modifier = Modifier
@@ -329,7 +334,12 @@ fun CategoryBasketQuestionItem(
                 Text(text = "Từ cần xếp vào giỏ (${remainingWords.size} từ còn lại):", fontSize = 12.sp, fontWeight = FontWeight.Bold, color = Color(0xFF78350F))
                 Spacer(modifier = Modifier.height(8.dp))
 
-                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                @OptIn(ExperimentalLayoutApi::class)
+                FlowRow(
+                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                    verticalArrangement = Arrangement.spacedBy(6.dp),
+                    modifier = Modifier.fillMaxWidth()
+                ) {
                     remainingWords.forEach { w ->
                         val isSelected = selectedWord == w
                         Box(
@@ -410,7 +420,12 @@ fun SentenceAssemblyQuestionItem(
                             color = Color(0xFF94A3B8)
                         )
                     } else {
-                        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                        @OptIn(ExperimentalLayoutApi::class)
+                        FlowRow(
+                            horizontalArrangement = Arrangement.spacedBy(6.dp),
+                            verticalArrangement = Arrangement.spacedBy(6.dp),
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
                             assembledList.forEach { word ->
                                 Box(
                                     modifier = Modifier
@@ -451,7 +466,12 @@ fun SentenceAssemblyQuestionItem(
 
                 Spacer(modifier = Modifier.height(8.dp))
 
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                @OptIn(ExperimentalLayoutApi::class)
+                FlowRow(
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp),
+                    modifier = Modifier.fillMaxWidth()
+                ) {
                     remainingPool.forEach { word ->
                         Card(
                             modifier = Modifier.clickable {

@@ -52,16 +52,24 @@ fun ExamScreen(
         showExitDialog = true
     }
 
-    val stage = ChallengeStage.getStageForRound(1)
+    val stage = ChallengeStage.getStageForRound(activeState.round)
     val mins = activeState.timeRemainingSeconds / 60
     val secs = activeState.timeRemainingSeconds % 60
     val timeFormatted = String.format("%02d:%02d", mins, secs)
 
-    val roundTitle = when (activeState.currentIndex % 4) {
-        0 -> "Bài 1: Bé tinh mắt"
-        1 -> "Bài 2: Bé thông minh"
-        2 -> "Bài 3: Bé học vui"
-        else -> "Bài 5: Bé nhanh tay"
+    val subjectsText = remember(activeState.selectedSubjects) {
+        if (activeState.selectedSubjects.size == 1) {
+            val singleName = when (activeState.selectedSubjects.first().lowercase()) {
+                "toan" -> "Toán"
+                "tv" -> "Tiếng Việt"
+                "tta" -> "Toán Tiếng Anh"
+                "ta" -> "Tiếng Anh"
+                else -> "Toán"
+            }
+            "Môn: $singleName"
+        } else {
+            "Môn: Tổng hợp"
+        }
     }
 
     Column(
@@ -69,21 +77,24 @@ fun ExamScreen(
             .fillMaxSize()
             .background(Color(0xFFECFDF5)) // Very pale pastel green background
     ) {
-        // TOP RED/GOLD HEADER CARD (Matching Screenshots 1-7)
-        Card(
+        // TOP RED-ORANGE PASTEL GRADIENT HEADER BAR (Matching Home Screen Banner Theme)
+        Box(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(8.dp),
-            shape = RoundedCornerShape(18.dp),
-            colors = CardDefaults.cardColors(containerColor = Color(0xFFB91C1C)), // Dark Red Header
-            border = BorderStroke(2.dp, Color(0xFFFDE047))
+                .padding(8.dp)
+                .clip(RoundedCornerShape(18.dp))
+                .background(
+                    androidx.compose.ui.graphics.Brush.horizontalGradient(
+                        colors = listOf(Color(0xFFF87171), Color(0xFFFB923C))
+                    )
+                )
+                .border(2.dp, Color(0xFFFDE047), RoundedCornerShape(18.dp))
+                .padding(10.dp)
         ) {
             Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(10.dp)
+                modifier = Modifier.fillMaxWidth()
             ) {
-                // Top Row: Lớp & Round Title
+                // Top Row: Lớp _ Thử thách & Môn thi
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceBetween,
@@ -93,24 +104,25 @@ fun ExamScreen(
                         Text("🏛️", fontSize = 16.sp)
                         Spacer(modifier = Modifier.width(6.dp))
                         Text(
-                            text = "Lớp ${currentQuestion.grade}  Thử thách ${stage.id}",
+                            text = "Lớp ${currentQuestion.grade} _ Thử thách ${stage.id}",
                             fontSize = 15.sp,
-                            fontWeight = FontWeight.Bold,
+                            fontWeight = FontWeight.ExtraBold,
                             color = Color.White
                         )
                     }
 
                     Box(
                         modifier = Modifier
-                            .clip(RoundedCornerShape(12.dp))
-                            .background(Color(0xFF78350F))
-                            .padding(horizontal = 10.dp, vertical = 4.dp)
+                            .clip(RoundedCornerShape(10.dp))
+                            .background(Color(0xFFFEF3C7))
+                            .border(1.dp, Color(0xFFF59E0B), RoundedCornerShape(10.dp))
+                            .padding(horizontal = 9.dp, vertical = 3.dp)
                     ) {
                         Text(
-                            text = roundTitle,
-                            fontSize = 12.sp,
+                            text = subjectsText,
+                            fontSize = 11.5.sp,
                             fontWeight = FontWeight.Bold,
-                            color = Color.White
+                            color = Color(0xFF92400E)
                         )
                     }
                 }
@@ -126,33 +138,35 @@ fun ExamScreen(
                     // Timer Pill
                     Box(
                         modifier = Modifier
-                            .clip(RoundedCornerShape(12.dp))
-                            .background(Color(0xFF78350F))
-                            .padding(horizontal = 10.dp, vertical = 4.dp)
+                            .clip(RoundedCornerShape(10.dp))
+                            .background(Color(0xFFFEF3C7))
+                            .border(1.dp, Color(0xFFF59E0B), RoundedCornerShape(10.dp))
+                            .padding(horizontal = 8.dp, vertical = 3.dp)
                     ) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
-                            Text("⏱️", fontSize = 12.sp)
-                            Spacer(modifier = Modifier.width(4.dp))
-                            Text(timeFormatted, fontSize = 13.sp, fontWeight = FontWeight.Bold, color = Color.White)
+                            Text("⏱️", fontSize = 11.sp)
+                            Spacer(modifier = Modifier.width(3.dp))
+                            Text(timeFormatted, fontSize = 12.sp, fontWeight = FontWeight.Bold, color = Color(0xFF92400E))
                         }
                     }
 
                     // Answered Count Pill
                     Box(
                         modifier = Modifier
-                            .clip(RoundedCornerShape(12.dp))
-                            .background(Color(0xFF78350F))
+                            .clip(RoundedCornerShape(10.dp))
+                            .background(Color(0xFFFEF3C7))
+                            .border(1.dp, Color(0xFFF59E0B), RoundedCornerShape(10.dp))
                             .clickable { showQuestionGrid = !showQuestionGrid }
-                            .padding(horizontal = 10.dp, vertical = 4.dp)
+                            .padding(horizontal = 8.dp, vertical = 3.dp)
                     ) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
-                            Text("📝", fontSize = 12.sp)
-                            Spacer(modifier = Modifier.width(4.dp))
+                            Text("📝", fontSize = 11.sp)
+                            Spacer(modifier = Modifier.width(3.dp))
                             Text(
                                 text = "${activeState.userAnswers.size}/${activeState.questions.size} câu",
                                 fontSize = 12.sp,
                                 fontWeight = FontWeight.Bold,
-                                color = Color(0xFFFDE047)
+                                color = Color(0xFF92400E)
                             )
                         }
                     }
@@ -160,21 +174,21 @@ fun ExamScreen(
                     // Nộp Bài Button
                     Button(
                         onClick = onSubmitExamClick,
-                        colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFF59E0B)),
-                        contentPadding = PaddingValues(horizontal = 12.dp, vertical = 4.dp),
+                        colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF10B981)),
+                        contentPadding = PaddingValues(horizontal = 10.dp, vertical = 2.dp),
                         shape = RoundedCornerShape(10.dp)
                     ) {
-                        Text("Nộp Bài", fontSize = 12.sp, fontWeight = FontWeight.Bold, color = Color.White)
+                        Text("Nộp Bài", fontSize = 12.sp, fontWeight = FontWeight.ExtraBold, color = Color.White)
                     }
 
                     // Thoát Button
                     Button(
                         onClick = { showExitDialog = true },
-                        colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF78350F)),
-                        contentPadding = PaddingValues(horizontal = 12.dp, vertical = 4.dp),
+                        colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFEF4444)),
+                        contentPadding = PaddingValues(horizontal = 10.dp, vertical = 2.dp),
                         shape = RoundedCornerShape(10.dp)
                     ) {
-                        Text("Thoát", fontSize = 12.sp, fontWeight = FontWeight.Bold, color = Color.White)
+                        Text("Thoát", fontSize = 12.sp, fontWeight = FontWeight.ExtraBold, color = Color.White)
                     }
                 }
             }

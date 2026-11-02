@@ -23,7 +23,8 @@ sealed class ExamState {
         val currentIndex: Int = 0,
         val userAnswers: Map<String, Any> = emptyMap(), // Question ID -> Answer
         val timeRemainingSeconds: Int = 1200, // 20 mins default
-        val selectedSubjects: List<String>
+        val selectedSubjects: List<String>,
+        val round: Int = 1
     ) : ExamState()
     data class Finished(
         val totalQuestions: Int,
@@ -54,12 +55,26 @@ class ExamViewModel(application: Application) : AndroidViewModel(application) {
 
     private var timerJob: Job? = null
 
+    var lastGrade: Int = 4
+        private set
+    var lastSelectedSubjects: List<String> = listOf("toan", "tv", "tta", "ta")
+        private set
+    var lastRound: Int = 1
+        private set
+    var lastQuestionCount: Int = 30
+        private set
+
     fun startExam(
         grade: Int,
         selectedSubjects: List<String>,
         round: Int = 1,
         questionCount: Int = 30
     ) {
+        lastGrade = grade
+        lastSelectedSubjects = selectedSubjects
+        lastRound = round
+        lastQuestionCount = questionCount
+
         viewModelScope.launch {
             _examState.value = ExamState.Loading
 
@@ -75,11 +90,16 @@ class ExamViewModel(application: Application) : AndroidViewModel(application) {
                 currentIndex = 0,
                 userAnswers = emptyMap(),
                 timeRemainingSeconds = questionCount * 45, // 45 seconds per question
-                selectedSubjects = selectedSubjects
+                selectedSubjects = selectedSubjects,
+                round = round
             )
 
             startTimer()
         }
+    }
+
+    fun retryExam() {
+        startExam(lastGrade, lastSelectedSubjects, lastRound, lastQuestionCount)
     }
 
     private fun startTimer() {

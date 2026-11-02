@@ -154,11 +154,9 @@ fun AppNavigation(
                     }
                 )
                 else -> {
-                    SubjectSelectionScreen(
-                        userProfile = userProfile,
-                        onBackClick = { currentRoute = ScreenRoute.HOME },
-                        onStartExam = { g, s, r, c -> viewModel.startExam(g, s, r, c) }
-                    )
+                    LaunchedEffect(Unit) {
+                        currentRoute = ScreenRoute.HOME
+                    }
                 }
             }
         }
@@ -170,8 +168,8 @@ fun AppNavigation(
                     finishedState = finishedState,
                     userProfile = userProfile,
                     onRetryClick = {
-                        viewModel.resetToIdle()
-                        currentRoute = ScreenRoute.SUBJECT_SELECTION
+                        viewModel.retryExam()
+                        currentRoute = ScreenRoute.EXAM
                     },
                     onHomeClick = {
                         viewModel.resetToIdle()
@@ -179,7 +177,7 @@ fun AppNavigation(
                     },
                     onSelectOtherExamClick = {
                         viewModel.resetToIdle()
-                        currentRoute = ScreenRoute.SUBJECT_SELECTION
+                        currentRoute = ScreenRoute.HOME
                     },
                     onWatchAdRewardClick = {
                         viewModel.preferencesRepo.addRewards(30, 30)

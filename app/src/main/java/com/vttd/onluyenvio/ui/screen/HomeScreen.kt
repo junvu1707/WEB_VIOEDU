@@ -179,21 +179,70 @@ fun HomeScreen(
                     }
                 }
 
-                // RIGHT SIDE: Star button & Logo Badge on EXTREME FAR RIGHT
+                // RIGHT SIDE: 2 Rows of Controls on Left, Logo Badge on EXTREME FAR RIGHT
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(6.dp)
                 ) {
-                    // Star count button (Nút số sao) - Soft pastel gold style
-                    Box(
-                        modifier = Modifier
-                            .clip(RoundedCornerShape(12.dp))
-                            .background(Color(0xFFFEF3C7))
-                            .border(1.dp, Color(0xFFF59E0B), RoundedCornerShape(12.dp))
-                            .clickable { showWardrobeModal = true }
-                            .padding(horizontal = 9.dp, vertical = 4.dp)
+                    Column(
+                        verticalArrangement = Arrangement.Center,
+                        horizontalAlignment = Alignment.End
                     ) {
-                        Text("⭐ ${userProfile.totalStars}", fontSize = 11.sp, fontWeight = FontWeight.Bold, color = Color(0xFF92400E))
+                        // Row 1: Huy hiệu (🏆) & VIP (👑) - Soft pastel buttons (Kích thước 60%)
+                        Row(
+                            horizontalArrangement = Arrangement.spacedBy(3.dp),
+                            modifier = Modifier.width(62.dp)
+                        ) {
+                            // Button 1: Huy hiệu (🏆)
+                            Box(
+                                modifier = Modifier
+                                    .weight(1f)
+                                    .height(24.dp)
+                                    .clip(RoundedCornerShape(8.dp))
+                                    .background(Color(0xFFFEF3C7))
+                                    .border(1.dp, Color(0xFFF59E0B), RoundedCornerShape(8.dp))
+                                    .clickable { showBadgesModal = true },
+                                contentAlignment = Alignment.Center
+                            ) {
+                                Text("🏆", fontSize = 11.sp)
+                            }
+
+                            // Button 2: VIP (👑)
+                            Box(
+                                modifier = Modifier
+                                    .weight(1f)
+                                    .height(24.dp)
+                                    .clip(RoundedCornerShape(8.dp))
+                                    .background(Color(0xFFFEF3C7))
+                                    .border(1.dp, Color(0xFFF59E0B), RoundedCornerShape(8.dp))
+                                    .clickable { onVipStoreClick() },
+                                contentAlignment = Alignment.Center
+                            ) {
+                                Text("👑", fontSize = 11.sp)
+                            }
+                        }
+
+                        Spacer(modifier = Modifier.height(3.dp))
+
+                        // Row 2: Số sao (⭐) - Kích thước 60%
+                        Box(
+                            modifier = Modifier
+                                .width(62.dp)
+                                .height(24.dp)
+                                .clip(RoundedCornerShape(8.dp))
+                                .background(Color(0xFFFEF3C7))
+                                .border(1.dp, Color(0xFFF59E0B), RoundedCornerShape(8.dp))
+                                .clickable { showWardrobeModal = true },
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Text(
+                                text = "⭐ ${userProfile.totalStars}",
+                                fontSize = 9.5.sp,
+                                fontWeight = FontWeight.ExtraBold,
+                                color = Color(0xFF92400E),
+                                maxLines = 1
+                            )
+                        }
                     }
 
                     // Logo Badge on EXTREME FAR RIGHT (Ngoài cùng bên phải - Tràn to toàn bộ hình tròn)
