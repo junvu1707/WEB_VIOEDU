@@ -322,30 +322,3 @@ fun AccountInfoModal(
     }
 }
 
-@Composable
-fun PrivacyPolicyModal(
-    onDismiss: () -> Unit
-) {
-    androidx.compose.material3.AlertDialog(
-        onDismissRequest = onDismiss,
-        title = {
-            Text("Chính Sách Bảo Mật & Bản Quyền", fontWeight = FontWeight.Bold)
-        },
-        text = {
-            Column(
-                modifier = Modifier.fillMaxWidth(),
-                verticalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
-                Text("1. Ứng dụng Ôn Luyện Vio được thiết kế nhằm hỗ trợ học sinh ôn tập kiến thức từ lớp 1 đến lớp 9 một cách hiệu quả và sinh động.")
-                Text("2. Mọi dữ liệu học tập, tiến độ và phần thưởng của người dùng được lưu trữ an toàn trên thiết bị.")
-                Text("3. Bản quyền nội dung câu hỏi và giao diện thuộc về Ôn Luyện Vio. Nghiêm cấm sao chép dưới mọi hình thức khi chưa được phép.")
-            }
-        },
-        confirmButton = {
-            androidx.compose.material3.Button(onClick = onDismiss) {
-                Text("Đã hiểu")
-            }
-        }
-    )
-}
-

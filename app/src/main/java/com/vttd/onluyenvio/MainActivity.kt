@@ -53,8 +53,9 @@ enum class ScreenRoute {
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        // Initialize AdMob with COPPA & Google Play Families Policy compliance
+        // Initialize AdMob & SoundManager
         com.vttd.onluyenvio.util.AdManager.initAdMobSettings(this)
+        com.vttd.onluyenvio.util.SoundManager.init(this)
         enableEdgeToEdge()
         setContent {
             MyApplicationTheme {

@@ -614,3 +614,29 @@ fun MultiSelectQuestionItem(
         }
     }
 }
+
+@Composable
+fun MathFormattedText(
+    text: String,
+    modifier: Modifier = Modifier,
+    fontSize: androidx.compose.ui.unit.TextUnit = 15.sp,
+    fontWeight: FontWeight = FontWeight.Bold,
+    color: Color = Color(0xFF0F172A)
+) {
+    val formatted = remember(text) {
+        text.replace("^2", "²")
+            .replace("^3", "³")
+            .replace("^4", "⁴")
+            .replace("sqrt", "√")
+            .replace("*", "×")
+    }
+
+    Text(
+        text = formatted,
+        modifier = modifier,
+        fontSize = fontSize,
+        fontWeight = fontWeight,
+        color = color,
+        lineHeight = (fontSize.value * 1.35).sp
+    )
+}

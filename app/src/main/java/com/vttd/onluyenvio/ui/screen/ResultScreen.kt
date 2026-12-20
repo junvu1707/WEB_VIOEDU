@@ -44,6 +44,12 @@ fun ResultScreen(
 ) {
     BackHandler { onHomeClick() }
 
+    LaunchedEffect(Unit) {
+        if (finishedState.correctCount > 0) {
+            com.vttd.onluyenvio.util.SoundManager.playVictoryFanfare(userProfile.soundEnabled)
+        }
+    }
+
     var showWardrobeModal by remember { mutableStateOf(false) }
 
     // Mặc định mở khóa nếu là Tài khoản VIP 1 trở lên hoặc Admin

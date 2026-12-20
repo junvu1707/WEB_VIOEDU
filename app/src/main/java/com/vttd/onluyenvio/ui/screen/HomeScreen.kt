@@ -57,6 +57,7 @@ fun HomeScreen(
     var showAccountModal by remember { mutableStateOf(false) }
     var showBadgesModal by remember { mutableStateOf(false) }
     var showPrivacyModal by remember { mutableStateOf(false) }
+    var showParentalGateForVip by remember { mutableStateOf(false) }
     var showAdDialogForRound by remember { mutableStateOf<Int?>(null) }
 
     // Intercept back button when any modal (Tủ đồ, Huy hiệu, Tài khoản, Điều khoản) is open
@@ -220,7 +221,7 @@ fun HomeScreen(
                                     .clip(RoundedCornerShape(8.dp))
                                     .background(Color(0xFFFEF3C7))
                                     .border(1.dp, Color(0xFFF59E0B), RoundedCornerShape(8.dp))
-                                    .clickable { onVipStoreClick() },
+                                    .clickable { showParentalGateForVip = true },
                                 contentAlignment = Alignment.Center
                             ) {
                                 Text("👑", fontSize = 11.sp)
@@ -627,6 +628,17 @@ fun HomeScreen(
         AchievementBadgesModal(
             userProfile = userProfile,
             onDismiss = { showBadgesModal = false }
+        )
+    }
+
+    // Parental Gate Modal for VIP Store
+    if (showParentalGateForVip) {
+        com.vttd.onluyenvio.ui.components.ParentalGateModal(
+            onDismiss = { showParentalGateForVip = false },
+            onSuccess = {
+                showParentalGateForVip = false
+                onVipStoreClick()
+            }
         )
     }
 
