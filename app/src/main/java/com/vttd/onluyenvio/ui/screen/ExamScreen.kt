@@ -48,6 +48,19 @@ fun ExamScreen(
     var showQuestionGrid by remember { mutableStateOf(false) }
     var showExitDialog by remember { mutableStateOf(false) }
 
+    // Immersive Fullscreen Mode (Tràn màn hình, ẩn thanh hệ thống Home, Back, Menu - Vuốt để hiện lại)
+    val view = androidx.compose.ui.platform.LocalView.current
+    DisposableEffect(Unit) {
+        val window = (view.context as? android.app.Activity)?.window
+        val controller = window?.let { androidx.core.view.WindowInsetsControllerCompat(it, view) }
+        controller?.hide(androidx.core.view.WindowInsetsCompat.Type.systemBars())
+        controller?.systemBarsBehavior = androidx.core.view.WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+
+        onDispose {
+            controller?.show(androidx.core.view.WindowInsetsCompat.Type.systemBars())
+        }
+    }
+
     // Intercept system Back button & back gesture
     BackHandler {
         showExitDialog = true
@@ -297,10 +310,11 @@ fun ExamScreen(
                 Column(modifier = Modifier.padding(16.dp)) {
                     // Question Header Tag
                     val typeLabel = when (currentQuestion.type) {
-                        "tn" -> "Trắc nghiệm"
+                        "tn" -> "Trắc nghiệm 1 đáp án"
+                        "chon" -> "Chọn nhiều đáp án đúng"
                         "noi" -> "Bé tinh mắt: Nối cặp từ"
-                        "sx" -> "Bé nhanh tay: Sắp xếp câu"
-                        "dt" -> "Điền từ còn thiếu"
+                        "sx" -> if (com.vttd.onluyenvio.data.local.QuestionBank.normalizeSubject(currentQuestion.subject) in listOf("t", "tta")) "Bé nhanh trí: Sắp xếp thứ tự" else "Bé nhanh tay: Sắp xếp câu"
+                        "dt" -> "Điền từ / Điền số còn thiếu"
                         else -> "Bé thông minh: Phân loại"
                     }
 
@@ -313,7 +327,8 @@ fun ExamScreen(
 
                     Spacer(modifier = Modifier.height(8.dp))
 
-                    if (currentQuestion.type == "tn") {
+                    // Render Question Prompt Text for ALL question types
+                    if (currentQuestion.question.isNotBlank()) {
                         Text(
                             text = currentQuestion.question,
                             fontSize = 16.sp,
@@ -330,6 +345,11 @@ fun ExamScreen(
                             question = currentQuestion,
                             userAnswer = currentAnswer as? String,
                             onAnswerSelected = { ans -> onAnswerSubmitted(currentQuestion.id, ans) }
+                        )
+                        "chon" -> MultiSelectQuestionItem(
+                            question = currentQuestion,
+                            selectedList = currentAnswer as? List<String>,
+                            onSelectionChanged = { list -> onAnswerSubmitted(currentQuestion.id, list) }
                         )
                         "dt" -> FillInBlankQuestionItem(
                             question = currentQuestion,

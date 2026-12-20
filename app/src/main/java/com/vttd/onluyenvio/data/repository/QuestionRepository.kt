@@ -2,6 +2,7 @@ package com.vttd.onluyenvio.data.repository
 
 import android.content.Context
 import android.content.SharedPreferences
+import android.util.Log
 import com.vttd.onluyenvio.data.local.QuestionBank
 import com.vttd.onluyenvio.data.model.Question
 import com.vttd.onluyenvio.data.model.UserProfile
@@ -18,8 +19,8 @@ import java.util.concurrent.TimeUnit
 class QuestionRepository(private val context: Context? = null) {
 
     private val client = OkHttpClient.Builder()
-        .connectTimeout(5, TimeUnit.SECONDS)
-        .readTimeout(5, TimeUnit.SECONDS)
+        .connectTimeout(10, TimeUnit.SECONDS)
+        .readTimeout(10, TimeUnit.SECONDS)
         .build()
 
     private val prefs: SharedPreferences? = context?.getSharedPreferences("exam_versions_prefs", Context.MODE_PRIVATE)
@@ -54,7 +55,12 @@ class QuestionRepository(private val context: Context? = null) {
         var updatedCount = 0
 
         try {
-            val request = Request.Builder().url(manifestUrl).build()
+            val request = Request.Builder()
+                .url(manifestUrl)
+                .header("User-Agent", "Mozilla/5.0 (Linux; Android 10) Mobile Safari/537.36")
+                .header("Accept", "application/json, text/plain, */*")
+                .build()
+
             val response = client.newCall(request).execute()
             if (response.isSuccessful) {
                 val jsonStr = response.body?.string() ?: return@withContext 0
@@ -66,10 +72,13 @@ class QuestionRepository(private val context: Context? = null) {
                     val remoteVer = manifestObj.optInt(examKey, 1)
                     val localVer = prefs.getInt("ver_$examKey", 1)
 
-                    // Version trùng (remoteVer == localVer) hoặc nhỏ hơn => KHÔNG update
                     if (remoteVer > localVer) {
                         val examUrl = "$customGithubRepoUrl/$examKey.json"
-                        val examReq = Request.Builder().url(examUrl).build()
+                        val examReq = Request.Builder()
+                            .url(examUrl)
+                            .header("User-Agent", "Mozilla/5.0 (Linux; Android 10) Mobile Safari/537.36")
+                            .header("Accept", "application/json, text/plain, */*")
+                            .build()
                         val examResp = client.newCall(examReq).execute()
 
                         if (examResp.isSuccessful) {
@@ -86,8 +95,8 @@ class QuestionRepository(private val context: Context? = null) {
                     }
                 }
             }
-        } catch (_: Exception) {
-            // Không có mạng hoặc URL lỗi -> Giữ nguyên dữ liệu trong máy
+        } catch (e: Exception) {
+            Log.e("QuestionRepository", "Error syncing manifest from GitHub", e)
         }
 
         return@withContext updatedCount
@@ -127,6 +136,22 @@ class QuestionRepository(private val context: Context? = null) {
         }
     }
 
+    private fun extractJsonQuestionsArray(jsonStr: String): JSONArray? {
+        val trimmed = jsonStr.trim()
+        if (trimmed.startsWith("[")) {
+            return try { JSONArray(trimmed) } catch (_: Exception) { null }
+        }
+        if (trimmed.startsWith("{")) {
+            return try {
+                val rootObj = JSONObject(trimmed)
+                rootObj.optJSONArray("questions")
+                    ?: rootObj.optJSONArray("data")
+                    ?: rootObj.optJSONArray("cau_hoi")
+            } catch (_: Exception) { null }
+        }
+        return null
+    }
+
     private fun tryFetchFromInternalStorage(ctx: Context, grade: Int, stageCode: String): List<Question> {
         val resultList = mutableListOf<Question>()
         val fileName = "l${grade}${stageCode}.json"
@@ -135,14 +160,15 @@ class QuestionRepository(private val context: Context? = null) {
         if (file.exists()) {
             try {
                 val jsonStr = file.readText()
-                val jsonArray = JSONArray(jsonStr)
+                val jsonArray = extractJsonQuestionsArray(jsonStr) ?: JSONArray()
                 for (i in 0 until jsonArray.length()) {
                     val obj = jsonArray.getJSONObject(i)
                     val q = parseQuestionFromJson(obj, grade, stageCode)
                     resultList.add(q)
                 }
-            } catch (_: Exception) {
-                // Ignore corrupt file
+                Log.d("QuestionRepository", "Loaded ${resultList.size} questions from Internal Storage ($fileName)")
+            } catch (e: Exception) {
+                Log.e("QuestionRepository", "Error reading internal storage file $fileName", e)
             }
         }
         return resultList
@@ -153,25 +179,36 @@ class QuestionRepository(private val context: Context? = null) {
         val fileName = "l${grade}${stageCode}.json"
         val candidateUrls = listOf(
             "$customGithubRepoUrl/$fileName",
-            "$customGithubRepoUrl/data/$fileName"
+            "https://raw.githubusercontent.com/junvu1707/Vioedu_de/main/$fileName",
+            "https://raw.githubusercontent.com/junvu1707/Vioedu_de/master/$fileName",
+            "https://raw.githubusercontent.com/junvu1707/Vioedu_de/main/data/$fileName"
         )
 
         for (url in candidateUrls) {
             try {
-                val request = Request.Builder().url(url).build()
+                val request = Request.Builder()
+                    .url(url)
+                    .header("User-Agent", "Mozilla/5.0 (Linux; Android 10) Mobile Safari/537.36")
+                    .header("Accept", "application/json, text/plain, */*")
+                    .build()
+
                 val response = client.newCall(request).execute()
                 if (response.isSuccessful) {
                     val jsonStr = response.body?.string() ?: continue
-                    val jsonArray = JSONArray(jsonStr)
+                    val jsonArray = extractJsonQuestionsArray(jsonStr) ?: continue
+
                     for (i in 0 until jsonArray.length()) {
                         val obj = jsonArray.getJSONObject(i)
                         val q = parseQuestionFromJson(obj, grade, stageCode)
                         resultList.add(q)
                     }
-                    if (resultList.isNotEmpty()) break
+                    if (resultList.isNotEmpty()) {
+                        Log.d("QuestionRepository", "Successfully loaded ${resultList.size} questions from GitHub ($url)")
+                        break
+                    }
                 }
-            } catch (_: Exception) {
-                // Silently try next URL or fallback
+            } catch (e: Exception) {
+                Log.e("QuestionRepository", "Error fetching $url from GitHub", e)
             }
         }
         return resultList
@@ -182,14 +219,15 @@ class QuestionRepository(private val context: Context? = null) {
         val fileName = "l${grade}${stageCode}.json"
         try {
             val jsonStr = ctx.assets.open(fileName).bufferedReader().use { it.readText() }
-            val jsonArray = JSONArray(jsonStr)
+            val jsonArray = extractJsonQuestionsArray(jsonStr) ?: JSONArray()
             for (i in 0 until jsonArray.length()) {
                 val obj = jsonArray.getJSONObject(i)
                 val q = parseQuestionFromJson(obj, grade, stageCode)
                 resultList.add(q)
             }
-        } catch (_: Exception) {
-            // Silently fallback to QuestionBank
+            Log.d("QuestionRepository", "Loaded ${resultList.size} questions from packaged Assets ($fileName)")
+        } catch (e: Exception) {
+            Log.e("QuestionRepository", "Assets file $fileName not found or corrupt", e)
         }
         return resultList
     }
@@ -239,36 +277,44 @@ class QuestionRepository(private val context: Context? = null) {
         }
 
         // sequenceItems (sx)
-        val sequenceItems = obj.optJSONArray("sequenceItems")?.let { arr ->
-            List(arr.length()) { i -> arr.getString(i) }
-        } ?: obj.optJSONArray("sequence_items")?.let { arr ->
+        val sequenceItemsArr = obj.optJSONArray("sequenceItems")
+            ?: obj.optJSONArray("sequence_items")
+            ?: obj.optJSONArray("sequence")
+            ?: obj.optJSONArray("options")
+            ?: obj.optJSONArray("items")
+
+        val sequenceItems = sequenceItemsArr?.let { arr ->
             List(arr.length()) { i -> arr.getString(i) }
         }
 
         // correctSequence (sx)
-        val correctSequence = obj.optJSONArray("correctSequence")?.let { arr ->
+        val correctSequenceArr = obj.optJSONArray("correctSequence")
+            ?: obj.optJSONArray("correct_sequence")
+            ?: obj.optJSONArray("correct")
+
+        val correctSequence = correctSequenceArr?.let { arr ->
             List(arr.length()) { i -> arr.getString(i) }
-        } ?: obj.optJSONArray("correct_sequence")?.let { arr ->
-            List(arr.length()) { i -> arr.getString(i) }
-        }
+        } ?: sequenceItems // Fallback to sequenceItems if correctSequence is not specified as a separate array
 
         // matchingLeft (noi)
-        val matchingLeft = obj.optJSONArray("matchingLeft")?.let { arr ->
-            List(arr.length()) { i -> arr.getString(i) }
-        } ?: obj.optJSONArray("matching_left")?.let { arr ->
-            List(arr.length()) { i -> arr.getString(i) }
-        }
+        var matchingLeft: List<String>? = obj.optJSONArray("matchingLeft")?.let { arr -> List(arr.length()) { i -> arr.getString(i) } }
+            ?: obj.optJSONArray("matching_left")?.let { arr -> List(arr.length()) { i -> arr.getString(i) } }
+            ?: obj.optJSONArray("left")?.let { arr -> List(arr.length()) { i -> arr.getString(i) } }
+            ?: obj.optJSONArray("columnA")?.let { arr -> List(arr.length()) { i -> arr.getString(i) } }
 
         // matchingRight (noi)
-        val matchingRight = obj.optJSONArray("matchingRight")?.let { arr ->
-            List(arr.length()) { i -> arr.getString(i) }
-        } ?: obj.optJSONArray("matching_right")?.let { arr ->
-            List(arr.length()) { i -> arr.getString(i) }
-        }
+        var matchingRight: List<String>? = obj.optJSONArray("matchingRight")?.let { arr -> List(arr.length()) { i -> arr.getString(i) } }
+            ?: obj.optJSONArray("matching_right")?.let { arr -> List(arr.length()) { i -> arr.getString(i) } }
+            ?: obj.optJSONArray("right")?.let { arr -> List(arr.length()) { i -> arr.getString(i) } }
+            ?: obj.optJSONArray("columnB")?.let { arr -> List(arr.length()) { i -> arr.getString(i) } }
 
         // correctMatches (noi)
-        val correctMatchesObj = obj.optJSONObject("correctMatches") ?: obj.optJSONObject("correct_matches")
-        val correctMatches = correctMatchesObj?.let { mapObj ->
+        val correctMatchesObj = obj.optJSONObject("correctMatches")
+            ?: obj.optJSONObject("correct_matches")
+            ?: obj.optJSONObject("matches")
+            ?: obj.optJSONObject("correct_pairs")
+
+        var correctMatches = correctMatchesObj?.let { mapObj ->
             val map = mutableMapOf<String, String>()
             val keys = mapObj.keys()
             while (keys.hasNext()) {
@@ -276,6 +322,35 @@ class QuestionRepository(private val context: Context? = null) {
                 map[k] = mapObj.getString(k)
             }
             map
+        }
+
+        // If matchingLeft is null, attempt parsing pairs/options array of JSONObjects
+        val pairsArr = obj.optJSONArray("pairs")
+            ?: obj.optJSONArray("options")
+            ?: obj.optJSONArray("items")
+
+        if (type == "noi" && matchingLeft.isNullOrEmpty() && pairsArr != null && pairsArr.length() > 0) {
+            val pLeft = mutableListOf<String>()
+            val pRight = mutableListOf<String>()
+            val pMap = mutableMapOf<String, String>()
+
+            for (i in 0 until pairsArr.length()) {
+                val itemObj = pairsArr.optJSONObject(i)
+                if (itemObj != null) {
+                    val lVal = itemObj.optString("left", itemObj.optString("a", itemObj.optString("term", itemObj.optString("question", ""))))
+                    val rVal = itemObj.optString("right", itemObj.optString("b", itemObj.optString("definition", itemObj.optString("answer", ""))))
+                    if (lVal.isNotBlank() && rVal.isNotBlank()) {
+                        pLeft.add(lVal)
+                        pRight.add(rVal)
+                        pMap[lVal] = rVal
+                    }
+                }
+            }
+            if (pLeft.isNotEmpty()) {
+                matchingLeft = pLeft
+                matchingRight = pRight
+                correctMatches = pMap
+            }
         }
 
         return Question(

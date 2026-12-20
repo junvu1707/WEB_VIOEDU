@@ -88,8 +88,23 @@ fun MatchingQuestionItem(
     userMatches: Map<String, String>?,
     onMatchesUpdated: (Map<String, String>) -> Unit
 ) {
-    val leftItems = question.matchingLeft ?: listOf("Thước kẻ", "Quyển vở", "Hộp màu", "Bảng con", "Cục tẩy", "Cặp sách")
-    val rightItems = question.matchingRight ?: listOf("kẻ đường thẳng ngay ngắn", "tô bức tranh nhiều sắc màu", "đựng đồ dùng đi tới trường", "viết chữ bằng phấn trắng", "xóa vết mực vết chì sai", "trang giấy trắng viết bài")
+    val dynamicPair = remember(question.id) {
+        val left = question.matchingLeft?.filter { it.isNotBlank() }
+        val right = question.matchingRight?.filter { it.isNotBlank() }
+        if (!left.isNullOrEmpty() && !right.isNullOrEmpty()) {
+            left to right
+        } else {
+            when (com.vttd.onluyenvio.data.local.QuestionBank.normalizeSubject(question.subject)) {
+                "v" -> listOf("Thước kẻ", "Quyển vở", "Hộp màu", "Bảng con", "Cục tẩy", "Cặp sách") to listOf("kẻ đường thẳng ngay ngắn", "trang giấy trắng viết bài", "tô bức tranh nhiều sắc màu", "viết chữ bằng phấn trắng", "xóa vết mực vết chì sai", "đựng đồ dùng đi tới trường")
+                "a" -> listOf("Teacher", "Student", "School", "Library") to listOf("Giáo viên", "Học sinh", "Trường học", "Thư viện")
+                "tta" -> listOf("Addition", "Subtraction", "Multiplication", "Division") to listOf("Phép cộng", "Phép trừ", "Phép nhân", "Phép chia")
+                else -> listOf("12 + 18", "45 - 20", "6 × 8", "100 : 4") to listOf("30", "25", "48", "25")
+            }
+        }
+    }
+
+    val leftItems = dynamicPair.first
+    val rightItems = dynamicPair.second
 
     var currentMatches by remember(question.id) { mutableStateOf(userMatches ?: emptyMap()) }
     var selectedLeft by remember(question.id) { mutableStateOf<String?>(null) }
@@ -233,9 +248,10 @@ fun CategoryBasketQuestionItem(
     userAnswer: Map<String, List<String>>?,
     onAnswerChanged: (Map<String, List<String>>) -> Unit
 ) {
-    val baskets = listOf("🧺 Đồ dùng học tập", "🧺 Con vật quen thuộc", "🧺 Cây cối & Trái cây")
+    val baskets = question.matchingLeft?.map { "🧺 $it" }
+        ?: listOf("🧺 Đồ dùng học tập", "🧺 Con vật quen thuộc", "🧺 Cây cối & Trái cây")
     val wordsPool = remember(question.id) {
-        listOf("bút chì", "mèo con", "quả táo", "vịt bầu", "hoa sen", "cây bàng", "cây chuối")
+        question.matchingRight ?: question.options ?: listOf("bút chì", "mèo con", "quả táo", "vịt bầu", "hoa sen", "cây bàng", "cây chuối")
     }
 
     var allocatedMap by remember(question.id) { mutableStateOf(userAnswer ?: emptyMap()) }
@@ -371,10 +387,41 @@ fun SentenceAssemblyQuestionItem(
     userSequence: List<String>?,
     onSequenceChanged: (List<String>) -> Unit
 ) {
-    val initialPool = question.sequenceItems ?: listOf("Chớ thấy sóng cả", "mà ngã", "tay chèo")
+    val initialPool = remember(question.id) {
+        question.sequenceItems?.filter { it.isNotBlank() }?.ifEmpty { null }
+            ?: when (com.vttd.onluyenvio.data.local.QuestionBank.normalizeSubject(question.subject)) {
+                "v" -> listOf("Thương người", "như", "thể", "thương thân")
+                "a" -> listOf("We", "are", "going", "to", "visit", "Ha Long Bay")
+                "tta" -> listOf("10", "20", "30", "50")
+                else -> listOf("9876", "45678", "45687", "123456")
+            }
+    }
     var assembledList by remember(question.id) { mutableStateOf(userSequence ?: emptyList()) }
     var remainingPool by remember(question.id) {
         mutableStateOf(initialPool.filter { !assembledList.contains(it) })
+    }
+
+    val isMathOrdering = remember(question.id) {
+        val subj = com.vttd.onluyenvio.data.local.QuestionBank.normalizeSubject(question.subject)
+        subj in listOf("t", "tta") ||
+        question.question.contains("thứ tự", ignoreCase = true) ||
+        question.question.contains("giá trị", ignoreCase = true) ||
+        question.question.contains("tăng dần", ignoreCase = true) ||
+        question.question.contains("giảm dần", ignoreCase = true) ||
+        question.question.contains("bé đến lớn", ignoreCase = true) ||
+        question.question.contains("lớn đến bé", ignoreCase = true)
+    }
+
+    val instructionText = if (isMathOrdering) {
+        "Hãy bấm chọn các thẻ bên dưới để sắp xếp theo thứ tự đúng:"
+    } else {
+        "Hãy bấm chọn các thẻ từ bên dưới để ghép thành câu hoàn chỉnh:"
+    }
+
+    val placeholderText = if (isMathOrdering) {
+        "Bấm các thẻ phía dưới để xếp theo thứ tự tại đây..."
+    } else {
+        "Bấm các từ phía dưới để xếp câu tại đây..."
     }
 
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -395,7 +442,7 @@ fun SentenceAssemblyQuestionItem(
                     Text("🧩", fontSize = 18.sp)
                     Spacer(modifier = Modifier.width(6.dp))
                     Text(
-                        text = "Hãy bấm chọn các thẻ từ bên dưới để ghép thành câu hoàn chỉnh:",
+                        text = instructionText,
                         fontSize = 12.sp,
                         fontWeight = FontWeight.Bold,
                         color = Color(0xFF78350F)
@@ -415,7 +462,7 @@ fun SentenceAssemblyQuestionItem(
                 ) {
                     if (assembledList.isEmpty()) {
                         Text(
-                            text = "Bấm các từ phía dưới để xếp câu tại đây...",
+                            text = placeholderText,
                             fontSize = 12.sp,
                             color = Color(0xFF94A3B8)
                         )
@@ -513,28 +560,13 @@ fun FillInBlankQuestionItem(
 ) {
     var textValue by remember(question.id) { mutableStateOf(userAnswer ?: "") }
 
-    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        // Prompt Banner Card
-        Card(
-            modifier = Modifier.fillMaxWidth(),
-            shape = RoundedCornerShape(14.dp),
-            colors = CardDefaults.cardColors(containerColor = Color(0xFFFFFBEB)),
-            border = BorderStroke(1.5.dp, Color(0xFFFDE047))
-        ) {
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(16.dp),
-                contentAlignment = Alignment.Center
-            ) {
-                Text(
-                    text = question.question,
-                    fontSize = 16.sp,
-                    fontWeight = FontWeight.Bold,
-                    color = Color(0xFF78350F)
-                )
-            }
-        }
+    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        Text(
+            text = "✏️ Nhập từ ngữ hoặc số thích hợp vào ô dưới đây:",
+            fontSize = 12.sp,
+            fontWeight = FontWeight.Bold,
+            color = Color(0xFF78350F)
+        )
 
         // Input TextField
         OutlinedTextField(
@@ -546,7 +578,7 @@ fun FillInBlankQuestionItem(
             modifier = Modifier
                 .fillMaxWidth()
                 .border(2.dp, Color(0xFFDC2626), RoundedCornerShape(14.dp)),
-            placeholder = { Text("Nhập từ hoặc chữ cái còn thiếu...") },
+            placeholder = { Text("Nhập đáp án tại đây...") },
             shape = RoundedCornerShape(14.dp),
             singleLine = true,
             colors = OutlinedTextFieldDefaults.colors(

@@ -306,18 +306,27 @@ object QuestionBank {
                 correctSequence = listOf("Học sinh", "lớp $grade", "rất", "chăm ngoan"),
                 explanation = "Sắp xếp từ tạo câu đúng ngữ pháp."
             )
-            else -> Question(
-                id = id, grade = grade, subject = "v", difficulty = difficulty, type = "noi",
-                question = "[$stage Lớp $grade] Nối từ ở cột trái với từ loại tương ứng ở cột phải (Bài $index):",
-                matchingLeft = listOf("Học sinh", "Chăm chỉ", "Đọc sách"),
-                matchingRight = listOf("Danh từ", "Tính từ", "Động từ"),
-                correctMatches = mapOf(
-                    "Học sinh" to "Danh từ",
-                    "Chăm chỉ" to "Tính từ",
-                    "Đọc sách" to "Động từ"
-                ),
-                explanation = "Phân loại từ loại Tiếng Việt."
-            )
+            else -> {
+                val vPairs = listOf(
+                    listOf("Học sinh", "Chăm chỉ", "Đọc sách") to listOf("Danh từ", "Tính từ", "Động từ"),
+                    listOf("Xe đạp", "Vui vẻ", "Nhà cửa") to listOf("Từ ghép phân loại", "Từ láy", "Từ ghép tổng hợp"),
+                    listOf("Ăn quả", "Uống nước", "Lá lành") to listOf("nhớ kẻ trồng cây", "nhớ nguồn", "đùm lá rách"),
+                    listOf("Trung thực", "Nhân hậu", "Quê hương") to listOf("Thật thà, ngay thẳng", "Yêu thương, đùm bọc", "Nơi sinh ra và lớn lên")
+                )
+                val pair = vPairs[(index - 1) % vPairs.size]
+                val left = pair.first
+                val right = pair.second
+                val matches = left.zip(right).toMap()
+
+                Question(
+                    id = id, grade = grade, subject = "v", difficulty = difficulty, type = "noi",
+                    question = "[$stage Lớp $grade] Nối từ ở cột trái với từ loại / ý nghĩa ở cột phải (Bài $index):",
+                    matchingLeft = left,
+                    matchingRight = right,
+                    correctMatches = matches,
+                    explanation = "Phân loại từ loại và ngữ nghĩa Tiếng Việt."
+                )
+            }
         }
     }
 
@@ -352,18 +361,27 @@ object QuestionBank {
                 correctSequence = listOf("This", "is", "my", "school"),
                 explanation = "Correct sentence structure: This + is + my + school."
             )
-            else -> Question(
-                id = id, grade = grade, subject = "a", difficulty = difficulty, type = "noi",
-                question = "[$stage Grade $grade] Match English words with their Vietnamese meanings (Ex $index):",
-                matchingLeft = listOf("Teacher", "Student", "School"),
-                matchingRight = listOf("Giáo viên", "Học sinh", "Trường học"),
-                correctMatches = mapOf(
-                    "Teacher" to "Giáo viên",
-                    "Student" to "Học sinh",
-                    "School" to "Trường học"
-                ),
-                explanation = "English to Vietnamese vocabulary matching."
-            )
+            else -> {
+                val aPairs = listOf(
+                    listOf("Teacher", "Student", "School") to listOf("Giáo viên", "Học sinh", "Trường học"),
+                    listOf("Doctor", "Pilot", "Architect") to listOf("Bác sĩ", "Phi công", "Kiến trúc sư"),
+                    listOf("A piece of cake", "Turn off", "Look after") to listOf("Rất dễ dàng", "Tắt thiết bị điện", "Chăm sóc"),
+                    listOf("Delicious", "Generous", "Ancient") to listOf("Ngon miệng", "Rộng lượng", "Cổ kính")
+                )
+                val pair = aPairs[(index - 1) % aPairs.size]
+                val left = pair.first
+                val right = pair.second
+                val matches = left.zip(right).toMap()
+
+                Question(
+                    id = id, grade = grade, subject = "a", difficulty = difficulty, type = "noi",
+                    question = "[$stage Grade $grade] Match English words with their Vietnamese meanings (Ex $index):",
+                    matchingLeft = left,
+                    matchingRight = right,
+                    correctMatches = matches,
+                    explanation = "English to Vietnamese vocabulary matching."
+                )
+            }
         }
     }
 
@@ -402,18 +420,26 @@ object QuestionBank {
                 correctSequence = listOf("$ans", "${ans + 2}", "${ans + 5}", "${ans + 10}"),
                 explanation = "Ascending order means from smallest to largest."
             )
-            else -> Question(
-                id = id, grade = grade, subject = "tta", difficulty = difficulty, type = "noi",
-                question = "[$stage Grade $grade] Match the Math terms with their meanings:",
-                matchingLeft = listOf("Addition", "Subtraction", "Multiplication"),
-                matchingRight = listOf("Phép cộng", "Phép trừ", "Phép nhân"),
-                correctMatches = mapOf(
-                    "Addition" to "Phép cộng",
-                    "Subtraction" to "Phép trừ",
-                    "Multiplication" to "Phép nhân"
-                ),
-                explanation = "Math terminology in English."
-            )
+            else -> {
+                val ttaPairs = listOf(
+                    listOf("Addition", "Subtraction", "Multiplication") to listOf("Phép cộng", "Phép trừ", "Phép nhân"),
+                    listOf("Numerator", "Denominator", "Fraction") to listOf("Tử số", "Mẫu số", "Phân số"),
+                    listOf("Perimeter", "Area", "Volume") to listOf("Chu vi", "Diện tích", "Thể tích")
+                )
+                val pair = ttaPairs[(index - 1) % ttaPairs.size]
+                val left = pair.first
+                val right = pair.second
+                val matches = left.zip(right).toMap()
+
+                Question(
+                    id = id, grade = grade, subject = "tta", difficulty = difficulty, type = "noi",
+                    question = "[$stage Grade $grade] Match the Math terms with their meanings (Ex $index):",
+                    matchingLeft = left,
+                    matchingRight = right,
+                    correctMatches = matches,
+                    explanation = "Math terminology in English."
+                )
+            }
         }
     }
 }
