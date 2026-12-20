@@ -87,6 +87,16 @@ fun AppNavigation(
     var currentRoute by remember { mutableStateOf(ScreenRoute.SPLASH) }
     val userProfile by viewModel.userProfile.collectAsState()
     val examState by viewModel.examState.collectAsState()
+    val syncMessage by viewModel.syncMessage.collectAsState()
+    val context = androidx.compose.ui.platform.LocalContext.current
+
+    // Show sync message Toast when new questions are updated
+    LaunchedEffect(syncMessage) {
+        syncMessage?.let { msg ->
+            android.widget.Toast.makeText(context, msg, android.widget.Toast.LENGTH_LONG).show()
+            viewModel.clearSyncMessage()
+        }
+    }
 
     // Automatically transition to RESULT when exam finishes
     LaunchedEffect(examState) {

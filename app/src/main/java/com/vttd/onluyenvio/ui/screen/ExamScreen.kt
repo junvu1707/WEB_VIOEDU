@@ -103,7 +103,7 @@ fun ExamScreen(
                         Text("🏛️", fontSize = 16.sp)
                         Spacer(modifier = Modifier.width(6.dp))
                         Text(
-                            text = "Lớp ${currentQuestion.grade} _ Thử thách ${stage.id}",
+                            text = "Lớp ${currentQuestion.grade} • Thử thách ${activeState.round}",
                             fontSize = 15.sp,
                             fontWeight = FontWeight.ExtraBold,
                             color = Color.White

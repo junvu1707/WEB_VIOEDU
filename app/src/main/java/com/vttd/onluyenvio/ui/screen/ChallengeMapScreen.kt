@@ -154,9 +154,9 @@ fun ChallengeMapScreen(
                                                             }
                                                         }
 
-                                                        // Title "Chặng $roundNum" shifted down lower
+                                                        // Title "Thử thách $roundNum" shifted down lower
                                                         Text(
-                                                            text = "Chặng $roundNum",
+                                                            text = "Thử thách $roundNum",
                                                             fontSize = 11.sp,
                                                             fontWeight = FontWeight.Bold,
                                                             color = Color(0xFF1E293B)

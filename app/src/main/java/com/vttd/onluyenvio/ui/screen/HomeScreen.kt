@@ -813,7 +813,7 @@ private fun RoundCardItem(
                         if (stage.imageRes != 0) {
                             androidx.compose.foundation.Image(
                                 painter = androidx.compose.ui.res.painterResource(id = stage.imageRes),
-                                contentDescription = "Hình chặng $round",
+                                contentDescription = "Hình thử thách $round",
                                 modifier = Modifier
                                     .fillMaxSize()
                                     .clip(CircleShape),
@@ -828,9 +828,9 @@ private fun RoundCardItem(
                     }
                 }
 
-                // Title "Chặng $round" shifted down lower
+                // Title "Thử thách $round" shifted down lower
                 Text(
-                    text = "Chặng $round",
+                    text = "Thử thách $round",
                     fontSize = 11.sp,
                     fontWeight = FontWeight.Bold,
                     color = Color(0xFF1E293B)

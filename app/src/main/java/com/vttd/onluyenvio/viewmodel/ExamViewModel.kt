@@ -53,6 +53,24 @@ class ExamViewModel(application: Application) : AndroidViewModel(application) {
 
     val userProfile: StateFlow<UserProfile> = preferencesRepo.userProfile
 
+    private val _syncMessage = MutableStateFlow<String?>(null)
+    val syncMessage: StateFlow<String?> = _syncMessage.asStateFlow()
+
+    init {
+        viewModelScope.launch {
+            userProfile.collect { profile ->
+                val updatedCount = questionRepo.checkAndSyncQuestions(profile)
+                if (updatedCount > 0) {
+                    _syncMessage.value = "🎉 Ngân hàng câu hỏi đã được cập nhật mới!"
+                }
+            }
+        }
+    }
+
+    fun clearSyncMessage() {
+        _syncMessage.value = null
+    }
+
     private var timerJob: Job? = null
 
     var lastGrade: Int = 4

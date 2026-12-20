@@ -152,16 +152,16 @@ fun AccountInfoModal(
             if (showEditNameDialog) {
                 AlertDialog(
                     onDismissRequest = { showEditNameDialog = false },
-                    title = { Text("Đổi Tên Tài Khoản / ID", fontWeight = FontWeight.Bold) },
+                    title = { Text("Đổi Tên Tài Khoản", fontWeight = FontWeight.Bold) },
                     text = {
                         Column {
-                            Text("Nhập tên học sinh hoặc ID Admin (testapp / uyenlp1310) để kích hoạt toàn bộ quyền Admin:", fontSize = 13.sp)
+                            Text("Nhập tên hiển thị của học sinh trên ứng dụng:", fontSize = 13.sp)
                             Spacer(modifier = Modifier.height(10.dp))
                             OutlinedTextField(
                                 value = inputName,
                                 onValueChange = { inputName = it },
                                 singleLine = true,
-                                label = { Text("Tên tài khoản / ID") },
+                                label = { Text("Tên tài khoản học sinh") },
                                 modifier = Modifier.fillMaxWidth()
                             )
                         }
@@ -174,7 +174,7 @@ fun AccountInfoModal(
                             },
                             colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF0284C7))
                         ) {
-                            Text("Lưu Tên / ID")
+                            Text("Lưu Tên")
                         }
                     },
                     dismissButton = {
