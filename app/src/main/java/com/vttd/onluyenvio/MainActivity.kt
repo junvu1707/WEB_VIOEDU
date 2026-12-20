@@ -53,6 +53,8 @@ enum class ScreenRoute {
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        // Initialize AdMob with COPPA & Google Play Families Policy compliance
+        com.vttd.onluyenvio.util.AdManager.initAdMobSettings(this)
         enableEdgeToEdge()
         setContent {
             MyApplicationTheme {
@@ -147,12 +149,20 @@ fun AppNavigation(
                     onPreviousClick = { viewModel.goToPreviousQuestion() },
                     onNextClick = { viewModel.goToNextQuestion() },
                     onJumpToQuestion = { idx -> viewModel.jumpToQuestion(idx) },
-                    onSubmitExamClick = { viewModel.submitExam() },
+                    onSubmitExamClick = {
+                        viewModel.submitExam()
+                        currentRoute = ScreenRoute.RESULT
+                    },
                     onExitClick = {
                         viewModel.resetToIdle()
                         currentRoute = ScreenRoute.HOME
                     }
                 )
+                is ExamState.Finished -> {
+                    LaunchedEffect(Unit) {
+                        currentRoute = ScreenRoute.RESULT
+                    }
+                }
                 else -> {
                     LaunchedEffect(Unit) {
                         currentRoute = ScreenRoute.HOME

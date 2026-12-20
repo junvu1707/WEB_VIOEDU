@@ -1,7 +1,6 @@
 package com.vttd.onluyenvio.ui.screen
 
 import androidx.activity.compose.BackHandler
-
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -33,11 +32,13 @@ fun SubjectSelectionScreen(
     BackHandler { onBackClick() }
 
     var selectedGrade by remember { mutableStateOf(userProfile.selectedGrade) }
-    var selectedSubjects by remember { mutableStateOf(mutableSetOf("toan", "tv", "tta", "ta")) }
+    var selectedOptionId by remember(selectedGrade) {
+        mutableStateOf(Subject.getOptionsForGrade(selectedGrade).first().id)
+    }
     var selectedRound by remember { mutableStateOf(userProfile.unlockedRound.coerceIn(1, 20)) }
     var questionCount by remember { mutableStateOf(30) }
 
-    val subjects = Subject.getAllSubjects(selectedGrade)
+    val currentOptions = Subject.getOptionsForGrade(selectedGrade)
 
     Column(
         modifier = Modifier
@@ -63,7 +64,7 @@ fun SubjectSelectionScreen(
             )
         }
 
-        // Section 1: Choose Grade (Khối Lớp - All Open 1-9)
+        // Section 1: Choose Grade (Khối Lớp 1-9)
         Card(
             modifier = Modifier.fillMaxWidth(),
             shape = RoundedCornerShape(16.dp),
@@ -113,7 +114,7 @@ fun SubjectSelectionScreen(
             }
         }
 
-        // Section 2: Multiple Subject Selection (Chọn Đa Môn Thi - Vibrant Orange)
+        // Section 2: Subject Selection (Chọn 1 trong 2 Lựa Chọn)
         Card(
             modifier = Modifier.fillMaxWidth(),
             shape = RoundedCornerShape(16.dp),
@@ -121,26 +122,14 @@ fun SubjectSelectionScreen(
             border = BorderStroke(1.dp, BorderLight)
         ) {
             Column(modifier = Modifier.padding(16.dp)) {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Text(
-                        text = "2. Chọn môn thi (có thể chọn nhiều môn)",
-                        fontSize = 14.sp,
-                        fontWeight = FontWeight.Bold,
-                        color = Color(0xFFEA580C)
-                    )
-                    Text(
-                        text = "Đã chọn ${selectedSubjects.size}/${subjects.size}",
-                        fontSize = 12.sp,
-                        fontWeight = FontWeight.Bold,
-                        color = Color(0xFFEA580C)
-                    )
-                }
                 Text(
-                    text = "Tổng số câu hỏi sẽ tự động chia đều cho các môn thi bạn đã chọn.",
+                    text = "2. CHỌN MÔN THI (CHỌN 1 TRONG 2)",
+                    fontSize = 14.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = Color(0xFFEA580C)
+                )
+                Text(
+                    text = "Lớp $selectedGrade có 2 lựa chọn môn thi (chọn 1 trong 2):",
                     fontSize = 12.sp,
                     color = TextSecondary,
                     modifier = Modifier.padding(vertical = 4.dp)
@@ -148,50 +137,37 @@ fun SubjectSelectionScreen(
 
                 Spacer(modifier = Modifier.height(8.dp))
 
-                subjects.forEach { subj ->
-                    val isChecked = selectedSubjects.contains(subj.id)
+                currentOptions.forEach { option ->
+                    val isSelected = selectedOptionId == option.id
 
                     Card(
                         modifier = Modifier
                             .fillMaxWidth()
                             .padding(vertical = 4.dp)
                             .clickable {
-                                if (isChecked) {
-                                    if (selectedSubjects.size > 1) {
-                                        selectedSubjects = selectedSubjects.toMutableSet().apply { remove(subj.id) }
-                                    }
-                                } else {
-                                    selectedSubjects = selectedSubjects.toMutableSet().apply { add(subj.id) }
-                                }
+                                selectedOptionId = option.id
                             },
                         shape = RoundedCornerShape(12.dp),
                         colors = CardDefaults.cardColors(
-                            containerColor = if (isChecked) Color(0xFFEA580C) else Color(0xFFFFF7ED)
+                            containerColor = if (isSelected) Color(0xFFEA580C) else Color(0xFFFFF7ED)
                         ),
                         border = BorderStroke(
-                            width = if (isChecked) 2.dp else 1.dp,
-                            color = if (isChecked) Color(0xFF9A3412) else Color(0xFFFED7AA)
+                            width = if (isSelected) 2.dp else 1.dp,
+                            color = if (isSelected) Color(0xFF9A3412) else Color(0xFFFED7AA)
                         )
                     ) {
                         Row(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .padding(12.dp),
+                                .padding(14.dp),
                             verticalAlignment = Alignment.CenterVertically
                         ) {
-                            Checkbox(
-                                checked = isChecked,
-                                onCheckedChange = { checked ->
-                                    if (!checked && selectedSubjects.size > 1) {
-                                        selectedSubjects = selectedSubjects.toMutableSet().apply { remove(subj.id) }
-                                    } else if (checked) {
-                                        selectedSubjects = selectedSubjects.toMutableSet().apply { add(subj.id) }
-                                    }
-                                },
-                                colors = CheckboxDefaults.colors(
-                                    checkedColor = Color.White,
-                                    checkmarkColor = Color(0xFFEA580C),
-                                    uncheckedColor = Color(0xFFC2410C)
+                            RadioButton(
+                                selected = isSelected,
+                                onClick = { selectedOptionId = option.id },
+                                colors = RadioButtonDefaults.colors(
+                                    selectedColor = Color.White,
+                                    unselectedColor = Color(0xFFC2410C)
                                 )
                             )
 
@@ -199,15 +175,17 @@ fun SubjectSelectionScreen(
 
                             Column(modifier = Modifier.weight(1f)) {
                                 Text(
-                                    text = subj.name,
+                                    text = option.name,
                                     fontWeight = FontWeight.Bold,
-                                    fontSize = 15.sp,
-                                    color = if (isChecked) Color.White else Color(0xFF9A3412)
+                                    fontSize = 16.sp,
+                                    color = if (isSelected) Color.White else Color(0xFF9A3412)
                                 )
+                                Spacer(modifier = Modifier.height(2.dp))
                                 Text(
-                                    text = subj.description,
-                                    fontSize = 11.sp,
-                                    color = if (isChecked) Color(0xFFFFEDD5) else Color(0xFF78350F)
+                                    text = option.description,
+                                    fontSize = 12.sp,
+                                    fontWeight = FontWeight.Medium,
+                                    color = if (isSelected) Color(0xFFFFEDD5) else Color(0xFF78350F)
                                 )
                             }
                         }
@@ -275,7 +253,7 @@ fun SubjectSelectionScreen(
         // Start Exam Button
         Button(
             onClick = {
-                onStartExam(selectedGrade, selectedSubjects.toList(), selectedRound, questionCount)
+                onStartExam(selectedGrade, listOf(selectedOptionId), selectedRound, questionCount)
             },
             modifier = Modifier
                 .fillMaxWidth()

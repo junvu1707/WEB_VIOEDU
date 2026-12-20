@@ -22,6 +22,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.vttd.onluyenvio.data.model.ChallengeStage
@@ -32,6 +33,7 @@ import com.vttd.onluyenvio.data.model.VipTier
 import com.vttd.onluyenvio.ui.components.AccountInfoModal
 import com.vttd.onluyenvio.ui.components.AchievementBadgesModal
 import com.vttd.onluyenvio.ui.components.ChibiWardrobeModal
+import com.vttd.onluyenvio.ui.components.PrivacyPolicyModal
 
 @Composable
 fun HomeScreen(
@@ -48,22 +50,25 @@ fun HomeScreen(
     onUpdateStudentName: (String) -> Unit = {}
 ) {
     var selectedGrade by remember { mutableStateOf(userProfile.selectedGrade) }
-    var selectedSubjects by remember { mutableStateOf(mutableSetOf("toan", "tv", "tta", "ta")) }
+    var selectedOptionId by remember(selectedGrade) {
+        mutableStateOf(Subject.getOptionsForGrade(selectedGrade).first().id)
+    }
     var showWardrobeModal by remember { mutableStateOf(false) }
     var showAccountModal by remember { mutableStateOf(false) }
     var showBadgesModal by remember { mutableStateOf(false) }
+    var showPrivacyModal by remember { mutableStateOf(false) }
     var showAdDialogForRound by remember { mutableStateOf<Int?>(null) }
 
-    // Intercept back button when any modal (Tủ đồ, Huy hiệu, Tài khoản) is open
-    if (showWardrobeModal || showBadgesModal || showAccountModal) {
+    // Intercept back button when any modal (Tủ đồ, Huy hiệu, Tài khoản, Điều khoản) is open
+    if (showWardrobeModal || showBadgesModal || showAccountModal || showPrivacyModal) {
         BackHandler {
             showWardrobeModal = false
             showBadgesModal = false
             showAccountModal = false
+            showPrivacyModal = false
         }
     }
 
-    val subjects = Subject.getAllSubjects(selectedGrade)
     val activeAvatar = ChibiAvatarItem.SAMPLE_AVATARS.find { it.id == userProfile.currentAvatarId }
         ?: ChibiAvatarItem.SAMPLE_AVATARS.first()
 
@@ -367,9 +372,9 @@ fun HomeScreen(
 
                     Spacer(modifier = Modifier.height(12.dp))
 
-                    // MULTI-SUBJECT SELECTION BUTTONS
+                    // SINGLE-CHOICE SUBJECT OPTIONS (2 options per grade)
                     Text(
-                        text = "📚 Chọn môn thi (có thể chọn nhiều môn):",
+                        text = "📚 Chọn môn thi (Lớp $selectedGrade - Chọn 1 trong 2):",
                         fontSize = 12.sp,
                         fontWeight = FontWeight.Bold,
                         color = Color(0xFF78350F)
@@ -377,59 +382,54 @@ fun HomeScreen(
 
                     Spacer(modifier = Modifier.height(6.dp))
 
+                    val currentOptions = Subject.getOptionsForGrade(selectedGrade)
                     Row(
                         modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(4.dp)
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
-                        subjects.forEach { subj ->
-                            val isChecked = selectedSubjects.contains(subj.id)
+                        currentOptions.forEach { option ->
+                            val isSelected = selectedOptionId == option.id
 
-                            // Custom weight per subject so "Toán" is narrower and "Toán Tiếng Anh" is wider and fits on 1 line
-                            val subjectWeight = when (subj.id) {
-                                "toan" -> 0.7f
-                                "tv" -> 0.9f
-                                "tta" -> 1.5f
-                                else -> 1.0f
-                            }
-
-                            // Vibrant selected color per subject
-                            val selectedBgColor = when (subj.id) {
-                                "toan" -> Color(0xFFEA580C) // Cam đậm
-                                "tv" -> Color(0xFF16A34A)   // Xanh lá đậm
-                                "tta" -> Color(0xFF0284C7)  // Xanh da trời
-                                else -> Color(0xFF2563EB)   // Xanh dương
+                            val selectedBgColor = when (option.id) {
+                                "a" -> Color(0xFF2563EB) // Xanh dương
+                                else -> Color(0xFFEA580C) // Cam
                             }
 
                             Box(
                                 modifier = Modifier
-                                    .weight(subjectWeight)
+                                    .weight(1f)
                                     .clip(RoundedCornerShape(12.dp))
                                     .background(
-                                        if (isChecked) selectedBgColor else Color(0xFFE0F2FE)
+                                        if (isSelected) selectedBgColor else Color(0xFFE0F2FE)
                                     )
                                     .border(
-                                        width = if (isChecked) 2.dp else 1.dp,
-                                        color = if (isChecked) selectedBgColor else Color(0xFF38BDF8),
+                                        width = if (isSelected) 2.dp else 1.dp,
+                                        color = if (isSelected) selectedBgColor else Color(0xFF38BDF8),
                                         shape = RoundedCornerShape(12.dp)
                                     )
                                     .clickable {
-                                        if (isChecked && selectedSubjects.size > 1) {
-                                            selectedSubjects = selectedSubjects.toMutableSet().apply { remove(subj.id) }
-                                        } else if (!isChecked) {
-                                            selectedSubjects = selectedSubjects.toMutableSet().apply { add(subj.id) }
-                                        }
+                                        selectedOptionId = option.id
                                     }
-                                    .padding(vertical = 8.dp, horizontal = 2.dp),
+                                    .padding(vertical = 8.dp, horizontal = 6.dp),
                                 contentAlignment = Alignment.Center
                             ) {
-                                Text(
-                                    text = subj.name,
-                                    fontSize = 10.5.sp,
-                                    fontWeight = FontWeight.ExtraBold,
-                                    color = if (isChecked) Color.White else Color(0xFF0369A1),
-                                    maxLines = 1,
-                                    softWrap = false
-                                )
+                                Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                                    Text(
+                                        text = option.name,
+                                        fontSize = 12.5.sp,
+                                        fontWeight = FontWeight.ExtraBold,
+                                        color = if (isSelected) Color.White else Color(0xFF0369A1),
+                                        maxLines = 1
+                                    )
+                                    val shortDesc = option.description.substringBefore(" (")
+                                    Text(
+                                        text = shortDesc,
+                                        fontSize = 10.sp,
+                                        fontWeight = FontWeight.Medium,
+                                        color = if (isSelected) Color(0xFFFFEDD5) else Color(0xFF0284C7),
+                                        maxLines = 1
+                                    )
+                                }
                             }
                         }
                     }
@@ -494,7 +494,7 @@ fun HomeScreen(
                                         modifier = Modifier.weight(1f),
                                         onClick = {
                                             if (r <= 3 || userProfile.vipTier != VipTier.FREE || userProfile.isAdmin) {
-                                                onStartExamClick(selectedGrade, selectedSubjects.toList(), r)
+                                                onStartExamClick(selectedGrade, listOf(selectedOptionId), r)
                                             } else {
                                                 showAdDialogForRound = r
                                             }
@@ -511,6 +511,73 @@ fun HomeScreen(
                 Spacer(modifier = Modifier.height(4.dp))
             }
         }
+
+        // FOOTER: APP INFORMATION & INDEPENDENT COPYRIGHT DISCLAIMER
+        Card(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(top = 10.dp, bottom = 20.dp),
+            shape = RoundedCornerShape(16.dp),
+            colors = CardDefaults.cardColors(containerColor = Color(0xFFFEF3C7)),
+            border = BorderStroke(1.dp, Color(0xFFFDE047))
+        ) {
+            Column(
+                modifier = Modifier.padding(16.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.Center
+                ) {
+                    Text("🐱", fontSize = 18.sp)
+                    Spacer(modifier = Modifier.width(6.dp))
+                    Text(
+                        text = "Ứng Dụng Ôn Luyện Vio • v2.0",
+                        fontSize = 13.sp,
+                        fontWeight = FontWeight.ExtraBold,
+                        color = Color(0xFF78350F)
+                    )
+                }
+
+                // Tuyên bố bản quyền rèn luyện độc lập
+                Text(
+                    text = "Tuyên bố bản quyền rèn luyện độc lập:\nỨng dụng 'Ôn Luyện Vio' là phần mềm hỗ trợ học sinh tự rèn luyện và ôn tập kiến thức độc lập. Mọi quyền nội dung và tài nguyên thuộc về đơn vị phát triển. Không liên kết chính thức với bất kỳ tổ chức giáo dục nào khác.",
+                    fontSize = 11.sp,
+                    color = Color(0xFF92400E),
+                    textAlign = TextAlign.Center,
+                    lineHeight = 15.sp
+                )
+
+                HorizontalDivider(color = Color(0xFFFDE047), thickness = 1.dp)
+
+                // Clickable Links for Privacy Policy & Copyright
+                Row(
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(10.dp))
+                        .clickable { showPrivacyModal = true }
+                        .padding(horizontal = 12.dp, vertical = 6.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.Center
+                ) {
+                    Text("📄", fontSize = 14.sp)
+                    Spacer(modifier = Modifier.width(6.dp))
+                    Text(
+                        text = "Chính sách bản quyền & Quyền riêng tư (Privacy Policy)",
+                        fontSize = 11.5.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = Color(0xFF2563EB)
+                    )
+                }
+            }
+        }
+    }
+
+    // Privacy Policy & Copyright Modal
+    if (showPrivacyModal) {
+        PrivacyPolicyModal(
+            onDismiss = { showPrivacyModal = false }
+        )
     }
 
     // Account Info Modal
@@ -547,7 +614,11 @@ fun HomeScreen(
             onBuyAvatarWithStars = { id, stars ->
                 onBuyAvatarWithStars(id, stars)
             },
-            onWatchAdForStars = {}
+            onWatchAdForStars = {
+                com.vttd.onluyenvio.util.AdManager.triggerRewardedAction(userProfile) {
+                    onBuyAvatarWithStars("stars_reward", -30)
+                }
+            }
         )
     }
 
@@ -621,8 +692,11 @@ fun HomeScreen(
                         // Green Button: Xem Video
                         Button(
                             onClick = {
+                                val targetRound = roundNum
                                 showAdDialogForRound = null
-                                onStartExamClick(selectedGrade, selectedSubjects.toList(), roundNum)
+                                com.vttd.onluyenvio.util.AdManager.triggerRewardedAction(userProfile) {
+                                    onStartExamClick(selectedGrade, listOf(selectedOptionId), targetRound)
+                                }
                             },
                             modifier = Modifier
                                 .fillMaxWidth()

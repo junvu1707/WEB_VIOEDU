@@ -44,7 +44,8 @@ fun ExamScreen(
     val currentQuestion = activeState.questions[activeState.currentIndex]
     val currentAnswer = activeState.userAnswers[currentQuestion.id]
 
-    var showQuestionGrid by remember { mutableStateOf(true) }
+    // Mặc định ẩn danh sách 30 câu hỏi (showQuestionGrid = false)
+    var showQuestionGrid by remember { mutableStateOf(false) }
     var showExitDialog by remember { mutableStateOf(false) }
 
     // Intercept system Back button & back gesture
@@ -58,18 +59,16 @@ fun ExamScreen(
     val timeFormatted = String.format("%02d:%02d", mins, secs)
 
     val subjectsText = remember(activeState.selectedSubjects) {
-        if (activeState.selectedSubjects.size == 1) {
-            val singleName = when (activeState.selectedSubjects.first().lowercase()) {
-                "toan" -> "Toán"
-                "tv" -> "Tiếng Việt"
-                "tta" -> "Toán Tiếng Anh"
-                "ta" -> "Tiếng Anh"
-                else -> "Toán"
-            }
-            "Môn: $singleName"
-        } else {
-            "Môn: Tổng hợp"
+        val firstSubj = activeState.selectedSubjects.firstOrNull()?.lowercase() ?: "kethop"
+        val singleName = when (firstSubj) {
+            "kethop" -> "Kết hợp"
+            "t", "toan" -> "Toán"
+            "v", "tv" -> "Tiếng Việt"
+            "tta" -> "Toán Tiếng Anh"
+            "a", "ta", "tieng_anh" -> "Tiếng Anh"
+            else -> "Kết hợp"
         }
+        "Môn: $singleName"
     }
 
     Column(
@@ -150,7 +149,7 @@ fun ExamScreen(
                         }
                     }
 
-                    // Answered Count Pill
+                    // Answered Count Pill (Click to toggle 30-question grid list)
                     Box(
                         modifier = Modifier
                             .clip(RoundedCornerShape(10.dp))
@@ -167,6 +166,13 @@ fun ExamScreen(
                                 fontSize = 12.sp,
                                 fontWeight = FontWeight.Bold,
                                 color = Color(0xFF92400E)
+                            )
+                            Spacer(modifier = Modifier.width(2.dp))
+                            Icon(
+                                imageVector = if (showQuestionGrid) Icons.Default.ExpandLess else Icons.Default.ExpandMore,
+                                contentDescription = "Mở danh sách câu hỏi",
+                                tint = Color(0xFF92400E),
+                                modifier = Modifier.size(16.dp)
                             )
                         }
                     }
@@ -373,36 +379,6 @@ fun ExamScreen(
                             Text("Câu sau ►", fontSize = 12.sp, fontWeight = FontWeight.Bold, color = Color.White)
                         }
                     }
-                }
-            }
-
-            // TEST AD BANNER (Matching bottom in Screenshots)
-            Card(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(vertical = 4.dp),
-                shape = RoundedCornerShape(8.dp),
-                colors = CardDefaults.cardColors(containerColor = Color.White),
-                border = BorderStroke(1.dp, Color(0xFFCBD5E1))
-            ) {
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 12.dp, vertical = 8.dp),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Box(
-                        modifier = Modifier
-                            .background(Color(0xFFFEF08A), RoundedCornerShape(4.dp))
-                            .padding(horizontal = 6.dp, vertical = 2.dp)
-                    ) {
-                        Text("Nice job!", fontSize = 11.sp, fontWeight = FontWeight.Bold, color = Color(0xFF854D0E))
-                    }
-
-                    Text("This is a 468x60 test ad.", fontSize = 11.sp, color = Color(0xFF64748B))
-
-                    Icon(Icons.Default.Info, contentDescription = null, tint = Color(0xFF0284C7), modifier = Modifier.size(16.dp))
                 }
             }
         }

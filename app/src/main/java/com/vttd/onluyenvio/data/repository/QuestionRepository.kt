@@ -7,6 +7,7 @@ import kotlinx.coroutines.withContext
 import okhttp3.OkHttpClient
 import okhttp3.Request
 import org.json.JSONArray
+import org.json.JSONObject
 import java.util.concurrent.TimeUnit
 
 class QuestionRepository {
@@ -16,8 +17,12 @@ class QuestionRepository {
         .readTimeout(5, TimeUnit.SECONDS)
         .build()
 
-    // Configurable GitHub repo endpoint
-    var customGithubRepoUrl: String = "https://raw.githubusercontent.com/junvu1707/Vioedu_de/main/data"
+    /**
+     * Base GitHub raw repository endpoint for VioEdu exam files.
+     * Repo URL: https://github.com/junvu1707/Vioedu_de
+     * Raw URL format: https://raw.githubusercontent.com/junvu1707/Vioedu_de/main/l{grade}c{stage}.json (e.g. l4c1.json)
+     */
+    var customGithubRepoUrl: String = "https://raw.githubusercontent.com/junvu1707/Vioedu_de/main"
 
     suspend fun getQuestions(
         grade: Int,
@@ -25,23 +30,30 @@ class QuestionRepository {
         round: Int,
         questionCount: Int = 30
     ): List<Question> = withContext(Dispatchers.IO) {
+        val stageCode = QuestionBank.getStageCode(round)
+
         // Attempt fetch from GitHub repository first
-        val remoteQuestions = tryFetchFromGitHub(grade, selectedSubjects)
+        val remoteQuestions = tryFetchFromGitHub(grade, stageCode)
 
         if (remoteQuestions.isNotEmpty()) {
-            filterAndBalanceQuestions(remoteQuestions, selectedSubjects, questionCount)
+            filterAndBalanceQuestions(remoteQuestions, grade, selectedSubjects, questionCount)
         } else {
             // Fallback to local QuestionBank (Offline-First)
             QuestionBank.getQuestionsForGradeAndSubjects(grade, selectedSubjects, round, questionCount)
         }
     }
 
-    private fun tryFetchFromGitHub(grade: Int, subjects: List<String>): List<Question> {
+    private fun tryFetchFromGitHub(grade: Int, stageCode: String): List<Question> {
         val resultList = mutableListOf<Question>()
-        val targetSubjects = if (subjects.isNotEmpty()) subjects else listOf("toan", "tv", "tta", "ta")
 
-        for (subj in targetSubjects) {
-            val url = "$customGithubRepoUrl/k$grade/$subj.json"
+        // Candidate file names following convention l{grade}c{stage}.json (e.g., l4c1.json)
+        val fileName = "l${grade}${stageCode}.json"
+        val candidateUrls = listOf(
+            "$customGithubRepoUrl/$fileName",
+            "$customGithubRepoUrl/data/$fileName"
+        )
+
+        for (url in candidateUrls) {
             try {
                 val request = Request.Builder().url(url).build()
                 val response = client.newCall(request).execute()
@@ -50,43 +62,127 @@ class QuestionRepository {
                     val jsonArray = JSONArray(jsonStr)
                     for (i in 0 until jsonArray.length()) {
                         val obj = jsonArray.getJSONObject(i)
-                        val q = Question(
-                            id = obj.optString("id", "c1-k$grade-$subj-$i"),
-                            grade = grade,
-                            subject = subj,
-                            difficulty = obj.optInt("difficulty", 1),
-                            type = obj.optString("type", "tn"),
-                            question = obj.optString("question", "Câu hỏi"),
-                            answer = obj.optString("answer", ""),
-                            explanation = obj.optString("explanation", "Giải thích chi tiết.")
-                        )
+                        val q = parseQuestionFromJson(obj, grade, stageCode)
                         resultList.add(q)
                     }
+                    if (resultList.isNotEmpty()) break
                 }
-            } catch (e: Exception) {
-                // Silently fallback to offline mode if network is unavailable or URL fails
+            } catch (_: Exception) {
+                // Silently try next URL or fallback to local QuestionBank
             }
         }
         return resultList
     }
 
+    private fun parseQuestionFromJson(obj: JSONObject, defaultGrade: Int, stageCode: String): Question {
+        val id = obj.optString("id", "")
+        val grade = obj.optInt("grade", defaultGrade)
+        val rawSubject = obj.optString("subject", obj.optString("mon", "t"))
+        val subject = QuestionBank.normalizeSubject(rawSubject)
+        val type = obj.optString("type", obj.optString("loai", "tn")).lowercase()
+        val questionText = obj.optString("question", obj.optString("cau_hoi", "Câu hỏi"))
+        val explanation = obj.optString("explanation", obj.optString("giai_thich", "Giải thích chi tiết."))
+        val difficulty = obj.optInt("difficulty", when (stageCode) {
+            "c1" -> 1
+            "c2" -> 2
+            "c3" -> 3
+            else -> 4
+        })
+
+        // options (tn, chon)
+        val options = obj.optJSONArray("options")?.let { arr ->
+            List(arr.length()) { i -> arr.getString(i) }
+        }
+
+        // answer (tn, dt)
+        val answer = obj.optString("answer", "")
+
+        // correctAnswersList (chon)
+        val correctAnswersList = obj.optJSONArray("correctAnswersList")?.let { arr ->
+            List(arr.length()) { i -> arr.getString(i) }
+        } ?: obj.optJSONArray("correct_answers")?.let { arr ->
+            List(arr.length()) { i -> arr.getString(i) }
+        }
+
+        // sequenceItems (sx)
+        val sequenceItems = obj.optJSONArray("sequenceItems")?.let { arr ->
+            List(arr.length()) { i -> arr.getString(i) }
+        } ?: obj.optJSONArray("sequence_items")?.let { arr ->
+            List(arr.length()) { i -> arr.getString(i) }
+        }
+
+        // correctSequence (sx)
+        val correctSequence = obj.optJSONArray("correctSequence")?.let { arr ->
+            List(arr.length()) { i -> arr.getString(i) }
+        } ?: obj.optJSONArray("correct_sequence")?.let { arr ->
+            List(arr.length()) { i -> arr.getString(i) }
+        }
+
+        // matchingLeft (noi)
+        val matchingLeft = obj.optJSONArray("matchingLeft")?.let { arr ->
+            List(arr.length()) { i -> arr.getString(i) }
+        } ?: obj.optJSONArray("matching_left")?.let { arr ->
+            List(arr.length()) { i -> arr.getString(i) }
+        }
+
+        // matchingRight (noi)
+        val matchingRight = obj.optJSONArray("matchingRight")?.let { arr ->
+            List(arr.length()) { i -> arr.getString(i) }
+        } ?: obj.optJSONArray("matching_right")?.let { arr ->
+            List(arr.length()) { i -> arr.getString(i) }
+        }
+
+        // correctMatches (noi)
+        val correctMatchesObj = obj.optJSONObject("correctMatches") ?: obj.optJSONObject("correct_matches")
+        val correctMatches = correctMatchesObj?.let { mapObj ->
+            val map = mutableMapOf<String, String>()
+            val keys = mapObj.keys()
+            while (keys.hasNext()) {
+                val k = keys.next()
+                map[k] = mapObj.getString(k)
+            }
+            map
+        }
+
+        return Question(
+            id = id,
+            grade = grade,
+            subject = subject,
+            difficulty = difficulty,
+            type = type,
+            question = questionText,
+            options = options,
+            answer = answer,
+            correctAnswersList = correctAnswersList,
+            sequenceItems = sequenceItems,
+            correctSequence = correctSequence,
+            matchingLeft = matchingLeft,
+            matchingRight = matchingRight,
+            correctMatches = correctMatches,
+            explanation = explanation
+        )
+    }
+
     private fun filterAndBalanceQuestions(
         all: List<Question>,
+        grade: Int,
         selectedSubjects: List<String>,
         targetCount: Int
     ): List<Question> {
-        val actualSubjects = if (selectedSubjects.isNotEmpty()) selectedSubjects else listOf("toan", "tv", "tta", "ta")
-        val perSubjectCount = (targetCount / actualSubjects.size).coerceAtLeast(1)
-
+        val breakdown = QuestionBank.getSubjectBreakdown(grade, selectedSubjects, targetCount)
         val result = mutableListOf<Question>()
-        for (subj in actualSubjects) {
-            val subList = all.filter { it.subject == subj }
-            result.addAll(subList.shuffled().take(perSubjectCount))
+
+        breakdown.forEach { (subj, reqCount) ->
+            if (reqCount > 0) {
+                val subList = all.filter { QuestionBank.normalizeSubject(it.subject) == subj }
+                if (subList.isNotEmpty()) {
+                    result.addAll(subList.shuffled().take(reqCount.coerceAtMost(subList.size)))
+                }
+            }
         }
 
-        val strictlySelectedPool = all.filter { it.subject in actualSubjects }
         if (result.size < targetCount) {
-            val remaining = (strictlySelectedPool - result.toSet()).shuffled()
+            val remaining = (all - result.toSet()).shuffled()
             result.addAll(remaining.take(targetCount - result.size))
         }
 

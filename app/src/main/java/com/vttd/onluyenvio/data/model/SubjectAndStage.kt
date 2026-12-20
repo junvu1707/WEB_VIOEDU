@@ -3,22 +3,75 @@ package com.vttd.onluyenvio.data.model
 import com.vttd.onluyenvio.R
 
 data class Subject(
-    val id: String, // "toan", "tv", "ta", "tta"
-    val name: String, // "Toán", "Tiếng Việt / Ngữ Văn", "Tiếng Anh", "Toán Tiếng Anh"
-    val iconResName: String,
+    val id: String, // "kethop", "t", "a"
+    val name: String, // "Kết hợp", "Toán", "Tiếng Anh"
+    val iconResName: String = "menu_book",
     val description: String,
-    val primaryColorHex: String
+    val primaryColorHex: String = "#EA580C",
+    val targetSubjects: List<String> = emptyList()
 ) {
     companion object {
-        fun getAllSubjects(grade: Int): List<Subject> {
-            val tvName = if (grade >= 6) "Ngữ Văn" else "Tiếng Việt"
-            return listOf(
-                Subject("toan", "Toán", "functions", "Số học, đại số, hình học & toán đố", "#EAB308"),
-                Subject("tv", tvName, "menu_book", "Từ vựng, ngữ pháp & đọc hiểu", "#EF4444"),
-                Subject("ta", "Tiếng Anh", "language", "Grammar, Vocabulary & Communication", "#8B5CF6"),
-                Subject("tta", "Toán Tiếng Anh", "calculate", "Math in English, thuật ngữ quốc tế", "#3B82F6")
-            )
+        fun getOptionsForGrade(grade: Int): List<Subject> {
+            return when (grade) {
+                1, 2, 3 -> listOf(
+                    Subject(
+                        id = "kethop",
+                        name = "Kết hợp",
+                        iconResName = "auto_awesome",
+                        description = "30 câu / 20 phút (16 Toán + 10 Tiếng Việt + 4 Toán Tiếng Anh)",
+                        primaryColorHex = "#EA580C",
+                        targetSubjects = listOf("t", "v", "tta")
+                    ),
+                    Subject(
+                        id = "a",
+                        name = "Tiếng Anh",
+                        iconResName = "language",
+                        description = "30 câu / 20 phút (100% Tiếng Anh)",
+                        primaryColorHex = "#2563EB",
+                        targetSubjects = listOf("a")
+                    )
+                )
+                4, 5 -> listOf(
+                    Subject(
+                        id = "kethop",
+                        name = "Kết hợp",
+                        iconResName = "auto_awesome",
+                        description = "30 câu / 20 phút (12 Toán + 10 Tiếng Việt + 8 Toán Tiếng Anh)",
+                        primaryColorHex = "#EA580C",
+                        targetSubjects = listOf("t", "v", "tta")
+                    ),
+                    Subject(
+                        id = "a",
+                        name = "Tiếng Anh",
+                        iconResName = "language",
+                        description = "30 câu / 20 phút (100% Tiếng Anh)",
+                        primaryColorHex = "#2563EB",
+                        targetSubjects = listOf("a")
+                    )
+                )
+                else -> listOf(
+                    Subject(
+                        id = "t",
+                        name = "Toán",
+                        iconResName = "functions",
+                        description = "30 câu / 20 phút (Toán bằng Tiếng Việt)",
+                        primaryColorHex = "#EA580C",
+                        targetSubjects = listOf("t")
+                    ),
+                    Subject(
+                        id = "a",
+                        name = "Tiếng Anh",
+                        iconResName = "language",
+                        description = "30 câu / 20 phút (100% Tiếng Anh)",
+                        primaryColorHex = "#2563EB",
+                        targetSubjects = listOf("a")
+                    )
+                )
+            }
         }
+
+        // Backward compatibility method
+        fun getAllSubjects(grade: Int): List<Subject> = getOptionsForGrade(grade)
     }
 }
 

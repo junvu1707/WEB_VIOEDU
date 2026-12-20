@@ -2,6 +2,7 @@ package com.vttd.onluyenvio.ui.components
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -23,11 +24,11 @@ fun BottomAdBanner(
     modifier: Modifier = Modifier
 ) {
     if (userProfile.vipTier == VipTier.VIP_LEVEL_2 || userProfile.vipTier == VipTier.SIEU_VIP || userProfile.isAdmin) {
-        // VIP users have ads disabled
+        // VIP Users: Ads disabled
         Surface(
             modifier = modifier
                 .fillMaxWidth()
-                .height(40.dp),
+                .height(42.dp),
             color = Color(0xFFFEF3C7)
         ) {
             Box(
@@ -36,54 +37,71 @@ fun BottomAdBanner(
             ) {
                 Text(
                     text = "👑 Tài Khoản VIP: Đã Tắt Hoàn Toàn Quảng Cáo",
-                    fontSize = 11.sp,
+                    fontSize = 12.sp,
                     fontWeight = FontWeight.Bold,
                     color = Color(0xFFB45309)
                 )
             }
         }
     } else {
-        // Standard Ad Banner (AdMob 468x60 Test Banner)
+        // Bottom Anchored Banner (Chiều cao 1.5x = 68dp, cố định tuyệt đối ở chân màn hình)
         Surface(
             modifier = modifier
                 .fillMaxWidth()
-                .padding(horizontal = 8.dp, vertical = 4.dp),
-            shape = RoundedCornerShape(10.dp),
+                .height(68.dp)
+                .padding(horizontal = 6.dp, vertical = 3.dp),
+            shape = RoundedCornerShape(12.dp),
             color = Color.White,
-            border = BorderStroke(1.dp, Color(0xFFCBD5E1)),
-            shadowElevation = 2.dp
+            border = BorderStroke(1.5.dp, Color(0xFFCBD5E1)),
+            shadowElevation = 4.dp
         ) {
             Row(
                 modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 14.dp, vertical = 8.dp),
+                    .fillMaxSize()
+                    .padding(horizontal = 12.dp, vertical = 6.dp),
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Box(
-                    modifier = Modifier
-                        .background(Color(0xFFFEF08A), RoundedCornerShape(4.dp))
-                        .padding(horizontal = 6.dp, vertical = 2.dp)
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    modifier = Modifier.weight(1f)
                 ) {
-                    Text(
-                        text = "Nice job!",
-                        fontSize = 11.sp,
-                        fontWeight = FontWeight.Bold,
-                        color = Color(0xFF854D0E)
-                    )
-                }
+                    Box(
+                        modifier = Modifier
+                            .background(Color(0xFFFEF08A), RoundedCornerShape(6.dp))
+                            .border(1.dp, Color(0xFFF59E0B), RoundedCornerShape(6.dp))
+                            .padding(horizontal = 8.dp, vertical = 4.dp)
+                    ) {
+                        Text(
+                            text = "QC",
+                            fontSize = 12.sp,
+                            fontWeight = FontWeight.ExtraBold,
+                            color = Color(0xFF854D0E)
+                        )
+                    }
 
-                Text(
-                    text = "Quảng cáo thử nghiệm • This is a 468x60 test ad.",
-                    fontSize = 11.sp,
-                    color = Color(0xFF64748B)
-                )
+                    Spacer(modifier = Modifier.width(10.dp))
+
+                    Column {
+                        Text(
+                            text = "Ôn Luyện Vio - Học Tập Hăng Hái",
+                            fontSize = 12.5.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = Color(0xFF0F172A)
+                        )
+                        Text(
+                            text = "Quảng cáo thử nghiệm chân màn hình (Adaptive Banner 68dp)",
+                            fontSize = 10.5.sp,
+                            color = Color(0xFF64748B)
+                        )
+                    }
+                }
 
                 Icon(
                     imageVector = Icons.Default.Info,
                     contentDescription = "Ad Info",
                     tint = Color(0xFF0284C7),
-                    modifier = Modifier.size(16.dp)
+                    modifier = Modifier.size(20.dp)
                 )
             }
         }

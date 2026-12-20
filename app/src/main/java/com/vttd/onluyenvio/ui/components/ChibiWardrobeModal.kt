@@ -153,7 +153,11 @@ fun ChibiWardrobeModal(
                         Spacer(modifier = Modifier.height(6.dp))
 
                         Button(
-                            onClick = onWatchAdForStars,
+                            onClick = {
+                                com.vttd.onluyenvio.util.AdManager.triggerRewardedAction(userProfile) {
+                                    onWatchAdForStars()
+                                }
+                            },
                             colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF10B981)),
                             contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp),
                             shape = RoundedCornerShape(12.dp)
