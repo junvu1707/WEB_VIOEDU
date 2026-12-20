@@ -1,5 +1,6 @@
 package com.vttd.onluyenvio.data.repository
 
+import android.content.Context
 import com.vttd.onluyenvio.data.local.QuestionBank
 import com.vttd.onluyenvio.data.model.Question
 import kotlinx.coroutines.Dispatchers
@@ -10,7 +11,7 @@ import org.json.JSONArray
 import org.json.JSONObject
 import java.util.concurrent.TimeUnit
 
-class QuestionRepository {
+class QuestionRepository(private val context: Context? = null) {
 
     private val client = OkHttpClient.Builder()
         .connectTimeout(5, TimeUnit.SECONDS)
@@ -32,21 +33,24 @@ class QuestionRepository {
     ): List<Question> = withContext(Dispatchers.IO) {
         val stageCode = QuestionBank.getStageCode(round)
 
-        // Attempt fetch from GitHub repository first
-        val remoteQuestions = tryFetchFromGitHub(grade, stageCode)
+        // Attempt 1: Fetch from GitHub repository first (Online)
+        var questions = tryFetchFromGitHub(grade, stageCode)
 
-        if (remoteQuestions.isNotEmpty()) {
-            filterAndBalanceQuestions(remoteQuestions, grade, selectedSubjects, questionCount)
+        // Attempt 2: Fetch from local packaged Asset JSON file (Offline App Package)
+        if (questions.isEmpty() && context != null) {
+            questions = tryFetchFromAssets(context, grade, stageCode)
+        }
+
+        // Attempt 3: Fallback to built-in QuestionBank generator (In-Memory Datasets)
+        if (questions.isNotEmpty()) {
+            filterAndBalanceQuestions(questions, grade, selectedSubjects, questionCount)
         } else {
-            // Fallback to local QuestionBank (Offline-First)
             QuestionBank.getQuestionsForGradeAndSubjects(grade, selectedSubjects, round, questionCount)
         }
     }
 
     private fun tryFetchFromGitHub(grade: Int, stageCode: String): List<Question> {
         val resultList = mutableListOf<Question>()
-
-        // Candidate file names following convention l{grade}c{stage}.json (e.g., l4c1.json)
         val fileName = "l${grade}${stageCode}.json"
         val candidateUrls = listOf(
             "$customGithubRepoUrl/$fileName",
@@ -68,8 +72,25 @@ class QuestionRepository {
                     if (resultList.isNotEmpty()) break
                 }
             } catch (_: Exception) {
-                // Silently try next URL or fallback to local QuestionBank
+                // Silently try next URL or fallback
             }
+        }
+        return resultList
+    }
+
+    private fun tryFetchFromAssets(ctx: Context, grade: Int, stageCode: String): List<Question> {
+        val resultList = mutableListOf<Question>()
+        val fileName = "l${grade}${stageCode}.json"
+        try {
+            val jsonStr = ctx.assets.open(fileName).bufferedReader().use { it.readText() }
+            val jsonArray = JSONArray(jsonStr)
+            for (i in 0 until jsonArray.length()) {
+                val obj = jsonArray.getJSONObject(i)
+                val q = parseQuestionFromJson(obj, grade, stageCode)
+                resultList.add(q)
+            }
+        } catch (_: Exception) {
+            // Silently fallback to QuestionBank
         }
         return resultList
     }
@@ -94,8 +115,22 @@ class QuestionRepository {
             List(arr.length()) { i -> arr.getString(i) }
         }
 
-        // answer (tn, dt)
-        val answer = obj.optString("answer", "")
+        // Resolves answer whether integer index (0, 1, 2) or option text string ("400 000")
+        val rawAnswer = obj.opt("answer")
+        val answerStr = when (rawAnswer) {
+            is Int -> {
+                if (options != null && rawAnswer in options.indices) options[rawAnswer] else rawAnswer.toString()
+            }
+            is String -> {
+                val parsedInt = rawAnswer.toIntOrNull()
+                if (parsedInt != null && options != null && parsedInt in options.indices) {
+                    options[parsedInt]
+                } else {
+                    rawAnswer
+                }
+            }
+            else -> obj.optString("answer", "")
+        }
 
         // correctAnswersList (chon)
         val correctAnswersList = obj.optJSONArray("correctAnswersList")?.let { arr ->
@@ -152,7 +187,7 @@ class QuestionRepository {
             type = type,
             question = questionText,
             options = options,
-            answer = answer,
+            answer = answerStr,
             correctAnswersList = correctAnswersList,
             sequenceItems = sequenceItems,
             correctSequence = correctSequence,

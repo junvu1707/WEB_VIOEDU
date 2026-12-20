@@ -45,7 +45,7 @@ data class QuestionResult(
 
 class ExamViewModel(application: Application) : AndroidViewModel(application) {
 
-    private val questionRepo = QuestionRepository()
+    private val questionRepo = QuestionRepository(application)
     val preferencesRepo = PreferencesRepository(application)
 
     private val _examState = MutableStateFlow<ExamState>(ExamState.Idle)
