@@ -15,7 +15,7 @@ android {
   compileSdk { version = release(36) { minorApiLevel = 1 } }
 
   defaultConfig {
-    applicationId = "com.aistudio.luyentapv.qazxsw"
+    applicationId = "com.vttd.onluyenvio"
     minSdk = 24
     targetSdk = 36
     versionCode = 1
@@ -45,6 +45,11 @@ android {
 
   buildTypes {
     release {
+      manifestPlaceholders["admobAppId"] = "ca-app-pub-7383644594217353~6525253461"
+      buildConfigField("String", "ADMOB_BANNER_ID", "\"ca-app-pub-7383644594217353/9877340964\"")
+      buildConfigField("String", "ADMOB_INTERSTITIAL_ID", "\"ca-app-pub-7383644594217353/1998850942\"")
+      buildConfigField("String", "ADMOB_REWARDED_ID", "\"ca-app-pub-7383644594217353/6868034243\"")
+
       isCrunchPngs = false
       isMinifyEnabled = false
       proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
@@ -53,6 +58,11 @@ android {
       signingConfig = signingConfigs.getByName("release")
     }
     debug {
+      manifestPlaceholders["admobAppId"] = "ca-app-pub-3940256099942544~3347511713"
+      buildConfigField("String", "ADMOB_BANNER_ID", "\"ca-app-pub-3940256099942544/6300978111\"")
+      buildConfigField("String", "ADMOB_INTERSTITIAL_ID", "\"ca-app-pub-3940256099942544/1033173712\"")
+      buildConfigField("String", "ADMOB_REWARDED_ID", "\"ca-app-pub-3940256099942544/5224354917\"")
+
       // Do not remove or modify this signingConfig assignment. It is necessary for Android apps in
       // AI Studio.
       signingConfig = signingConfigs.getByName("debugConfig")
@@ -114,6 +124,7 @@ dependencies {
   implementation(libs.converter.moshi)
   implementation(libs.firebase.ai)
   implementation(libs.billing.ktx)
+  implementation("com.google.android.gms:play-services-ads:23.6.0")
 
   // Uncomment to use Firestore:
   // implementation(libs.firebase.firestore)

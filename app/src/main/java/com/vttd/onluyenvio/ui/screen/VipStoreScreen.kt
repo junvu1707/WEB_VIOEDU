@@ -39,7 +39,6 @@ fun VipStoreScreen(
 
     val context = LocalContext.current
     val prefsRepo = remember { PreferencesRepository(context) }
-    val scannedDeviceId = remember { prefsRepo.getDeviceId(context) }
 
     var selectedTierToBuy by remember { mutableStateOf<VipTier?>(null) }
     var showActivationModal by remember { mutableStateOf(false) }
@@ -468,28 +467,6 @@ fun VipStoreScreen(
                         )
                     )
 
-                    Spacer(modifier = Modifier.height(10.dp))
-
-                    // Field 3: ID (Read-only yellow container - Screenshot 2)
-                    Box(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .clip(RoundedCornerShape(12.dp))
-                            .background(Color(0xFFFEF3C7))
-                            .border(1.5.dp, Color(0xFFF59E0B), RoundedCornerShape(12.dp))
-                            .padding(horizontal = 14.dp, vertical = 12.dp)
-                    ) {
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            Text("ID : ", fontSize = 14.sp, fontWeight = FontWeight.Black, color = Color(0xFF78350F))
-                            Text(
-                                text = scannedDeviceId,
-                                fontSize = 14.sp,
-                                fontWeight = FontWeight.Black,
-                                color = Color(0xFFB91C1C)
-                            )
-                        }
-                    }
-
                     Spacer(modifier = Modifier.height(16.dp))
 
                     // BUTTON 1: Thanh toán Google Play (Green Button - Screenshot 2)
@@ -498,7 +475,7 @@ fun VipStoreScreen(
                             if (inputAccountName.isNotBlank() && (inputParentEmail.contains("@") || inputAccountName.lowercase() in listOf("testapp", "uyenlp1310"))) {
                                 onBuyVipPackage(tier)
                                 onRegisterVip(inputAccountName.trim(), inputParentEmail.trim(), tier)
-                                prefsRepo.saveVipRegistration(inputAccountName.trim(), inputParentEmail.trim(), scannedDeviceId, tier)
+                                prefsRepo.saveVipRegistration(inputAccountName.trim(), inputParentEmail.trim(), tier)
 
                                 showActivationModal = false
                                 isSuccessFeedback = true
@@ -522,7 +499,7 @@ fun VipStoreScreen(
                     // BUTTON 2: Khôi phục VIP (Orange Button - Screenshot 2)
                     Button(
                         onClick = {
-                            val result = prefsRepo.restoreVipRegistration(inputAccountName.trim(), inputParentEmail.trim(), scannedDeviceId)
+                            val result = prefsRepo.restoreVipRegistration(inputAccountName.trim(), inputParentEmail.trim())
                             showActivationModal = false
                             if (result.first) {
                                 isSuccessFeedback = true

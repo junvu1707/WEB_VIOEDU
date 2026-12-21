@@ -1,9 +1,7 @@
 package com.vttd.onluyenvio.data.repository
 
-import android.annotation.SuppressLint
 import android.content.Context
 import android.content.SharedPreferences
-import android.provider.Settings
 import android.util.Log
 import androidx.core.content.edit
 import com.vttd.onluyenvio.data.model.ChibiAvatarItem
@@ -20,7 +18,6 @@ import kotlinx.coroutines.launch
 import java.net.HttpURLConnection
 import java.net.URL
 import java.util.Locale
-import java.util.UUID
 
 class PreferencesRepository(context: Context) {
 
@@ -220,41 +217,20 @@ class PreferencesRepository(context: Context) {
         }
     }
 
-    @SuppressLint("HardwareIds")
-    fun getDeviceId(context: Context = appContext): String {
-        val androidId = try {
-            Settings.Secure.getString(context.contentResolver, Settings.Secure.ANDROID_ID)
-        } catch (_: Exception) { null }
-
-        if (!androidId.isNullOrEmpty() && androidId != "9774d56d682e549c") {
-            return androidId
-        }
-        var savedId = prefs.getString("device_id", null)
-        if (savedId.isNullOrBlank()) {
-            savedId = "DEV-" + UUID.randomUUID().toString().take(8).uppercase(Locale.ROOT)
-            prefs.edit { putString("device_id", savedId) }
-        }
-        return savedId
-    }
-
-    fun saveVipRegistration(accountName: String, parentEmail: String, deviceId: String, tier: VipTier) {
+    fun saveVipRegistration(accountName: String, parentEmail: String, tier: VipTier) {
         val cleanAccount = accountName.trim()
         val cleanEmail = parentEmail.trim()
-        val cleanDevice = deviceId.trim()
         val accountKey = cleanAccount.lowercase(Locale.ROOT)
 
         prefs.edit {
             putString("reg_account_$accountKey", cleanAccount)
             putString("reg_email_$accountKey", cleanEmail)
-            putString("reg_device_$accountKey", cleanDevice)
             putString("reg_tier_$accountKey", tier.name)
             putString("reg_account_$cleanAccount", cleanAccount)
             putString("reg_email_$cleanAccount", cleanEmail)
-            putString("reg_device_$cleanAccount", cleanDevice)
             putString("reg_tier_$cleanAccount", tier.name)
             putString("last_reg_account", cleanAccount)
             putString("last_reg_email", cleanEmail)
-            putString("last_reg_device", cleanDevice)
             putString("last_reg_tier", tier.name)
             putString("vip_tier", tier.name)
             putString("student_name", cleanAccount)
@@ -274,13 +250,12 @@ class PreferencesRepository(context: Context) {
             VipTier.VIP_LEVEL_1 -> "VIP 1 (Học Kỳ - 49.000đ)"
             VipTier.FREE -> "Thường"
         }
-        sendVipRegistrationEmail(cleanAccount, cleanEmail, cleanDevice, tierName)
+        sendVipRegistrationEmail(cleanAccount, cleanEmail, tierName)
     }
 
-    fun restoreVipRegistration(accountName: String, parentEmail: String, currentDeviceId: String): Pair<Boolean, String> {
+    fun restoreVipRegistration(accountName: String, parentEmail: String): Pair<Boolean, String> {
         val cleanAccount = accountName.trim()
         val cleanEmail = parentEmail.trim()
-        val cleanDevice = currentDeviceId.trim()
         val accountKey = cleanAccount.lowercase(Locale.ROOT)
 
         // Admin accounts automatically restore SIEU_VIP
@@ -292,26 +267,20 @@ class PreferencesRepository(context: Context) {
 
         val savedEmail = prefs.getString("reg_email_$accountKey", null)
             ?: prefs.getString("reg_email_$cleanAccount", null)
-        val savedDevice = prefs.getString("reg_device_$accountKey", null)
-            ?: prefs.getString("reg_device_$cleanAccount", null)
         val savedTierStr = prefs.getString("reg_tier_$accountKey", null)
             ?: prefs.getString("reg_tier_$cleanAccount", null)
 
         val lastAccount = prefs.getString("last_reg_account", null)
         val lastEmail = prefs.getString("last_reg_email", null)
-        val lastDevice = prefs.getString("last_reg_device", null)
         val lastTierStr = prefs.getString("last_reg_tier", null)
 
         val matchedTierStr = when {
-            savedEmail != null && savedEmail.equals(cleanEmail, ignoreCase = true) &&
-                    (savedDevice.isNullOrBlank() || savedDevice.equals(cleanDevice, ignoreCase = true)) -> savedTierStr
+            savedEmail != null && savedEmail.equals(cleanEmail, ignoreCase = true) -> savedTierStr
 
             lastAccount != null && lastAccount.equals(cleanAccount, ignoreCase = true) &&
-                    lastEmail != null && lastEmail.equals(cleanEmail, ignoreCase = true) &&
-                    (lastDevice.isNullOrBlank() || lastDevice.equals(cleanDevice, ignoreCase = true)) -> lastTierStr
+                    lastEmail != null && lastEmail.equals(cleanEmail, ignoreCase = true) -> lastTierStr
 
-            lastEmail != null && lastEmail.equals(cleanEmail, ignoreCase = true) &&
-                    lastDevice != null && lastDevice.equals(cleanDevice, ignoreCase = true) -> lastTierStr
+            lastEmail != null && lastEmail.equals(cleanEmail, ignoreCase = true) -> lastTierStr
 
             else -> null
         }
@@ -329,13 +298,12 @@ class PreferencesRepository(context: Context) {
             return Pair(true, tierName)
         }
 
-        return Pair(false, "Không tìm thấy thông tin đăng ký VIP khớp với Tài khoản '$cleanAccount', Email '$cleanEmail' và ID thiết bị này.")
+        return Pair(false, "Không tìm thấy thông tin đăng ký VIP khớp với Tài khoản '$cleanAccount' và Email '$cleanEmail'.")
     }
 
     private fun sendVipRegistrationEmail(
         accountName: String,
         parentEmail: String,
-        deviceId: String,
         vipTierName: String
     ) {
         repositoryScope.launch {
@@ -355,7 +323,6 @@ class PreferencesRepository(context: Context) {
                         "subject": "ĐĂNG KÝ TÀI KHOẢN VIP ÔN LUYỆN - ${accountName.escapeJson()}",
                         "Tài_khoản": "${accountName.escapeJson()}",
                         "Email_phụ_huynh": "${parentEmail.escapeJson()}",
-                        "ID_thiết_bị": "${deviceId.escapeJson()}",
                         "Gói_VIP_đăng_ký": "${vipTierName.escapeJson()}",
                         "_replyto": "${parentEmail.escapeJson()}"
                     }
