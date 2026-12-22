@@ -424,10 +424,10 @@ fun ExamScreen(
                     // Top Icon: Blue Kitten Logo of the App (Replacing the scroll icon)
                     Box(
                         modifier = Modifier
-                            .size(58.dp)
+                            .size(72.dp)
                             .clip(CircleShape)
                             .background(Color.White)
-                            .border(1.5.dp, Color(0xFFF59E0B), CircleShape),
+                            .border(2.dp, Color(0xFFF59E0B), CircleShape),
                         contentAlignment = Alignment.Center
                     ) {
                         Image(
@@ -435,7 +435,7 @@ fun ExamScreen(
                             contentDescription = "Logo Mèo Con",
                             modifier = Modifier
                                 .fillMaxSize()
-                                .scale(1.25f),
+                                .scale(1.35f),
                             contentScale = androidx.compose.ui.layout.ContentScale.Crop
                         )
                     }

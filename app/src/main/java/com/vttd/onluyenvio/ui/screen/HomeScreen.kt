@@ -254,10 +254,10 @@ fun HomeScreen(
                     // Logo Badge on EXTREME FAR RIGHT (Ngoài cùng bên phải - Tràn to toàn bộ hình tròn)
                     Box(
                         modifier = Modifier
-                            .size(68.dp)
+                            .size(82.dp)
                             .clip(CircleShape)
                             .background(Color.White)
-                            .border(2.dp, Color(0xFFF59E0B), CircleShape),
+                            .border(2.5.dp, Color(0xFFF59E0B), CircleShape),
                         contentAlignment = Alignment.Center
                     ) {
                         androidx.compose.foundation.Image(
@@ -265,7 +265,7 @@ fun HomeScreen(
                             contentDescription = "Logo App Mèo Con",
                             modifier = Modifier
                                 .fillMaxSize()
-                                .scale(1.25f),
+                                .scale(1.35f),
                             contentScale = ContentScale.Crop
                         )
                     }

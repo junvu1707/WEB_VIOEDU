@@ -6,11 +6,11 @@ import com.vttd.onluyenvio.data.model.Question
  * Built-in Question Bank for Offline-first & Fallback execution.
  * Preloads curriculum-aligned 30-question sets per stage for Grade 1..9,
  * matching exact subject & question-type distribution tables:
- * - Grade 1-3 Combined: 16 Math (TV) + 10 Vietnamese + 4 Math English
- * - Grade 4-5 Combined: 12 Math (TV) + 10 Vietnamese + 8 Math English
- *   - Math (12): 5 TN, 2 CHON, 3 DT, 1 NOI, 1 SX
+ * - Grade 1-3 Combined: 16 Math (TV) + 13 Vietnamese + 1 Math English
+ * - Grade 4-5 Combined: 14 Math (TV) + 10 Vietnamese + 6 Math English
+ *   - Math (14): 5 TN, 1 CHON, 4 DT, 1 NOI, 1 SX
  *   - Vietnamese (10): 4 TN, 2 CHON, 2 DT, 1 NOI, 1 SX
- *   - Math English (8): 3 TN, 1 CHON, 2 DT, 1 NOI, 1 SX
+ *   - Math English (6): 3 TN, 2 DT, 1 SX
  * - Grade 6-9 Math: 30 Math (TV) (12 TN, 5 CHON, 7 DT, 3 NOI, 3 SX)
  * - English (All Grades): 30 English (12 TN, 4 CHON, 6 DT, 4 NOI, 4 SX)
  */
@@ -52,14 +52,14 @@ object QuestionBank {
 
         // Grade 1-5 "Kết hợp"
         return if (grade <= 3) {
-            // Lớp 1, 2, 3: 16 Toán (TV) + 10 Tiếng Việt + 4 Toán Tiếng Anh
+            // Lớp 1, 2, 3: 16 Toán (TV) + 13 Tiếng Việt + 1 Toán Tiếng Anh
             val tCount = (questionCount * 16 / 30).coerceAtLeast(1)
-            val vCount = (questionCount * 10 / 30).coerceAtLeast(1)
+            val vCount = (questionCount * 13 / 30).coerceAtLeast(1)
             val ttaCount = (questionCount - tCount - vCount).coerceAtLeast(0)
             mapOf("t" to tCount, "v" to vCount, "tta" to ttaCount)
         } else {
-            // Lớp 4, 5: 12 Toán (TV) + 10 Tiếng Việt + 8 Toán Tiếng Anh
-            val tCount = (questionCount * 12 / 30).coerceAtLeast(1)
+            // Lớp 4, 5: 14 Toán (TV) + 10 Tiếng Việt + 6 Toán Tiếng Anh
+            val tCount = (questionCount * 14 / 30).coerceAtLeast(1)
             val vCount = (questionCount * 10 / 30).coerceAtLeast(1)
             val ttaCount = (questionCount - tCount - vCount).coerceAtLeast(0)
             mapOf("t" to tCount, "v" to vCount, "tta" to ttaCount)
@@ -95,11 +95,11 @@ object QuestionBank {
     private fun getTypeDistribution(subject: String, grade: Int, count: Int): List<String> {
         val types = mutableListOf<String>()
         when {
-            // Grade 4-5 "t" (12 câu: 5 tn, 2 chon, 3 dt, 1 noi, 1 sx)
-            grade in 4..5 && subject == "t" && count == 12 -> {
+            // Grade 4-5 "t" (14 câu: 5 tn, 1 chon, 4 dt, 1 noi, 1 sx)
+            grade in 4..5 && subject == "t" && count == 14 -> {
                 repeat(5) { types.add("tn") }
-                repeat(2) { types.add("chon") }
-                repeat(3) { types.add("dt") }
+                repeat(1) { types.add("chon") }
+                repeat(4) { types.add("dt") }
                 repeat(1) { types.add("noi") }
                 repeat(1) { types.add("sx") }
             }
@@ -111,12 +111,10 @@ object QuestionBank {
                 repeat(1) { types.add("noi") }
                 repeat(1) { types.add("sx") }
             }
-            // Grade 4-5 "tta" (8 câu: 3 tn, 1 chon, 2 dt, 1 noi, 1 sx)
-            grade in 4..5 && subject == "tta" && count == 8 -> {
+            // Grade 4-5 "tta" (6 câu: 3 tn, 2 dt, 1 sx)
+            grade in 4..5 && subject == "tta" && count == 6 -> {
                 repeat(3) { types.add("tn") }
-                repeat(1) { types.add("chon") }
                 repeat(2) { types.add("dt") }
-                repeat(1) { types.add("noi") }
                 repeat(1) { types.add("sx") }
             }
             // English "a" (30 câu: 12 tn, 4 chon, 6 dt, 4 noi, 4 sx)
@@ -135,19 +133,17 @@ object QuestionBank {
                 repeat(1) { types.add("noi") }
                 repeat(1) { types.add("sx") }
             }
-            // Grade 1-3 "v" (10 câu: 5 tn, 2 chon, 1 dt, 1 noi, 1 sx)
-            grade in 1..3 && subject == "v" && count == 10 -> {
-                repeat(5) { types.add("tn") }
-                repeat(2) { types.add("chon") }
-                repeat(1) { types.add("dt") }
+            // Grade 1-3 "v" (13 câu: 6 tn, 3 chon, 2 dt, 1 noi, 1 sx)
+            grade in 1..3 && subject == "v" && count == 13 -> {
+                repeat(6) { types.add("tn") }
+                repeat(3) { types.add("chon") }
+                repeat(2) { types.add("dt") }
                 repeat(1) { types.add("noi") }
                 repeat(1) { types.add("sx") }
             }
-            // Grade 1-3 "tta" (4 câu: 2 tn, 1 dt, 1 noi)
-            grade in 1..3 && subject == "tta" && count == 4 -> {
-                repeat(2) { types.add("tn") }
-                repeat(1) { types.add("dt") }
-                repeat(1) { types.add("noi") }
+            // Grade 1-3 "tta" (1 câu: 1 tn)
+            grade in 1..3 && subject == "tta" && count == 1 -> {
+                repeat(1) { types.add("tn") }
             }
             // Grade 6-9 "t" (30 câu: 12 tn, 5 chon, 7 dt, 3 noi, 3 sx)
             grade >= 6 && subject == "t" && count == 30 -> {

@@ -1,7 +1,6 @@
 package com.vttd.onluyenvio.ui.components
 
 import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -18,12 +17,13 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.vttd.onluyenvio.data.model.ChibiAvatarItem
 import com.vttd.onluyenvio.data.model.UserProfile
+import com.vttd.onluyenvio.util.AdManager
 
 @Composable
 fun ChibiWardrobeModal(
@@ -36,6 +36,7 @@ fun ChibiWardrobeModal(
     onBuyAvatarWithStars: (String, Int) -> Unit = { _, _ -> },
     onWatchAdForStars: () -> Unit = {}
 ) {
+    val context = LocalContext.current
     var previewAvatarId by remember { mutableStateOf(userProfile.currentAvatarId) }
     var selectedGenderFilter by remember { mutableStateOf("Tất cả") }
 
@@ -154,7 +155,7 @@ fun ChibiWardrobeModal(
 
                         Button(
                             onClick = {
-                                com.vttd.onluyenvio.util.AdManager.triggerRewardedAction(userProfile) {
+                                AdManager.triggerRewardedAction(context, userProfile) {
                                     onWatchAdForStars()
                                 }
                             },
@@ -218,7 +219,6 @@ fun ChibiWardrobeModal(
                     val isEquipped = userProfile.currentAvatarId == item.id
                     val isPreviewing = previewAvatarId == item.id
                     val isUnlocked = userProfile.isAdmin || (item.id in userProfile.unlockedAvatarIds) || (item.priceStars == 0)
-                    val itemBitmap = rememberAssetBitmap(item.assetFileName)
 
                     Card(
                         modifier = Modifier
@@ -244,29 +244,25 @@ fun ChibiWardrobeModal(
                                     .background(Color(0xFFFEF08A)),
                                 contentAlignment = Alignment.Center
                             ) {
-                                if (itemBitmap != null) {
-                                    Image(
-                                        bitmap = itemBitmap,
-                                        contentDescription = item.name,
-                                        modifier = Modifier
-                                            .fillMaxSize()
-                                            .clip(RoundedCornerShape(12.dp)),
-                                        contentScale = ContentScale.Crop
-                                    )
-                                } else {
-                                    Text(item.emojiIcon, fontSize = 32.sp)
-                                }
+                                ChibiImageView(
+                                    assetFileName = item.assetFileName,
+                                    contentDescription = item.name,
+                                    fallbackEmoji = item.emojiIcon,
+                                    modifier = Modifier
+                                        .fillMaxSize()
+                                        .clip(RoundedCornerShape(12.dp))
+                                )
                             }
 
                             Spacer(modifier = Modifier.width(10.dp))
 
-                            // Name column (No extra explanation text!)
+                            // Name column
                             Column(modifier = Modifier.weight(1f)) {
                                 Row(verticalAlignment = Alignment.CenterVertically) {
                                     Text(
                                         text = item.name,
                                         fontWeight = FontWeight.Bold,
-                                        fontSize = 14.sp,
+                                        fontSize = 13.5.sp,
                                         color = Color(0xFF0F172A)
                                     )
                                     if (item.priceStars == 0) {
@@ -318,12 +314,12 @@ fun ChibiWardrobeModal(
                                     )
                                 }
                             } else {
-                                // Locked character: Line 1 -> Đổi [mức sao] ⭐ | Line 2 -> Xem 🎬
+                                // Locked character: 3 options (Mở vĩnh viễn | Thử 30⭐ | Thử Xem 🎬)
                                 Column(
                                     verticalArrangement = Arrangement.spacedBy(3.dp),
                                     horizontalAlignment = Alignment.End
                                 ) {
-                                    // Line 1: Đổi {item.priceStars} ⭐
+                                    // Option 1: Mở vĩnh viễn (item.priceStars ⭐)
                                     Button(
                                         onClick = {
                                             if (userProfile.totalStars >= item.priceStars) {
@@ -337,31 +333,58 @@ fun ChibiWardrobeModal(
                                             containerColor = Color(0xFFF59E0B),
                                             disabledContainerColor = Color(0xFFCBD5E1)
                                         ),
-                                        contentPadding = PaddingValues(horizontal = 10.dp, vertical = 2.dp),
+                                        contentPadding = PaddingValues(horizontal = 8.dp, vertical = 2.dp),
                                         shape = RoundedCornerShape(8.dp)
                                     ) {
                                         Text(
-                                            text = if (userProfile.totalStars >= item.priceStars) "Đổi ${item.priceStars} ⭐" else "Cần ${item.priceStars} ⭐",
-                                            fontSize = 10.sp,
+                                            text = "Mở vĩnh viễn (${item.priceStars} ⭐)",
+                                            fontSize = 9.5.sp,
                                             fontWeight = FontWeight.Bold,
                                             color = Color.White
                                         )
                                     }
 
-                                    // Line 2: Xem 🎬
+                                    // Option 2: Dùng thử 1 lần bằng 30 Sao
                                     Button(
                                         onClick = {
-                                            previewAvatarId = item.id
-                                            onSelectAvatar(item.id)
+                                            if (userProfile.totalStars >= 30) {
+                                                onBuyAvatarWithStars("trial_${item.id}", 30)
+                                                previewAvatarId = item.id
+                                                onSelectAvatar(item.id)
+                                            }
+                                        },
+                                        enabled = userProfile.totalStars >= 30,
+                                        colors = ButtonDefaults.buttonColors(
+                                            containerColor = Color(0xFFD97706),
+                                            disabledContainerColor = Color(0xFFCBD5E1)
+                                        ),
+                                        contentPadding = PaddingValues(horizontal = 8.dp, vertical = 2.dp),
+                                        shape = RoundedCornerShape(8.dp)
+                                    ) {
+                                        Text(
+                                            text = "Thử 1 lần (30 ⭐)",
+                                            fontSize = 9.5.sp,
+                                            fontWeight = FontWeight.Bold,
+                                            color = Color.White
+                                        )
+                                    }
+
+                                    // Option 3: Dùng thử 1 lần bằng Xem Video 🎬
+                                    Button(
+                                        onClick = {
+                                            AdManager.triggerRewardedAction(context, userProfile) {
+                                                previewAvatarId = item.id
+                                                onSelectAvatar(item.id)
+                                            }
                                         },
                                         colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF0284C7)),
-                                        contentPadding = PaddingValues(horizontal = 10.dp, vertical = 2.dp),
+                                        contentPadding = PaddingValues(horizontal = 8.dp, vertical = 2.dp),
                                         shape = RoundedCornerShape(8.dp)
                                     ) {
                                         Row(verticalAlignment = Alignment.CenterVertically) {
-                                            Icon(Icons.Default.Movie, contentDescription = null, modifier = Modifier.size(11.dp), tint = Color.White)
+                                            Icon(Icons.Default.Movie, contentDescription = null, modifier = Modifier.size(10.dp), tint = Color.White)
                                             Spacer(modifier = Modifier.width(3.dp))
-                                            Text("Xem 🎬", fontSize = 10.sp, fontWeight = FontWeight.Bold, color = Color.White)
+                                            Text("Thử 1 lần (Xem 🎬)", fontSize = 9.5.sp, fontWeight = FontWeight.Bold, color = Color.White)
                                         }
                                     }
                                 }

@@ -257,10 +257,10 @@ fun SplashScreen(
             // Cute Kitten Logo Badge (Tràn to toàn bộ hình tròn)
             Box(
                 modifier = Modifier
-                    .size(160.dp)
+                    .size(220.dp)
                     .clip(CircleShape)
                     .background(Color.White)
-                    .border(4.dp, Color(0xFFF59E0B), CircleShape),
+                    .border(5.dp, Color(0xFFF59E0B), CircleShape),
                 contentAlignment = Alignment.Center
             ) {
                 Image(
@@ -268,7 +268,7 @@ fun SplashScreen(
                     contentDescription = "Logo Mèo Con Vioedu",
                     modifier = Modifier
                         .fillMaxSize()
-                        .scale(1.25f),
+                        .scale(1.35f),
                     contentScale = ContentScale.Crop
                 )
             }
