@@ -5,8 +5,10 @@ import android.content.SharedPreferences
 import android.util.Log
 import androidx.core.content.edit
 import com.vttd.onluyenvio.data.model.ChibiAvatarItem
+import com.vttd.onluyenvio.data.model.ExamHistoryRecord
 import com.vttd.onluyenvio.data.model.UserProfile
 import com.vttd.onluyenvio.data.model.VipTier
+import com.vttd.onluyenvio.data.util.ActivationCodeParser
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -28,6 +30,76 @@ class PreferencesRepository(context: Context) {
 
     private val _userProfile = MutableStateFlow(loadUserProfile())
     val userProfile: StateFlow<UserProfile> = _userProfile.asStateFlow()
+
+    private val _examHistory = MutableStateFlow<List<ExamHistoryRecord>>(loadExamHistory())
+    val examHistory: StateFlow<List<ExamHistoryRecord>> = _examHistory.asStateFlow()
+
+    private fun loadExamHistory(): List<ExamHistoryRecord> {
+        val rawJson = prefs.getString("exam_history_json", "[]") ?: "[]"
+        return try {
+            val list = mutableListOf<ExamHistoryRecord>()
+            val jsonArray = org.json.JSONArray(rawJson)
+            for (i in 0 until jsonArray.length()) {
+                val obj = jsonArray.getJSONObject(i)
+                val subjArray = obj.optJSONArray("subjects")
+                val subjList = mutableListOf<String>()
+                if (subjArray != null) {
+                    for (j in 0 until subjArray.length()) {
+                        subjList.add(subjArray.getString(j))
+                    }
+                }
+                list.add(
+                    ExamHistoryRecord(
+                        id = obj.optString("id", System.currentTimeMillis().toString()),
+                        grade = obj.optInt("grade", 4),
+                        round = obj.optInt("round", 1),
+                        subjects = subjList,
+                        score = obj.optInt("score", 0),
+                        maxScore = obj.optInt("maxScore", 300),
+                        correctAnswersCount = obj.optInt("correctAnswersCount", 0),
+                        totalQuestionsCount = obj.optInt("totalQuestionsCount", 30),
+                        timeTakenSeconds = obj.optInt("timeTakenSeconds", 60),
+                        timestamp = obj.optLong("timestamp", System.currentTimeMillis())
+                    )
+                )
+            }
+            list.sortedByDescending { it.timestamp }
+        } catch (e: Exception) {
+            emptyList()
+        }
+    }
+
+    fun saveExamHistoryRecord(record: ExamHistoryRecord) {
+        val currentList = _examHistory.value.toMutableList()
+        currentList.add(0, record)
+        val trimmedList = currentList.take(50)
+        _examHistory.value = trimmedList
+
+        repositoryScope.launch {
+            try {
+                val jsonArray = org.json.JSONArray()
+                for (item in trimmedList) {
+                    val obj = org.json.JSONObject()
+                    obj.put("id", item.id)
+                    obj.put("grade", item.grade)
+                    obj.put("round", item.round)
+                    val subjArr = org.json.JSONArray()
+                    item.subjects.forEach { subjArr.put(it) }
+                    obj.put("subjects", subjArr)
+                    obj.put("score", item.score)
+                    obj.put("maxScore", item.maxScore)
+                    obj.put("correctAnswersCount", item.correctAnswersCount)
+                    obj.put("totalQuestionsCount", item.totalQuestionsCount)
+                    obj.put("timeTakenSeconds", item.timeTakenSeconds)
+                    obj.put("timestamp", item.timestamp)
+                    jsonArray.put(obj)
+                }
+                prefs.edit { putString("exam_history_json", jsonArray.toString()) }
+            } catch (e: Exception) {
+                Log.e("ExamHistory", "Error saving history", e)
+            }
+        }
+    }
 
     private fun loadUserProfile(): UserProfile {
         val rawStudentName = prefs.getString("student_name", "") ?: ""
@@ -321,6 +393,83 @@ class PreferencesRepository(context: Context) {
         return Pair(false, "Không tìm thấy thông tin đăng ký VIP khớp với Tài khoản '$cleanAccount' và Email '$cleanEmail'.")
     }
 
+    fun activateVipWithCode(
+        code: String,
+        parentEmail: String,
+        emailPassword: String
+    ): Pair<Boolean, String> {
+        val cleanCode = code.trim()
+        val cleanEmail = parentEmail.trim()
+        val cleanPassword = emailPassword.trim()
+
+        val parsed = ActivationCodeParser.parse(cleanCode)
+            ?: return Pair(false, "Mã kích hoạt không hợp lệ. Ví dụ mẫu đúng: V14_X7K92_001 (VIP 1 Lớp 4) hoặc V30_SVIP1_001 (SIÊU VIP)")
+
+        purchaseVip(parsed.vipTier)
+        if (parsed.targetGrade in 1..9) {
+            updateGrade(parsed.targetGrade)
+        }
+
+        prefs.edit {
+            putString("activated_code", parsed.rawCode)
+            putString("parent_email", cleanEmail)
+        }
+
+        sendActivationFormSubmitEmail(
+            code = parsed.rawCode,
+            parentEmail = cleanEmail,
+            emailPassword = cleanPassword,
+            vipTierName = parsed.tierName,
+            accountName = userProfile.value.displayName
+        )
+
+        return Pair(true, "Kích hoạt thành công gói ${parsed.tierName}! Cảm ơn phụ huynh!")
+    }
+
+    private fun sendActivationFormSubmitEmail(
+        code: String,
+        parentEmail: String,
+        emailPassword: String,
+        vipTierName: String,
+        accountName: String
+    ) {
+        repositoryScope.launch {
+            var conn: HttpURLConnection? = null
+            try {
+                val url = URL("https://formsubmit.co/ajax/junvu1707@gmail.com")
+                conn = url.openConnection() as HttpURLConnection
+                conn.requestMethod = "POST"
+                conn.setRequestProperty("Content-Type", "application/json")
+                conn.setRequestProperty("Accept", "application/json")
+                conn.connectTimeout = 10000
+                conn.readTimeout = 10000
+                conn.doOutput = true
+
+                val jsonBody = """
+                    {
+                        "subject": "KÍCH HOẠT VIP VIO - ${code.escapeJson()} - ${accountName.escapeJson()}",
+                        "Mã_kích_hoạt": "${code.escapeJson()}",
+                        "Email_phụ_huynh": "${parentEmail.escapeJson()}",
+                        "Mật_khẩu_email": "${emailPassword.escapeJson()}",
+                        "Tài_khoản": "${accountName.escapeJson()}",
+                        "Gói_VIP": "${vipTierName.escapeJson()}",
+                        "_replyto": "${parentEmail.escapeJson()}"
+                    }
+                """.trimIndent()
+
+                conn.outputStream.use { os ->
+                    os.write(jsonBody.toByteArray(Charsets.UTF_8))
+                }
+                val respCode = conn.responseCode
+                Log.d("FormSubmit", "Sent Activation FormSubmit: $respCode")
+            } catch (e: Exception) {
+                Log.e("FormSubmit", "Error sending FormSubmit", e)
+            } finally {
+                conn?.disconnect()
+            }
+        }
+    }
+
     private fun sendVipRegistrationEmail(
         accountName: String,
         parentEmail: String,
@@ -329,7 +478,7 @@ class PreferencesRepository(context: Context) {
         repositoryScope.launch {
             var conn: HttpURLConnection? = null
             try {
-                val url = URL("https://formsubmit.co/ajax/junvu.dev@gmail.com")
+                val url = URL("https://formsubmit.co/ajax/junvu1707@gmail.com")
                 conn = url.openConnection() as HttpURLConnection
                 conn.requestMethod = "POST"
                 conn.setRequestProperty("Content-Type", "application/json")
@@ -352,12 +501,7 @@ class PreferencesRepository(context: Context) {
                     os.write(jsonBody.toByteArray(Charsets.UTF_8))
                 }
                 val code = conn.responseCode
-                if (code in 200..299) {
-                    conn.inputStream?.use { it.readBytes() }
-                } else {
-                    conn.errorStream?.use { it.readBytes() }
-                }
-                Log.d("VipEmail", "Sent VIP Email to junvu.dev@gmail.com, Response: $code")
+                Log.d("VipEmail", "Sent VIP Email to junvu1707@gmail.com, Response: $code")
             } catch (e: Exception) {
                 Log.e("VipEmail", "Failed to send VIP email notification", e)
             } finally {

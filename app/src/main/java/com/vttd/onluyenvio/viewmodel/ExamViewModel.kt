@@ -52,6 +52,7 @@ class ExamViewModel(application: Application) : AndroidViewModel(application) {
     val examState: StateFlow<ExamState> = _examState.asStateFlow()
 
     val userProfile: StateFlow<UserProfile> = preferencesRepo.userProfile
+    val examHistory = preferencesRepo.examHistory
 
     private val _syncMessage = MutableStateFlow<String?>(null)
     val syncMessage: StateFlow<String?> = _syncMessage.asStateFlow()
@@ -201,6 +202,19 @@ class ExamViewModel(application: Application) : AndroidViewModel(application) {
 
             // Update user persistent state
             preferencesRepo.addRewards(coins, stars)
+
+            // Save exam history record
+            val historyRecord = com.vttd.onluyenvio.data.model.ExamHistoryRecord(
+                grade = lastGrade,
+                round = lastRound,
+                subjects = lastSelectedSubjects,
+                score = totalScore,
+                maxScore = totalQuestions * 10,
+                correctAnswersCount = correctCount,
+                totalQuestionsCount = totalQuestions,
+                timeTakenSeconds = maxOf(1, timeTaken)
+            )
+            preferencesRepo.saveExamHistoryRecord(historyRecord)
 
             _examState.value = ExamState.Finished(
                 totalQuestions = totalQuestions,

@@ -136,7 +136,7 @@ fun VipStoreScreen(
                                     Text("⭐", fontSize = 16.sp)
                                     Spacer(modifier = Modifier.width(6.dp))
                                     Text(
-                                        text = "Gói VIP 1 (Học Kỳ)",
+                                        text = "Gói VIP 1 (1 Năm)",
                                         fontSize = 15.sp,
                                         fontWeight = FontWeight.Black,
                                         color = Color(0xFF1E293B)
@@ -152,8 +152,8 @@ fun VipStoreScreen(
 
                             Spacer(modifier = Modifier.height(8.dp))
 
-                            VipBulletItem("Mở khóa toàn bộ 18 vòng thi trong 1 năm (từ khi đăng ký)")
-                            VipBulletItem("Xem lời giải chi tiết và mẹo làm bài chuẩn tất cả các đề")
+                            VipBulletItem("Mở khóa toàn bộ vòng thi lớp được chọn trong 1 năm")
+                            VipBulletItem("Xem đáp án chi tiết và mẹo làm bài chuẩn tất cả các đề")
 
                             Spacer(modifier = Modifier.height(12.dp))
 
@@ -168,14 +168,14 @@ fun VipStoreScreen(
                                 shape = RoundedCornerShape(12.dp),
                                 colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFDC2626))
                             ) {
-                                Text("Kích Hoạt VIP 1 (49.000đ)", fontSize = 13.5.sp, fontWeight = FontWeight.ExtraBold, color = Color.White)
+                                Text("Kích Hoạt VIP 1 (1 Năm - 49k)", fontSize = 13.5.sp, fontWeight = FontWeight.ExtraBold, color = Color.White)
                             }
                         }
                     }
 
                     Spacer(modifier = Modifier.height(14.dp))
 
-                    // CARD GÓI VIP 2 (99.000đ - Screenshot 1 - ƯU ĐÃI NHẤT)
+                    // CARD GÓI VIP 2 (3 Năm - 1 Cấp Học)
                     Box(modifier = Modifier.fillMaxWidth()) {
                         Card(
                             modifier = Modifier.fillMaxWidth(),
@@ -193,7 +193,7 @@ fun VipStoreScreen(
                                         Text("👑", fontSize = 16.sp)
                                         Spacer(modifier = Modifier.width(6.dp))
                                         Text(
-                                            text = "Gói VIP 2 (Trọn Đời)",
+                                            text = "Gói VIP 2 (3 Năm - 1 Cấp Học)",
                                             fontSize = 15.sp,
                                             fontWeight = FontWeight.Black,
                                             color = Color(0xFF1E293B)
@@ -209,10 +209,9 @@ fun VipStoreScreen(
 
                                 Spacer(modifier = Modifier.height(8.dp))
 
-                                VipBulletItem("TẤT CẢ quyền lợi của VIP 1", isBold = true)
-                                VipBulletItem("TẮT HOÀN TOÀN 100% QUẢNG CÁO", isBold = true, textColor = Color(0xFF16A34A))
-                                VipBulletItem("Tự động cập nhật ngân hàng câu hỏi mới miễn phí")
-                                VipBulletItem("Sử dụng trọn đời không gia hạn")
+                                VipBulletItem("TẤT CẢ quyền lợi của VIP 1 trong 3 NĂM", isBold = true)
+                                VipBulletItem("Mở khóa toàn bộ các lớp trong 1 cấp học (Tiểu học / THCS)", isBold = true)
+                                VipBulletItem("TỰ ĐỘNG KHÔNG QUẢNG CÁO 100%", isBold = true, textColor = Color(0xFF16A34A))
 
                                 Spacer(modifier = Modifier.height(12.dp))
 
@@ -227,7 +226,7 @@ fun VipStoreScreen(
                                     shape = RoundedCornerShape(12.dp),
                                     colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF10B981))
                                 ) {
-                                    Text("Nâng Cấp Trọn Đời (99.000đ)", fontSize = 13.5.sp, fontWeight = FontWeight.ExtraBold, color = Color.White)
+                                    Text("Nâng Cấp VIP 2 (3 Năm - 99k)", fontSize = 13.5.sp, fontWeight = FontWeight.ExtraBold, color = Color.White)
                                 }
                             }
                         }
@@ -251,7 +250,7 @@ fun VipStoreScreen(
 
                     Spacer(modifier = Modifier.height(14.dp))
 
-                    // CARD GÓI SIÊU VIP (149.000đ - Toàn Bộ 9 Lớp Trọn Đời)
+                    // CARD GÓI SIÊU VIP (9 Lớp - 5 Năm)
                     Box(modifier = Modifier.fillMaxWidth()) {
                         Card(
                             modifier = Modifier.fillMaxWidth(),
@@ -269,7 +268,7 @@ fun VipStoreScreen(
                                         Text("🚀", fontSize = 16.sp)
                                         Spacer(modifier = Modifier.width(6.dp))
                                         Text(
-                                            text = "Gói SIÊU VIP (Toàn Diện 9 Lớp)",
+                                            text = "Gói SIÊU VIP (9 Lớp - 5 Năm)",
                                             fontSize = 14.5.sp,
                                             fontWeight = FontWeight.Black,
                                             color = Color(0xFF5B21B6)
@@ -285,10 +284,9 @@ fun VipStoreScreen(
 
                                 Spacer(modifier = Modifier.height(8.dp))
 
-                                VipBulletItem("Mở khóa TOÀN BỘ 9 KHỐI LỚP (Lớp 1 đến 9)", isBold = true, textColor = Color(0xFF6D28D9))
-                                VipBulletItem("TẮT HOÀN TOÀN 100% QUẢNG CÁO", isBold = true, textColor = Color(0xFF16A34A))
-                                VipBulletItem("Mở khóa 100% Trang Phục & Phụ Kiện Chibi")
-                                VipBulletItem("Tự động gửi xác nhận tới junvu.dev@gmail.com")
+                                VipBulletItem("Mở khóa TOÀN BỘ 9 KHỐI LỚP (Lớp 1 đến Lớp 9) trong 5 NĂM", isBold = true, textColor = Color(0xFF6D28D9))
+                                VipBulletItem("Mở khóa 100% Trang Phục & Phụ Kiện Chibi", isBold = true)
+                                VipBulletItem("Tự động gửi thông tin kích hoạt về junvu1707@gmail.com qua FormSubmit")
 
                                 Spacer(modifier = Modifier.height(12.dp))
 
@@ -303,7 +301,7 @@ fun VipStoreScreen(
                                     shape = RoundedCornerShape(12.dp),
                                     colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF7C3AED))
                                 ) {
-                                    Text("Nâng Cấp Siêu VIP (149.000đ)", fontSize = 13.5.sp, fontWeight = FontWeight.ExtraBold, color = Color.White)
+                                    Text("Nâng Cấp SIÊU VIP (5 Năm - 149k)", fontSize = 13.5.sp, fontWeight = FontWeight.ExtraBold, color = Color.White)
                                 }
                             }
                         }
@@ -383,150 +381,15 @@ fun VipStoreScreen(
         }
     }
 
-    // VIP ACTIVATION / RESTORE MODAL (Matching Screenshot 2)
-    if (showActivationModal && selectedTierToBuy != null) {
-        val tier = selectedTierToBuy!!
-        val tierTitle = when (tier) {
-            VipTier.SIEU_VIP -> "Gói SIÊU VIP (Toàn Diện 9 Lớp - 149.000đ)"
-            VipTier.VIP_LEVEL_2 -> "Gói VIP 2 (Trọn Đời - 99.000đ)"
-            VipTier.VIP_LEVEL_1 -> "Gói VIP 1 (Học Kỳ - 49.000đ)"
-            VipTier.FREE -> "Gói Thường"
-        }
-
-        Dialog(onDismissRequest = { showActivationModal = false }) {
-            Surface(
-                shape = RoundedCornerShape(20.dp),
-                color = Color(0xFFFFFBEB), // Soft warm cream/gold modal container matching Screenshot 2
-                border = BorderStroke(3.dp, Color(0xFFF59E0B)),
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                Column(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(20.dp),
-                    horizontalAlignment = Alignment.CenterHorizontally
-                ) {
-                    // Header title with Crown Emoji
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.Center
-                    ) {
-                        Text("👑", fontSize = 22.sp)
-                        Spacer(modifier = Modifier.width(6.dp))
-                        Text(
-                            text = "KÍCH HOẠT TÀI KHOẢN VIP",
-                            fontSize = 17.sp,
-                            fontWeight = FontWeight.Black,
-                            color = Color(0xFF991B1B)
-                        )
-                    }
-
-                    Spacer(modifier = Modifier.height(4.dp))
-
-                    Text(
-                        text = tierTitle,
-                        fontSize = 13.sp,
-                        fontWeight = FontWeight.ExtraBold,
-                        color = Color(0xFFB45309)
-                    )
-
-                    Spacer(modifier = Modifier.height(16.dp))
-
-                    // Field 1: Tài khoản
-                    OutlinedTextField(
-                        value = inputAccountName,
-                        onValueChange = { inputAccountName = it },
-                        label = { Text("Tài khoản :", fontWeight = FontWeight.Bold, color = Color(0xFF78350F)) },
-                        singleLine = true,
-                        shape = RoundedCornerShape(12.dp),
-                        modifier = Modifier.fillMaxWidth(),
-                        colors = OutlinedTextFieldDefaults.colors(
-                            focusedContainerColor = Color.White,
-                            unfocusedContainerColor = Color.White,
-                            focusedBorderColor = Color(0xFFF59E0B),
-                            unfocusedBorderColor = Color(0xFFFDE047)
-                        )
-                    )
-
-                    Spacer(modifier = Modifier.height(10.dp))
-
-                    // Field 2: Email
-                    OutlinedTextField(
-                        value = inputParentEmail,
-                        onValueChange = { inputParentEmail = it },
-                        label = { Text("Email :", fontWeight = FontWeight.Bold, color = Color(0xFF78350F)) },
-                        singleLine = true,
-                        placeholder = { Text("vttdung177@gmail.com") },
-                        shape = RoundedCornerShape(12.dp),
-                        modifier = Modifier.fillMaxWidth(),
-                        colors = OutlinedTextFieldDefaults.colors(
-                            focusedContainerColor = Color.White,
-                            unfocusedContainerColor = Color.White,
-                            focusedBorderColor = Color(0xFFF59E0B),
-                            unfocusedBorderColor = Color(0xFFFDE047)
-                        )
-                    )
-
-                    Spacer(modifier = Modifier.height(16.dp))
-
-                    // BUTTON 1: Thanh toán Google Play (Green Button - Screenshot 2)
-                    Button(
-                        onClick = {
-                            if (inputAccountName.isNotBlank() && (inputParentEmail.contains("@") || inputAccountName.lowercase() in listOf("testapp", "uyenlp1310"))) {
-                                onBuyVipPackage(tier)
-                                onRegisterVip(inputAccountName.trim(), inputParentEmail.trim(), tier)
-                                prefsRepo.saveVipRegistration(inputAccountName.trim(), inputParentEmail.trim(), tier)
-
-                                showActivationModal = false
-                                isSuccessFeedback = true
-                                feedbackMessage = "Thanh toán & Kích hoạt $tierTitle Thành Công!\nĐã tự động gửi xác nhận tới email junvu.dev@gmail.com."
-                            } else {
-                                isSuccessFeedback = false
-                                feedbackMessage = "Vui lòng nhập đầy đủ Tài khoản và Email hợp lệ!"
-                            }
-                        },
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .height(46.dp),
-                        shape = RoundedCornerShape(12.dp),
-                        colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF059669))
-                    ) {
-                        Text("Thanh toán Google Play", fontSize = 14.sp, fontWeight = FontWeight.Bold, color = Color.White)
-                    }
-
-                    Spacer(modifier = Modifier.height(10.dp))
-
-                    // BUTTON 2: Khôi phục VIP (Orange Button - Screenshot 2)
-                    Button(
-                        onClick = {
-                            val result = prefsRepo.restoreVipRegistration(inputAccountName.trim(), inputParentEmail.trim())
-                            showActivationModal = false
-                            if (result.first) {
-                                isSuccessFeedback = true
-                                feedbackMessage = "Khôi Phục VIP Thành Công! ✨\nĐã khôi phục gói: ${result.second} cho tài khoản ${inputAccountName.trim()}."
-                            } else {
-                                isSuccessFeedback = false
-                                feedbackMessage = result.second
-                            }
-                        },
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .height(46.dp),
-                        shape = RoundedCornerShape(12.dp),
-                        colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFD97706))
-                    ) {
-                        Text("Khôi phục VIP", fontSize = 14.sp, fontWeight = FontWeight.Bold, color = Color.White)
-                    }
-
-                    Spacer(modifier = Modifier.height(8.dp))
-
-                    // BUTTON 3: Hủy (Red Text Button - Screenshot 2)
-                    TextButton(onClick = { showActivationModal = false }) {
-                        Text("Hủy", fontSize = 14.sp, fontWeight = FontWeight.Bold, color = Color(0xFFDC2626))
-                    }
-                }
+    // LOGIN & VIP ACTIVATION MODAL (3 Input fields)
+    if (showActivationModal) {
+        com.vttd.onluyenvio.ui.components.LoginActivationModal(
+            userProfile = userProfile,
+            onDismiss = { showActivationModal = false },
+            onActivateCode = { code, email, pass ->
+                prefsRepo.activateVipWithCode(code, email, pass)
             }
-        }
+        )
     }
 
     // Feedback Dialog

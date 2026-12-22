@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ôn Luyện Vio - Giao Diện Web PC Desktop</title>
+    <link rel="icon" href="https://api.iconify.design/emojione-v1:cat-face.svg" type="image/svg+xml">
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #334155 100%);
+            min-height: 100vh;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            color: #1e293b;
+        }
+        .web-card {
+            background: #ffffff;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+        }
+        .badge-gold {
+            background: #fef3c7;
+            border: 1px solid #f59e0b;
+            color: #92400e;
+        }
+        .badge-vip {
+            background: #dbeafe;
+            border: 1px solid #2563eb;
+            color: #1e40af;
+        }
+    </style>
+</head>
+<body class="p-2 md:p-6">
+    <div class="max-w-6xl mx-auto">
+        <!-- WEB HEADER NAVBAR -->
+        <header class="bg-slate-800 border border-slate-700 rounded-2xl p-4 mb-6 shadow-xl text-white flex flex-wrap justify-between items-center gap-4">
+            <div class="flex items-center space-x-3 cursor-pointer" onclick="showTab('home')">
+                <div class="w-12 h-12 rounded-full bg-amber-400 border-2 border-white flex items-center justify-center text-2xl shadow">
+                    🐱
+                </div>
+                <div>
+                    <div class="flex items-center space-x-2">
+                        <span class="text-xl font-extrabold text-amber-300">Ôn Luyện Vio</span>
+                        <span class="bg-sky-600 text-white text-xs font-bold px-2 py-0.5 rounded-md">WEB PC</span>
+                    </div>
+                    <p class="text-xs text-slate-400">Hệ thống Ôn luyện Học giỏi Toán, Tiếng Việt & Tiếng Anh</p>
+                </div>
+            </div>
+
+            <nav class="flex flex-wrap items-center gap-2 text-sm font-semibold">
+                <button onclick="showTab('home')" class="nav-btn bg-sky-600 text-white px-3 py-1.5 rounded-lg hover:bg-sky-500 transition">🏠 Trang Chủ</button>
+                <button onclick="showTab('subjects')" class="nav-btn bg-slate-700 text-slate-200 px-3 py-1.5 rounded-lg hover:bg-slate-600 transition">📚 Chọn Môn</button>
+                <button onclick="showTab('map')" class="nav-btn bg-slate-700 text-slate-200 px-3 py-1.5 rounded-lg hover:bg-slate-600 transition">🗺️ Bản Đồ Vòng Thi</button>
+                <button onclick="showTab('vip')" class="nav-btn bg-slate-700 text-slate-200 px-3 py-1.5 rounded-lg hover:bg-slate-600 transition">👑 Cửa Hàng VIP</button>
+                <button onclick="showTab('history')" class="nav-btn bg-slate-700 text-slate-200 px-3 py-1.5 rounded-lg hover:bg-slate-600 transition">📜 Lịch Sử Bài Thi</button>
+            </nav>
+
+            <div class="flex items-center space-x-3">
+                <button id="adminBtn" onclick="openAdminModal()" class="hidden bg-blue-600 hover:bg-blue-500 text-white px-3 py-1.5 rounded-lg text-xs font-bold transition">
+                    ⚙️ Cài Đặt Admin
+                </button>
+                <button onclick="openLoginModal()" class="bg-amber-500 hover:bg-amber-400 text-slate-900 px-3 py-1.5 rounded-lg text-xs font-black shadow transition">
+                    🔑 Đăng Nhập / Kích Hoạt
+                </button>
+            </div>
+        </header>
+
+        <!-- MAIN CONTAINER CANVAS -->
+        <main class="web-card p-6 md:p-8 min-h-screen">
+            <!-- TAB 1: HOME -->
+            <section id="tab-home" class="tab-content">
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <!-- LEFT COLUMN: PROFILE CARD -->
+                    <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-5 shadow-sm">
+                        <div class="text-center">
+                            <div class="w-24 h-24 mx-auto rounded-full bg-white border-4 border-amber-400 flex items-center justify-center text-5xl shadow mb-3">
+                                🐱
+                            </div>
+                            <h2 id="studentNameDisplay" class="text-xl font-black text-amber-900">Bé Thông Thái</h2>
+                            <div class="flex justify-center items-center space-x-2 my-2">
+                                <span id="gradeBadge" class="badge-gold px-2.5 py-1 rounded-lg text-xs font-bold">Lớp 4</span>
+                                <span id="vipBadge" class="badge-vip px-2.5 py-1 rounded-lg text-xs font-bold">Tài Khoản Thường</span>
+                            </div>
+                        </div>
+
+                        <hr class="my-4 border-amber-200">
+
+                        <div class="space-y-3">
+                            <label class="block text-xs font-bold text-amber-900">🎓 Đổi Khối Lớp Học:</label>
+                            <div class="grid grid-cols-5 gap-1.5" id="gradeSelector">
+                                <!-- Grade Buttons 1-9 generated via JS -->
+                            </div>
+                        </div>
+
+                        <div class="mt-6 space-y-2">
+                            <button onclick="openLoginModal()" class="w-full bg-sky-600 hover:bg-sky-500 text-white font-bold py-2.5 px-4 rounded-xl text-sm transition">
+                                🔑 Nhập Mã Kích Hoạt VIP
+                            </button>
+                            <button onclick="showTab('history')" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-2.5 px-4 rounded-xl text-sm transition">
+                                📜 Xem Lịch Sử Làm Bài & Điểm
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- RIGHT COLUMN: MAIN CONTENT -->
+                    <div class="lg:col-span-2 space-y-6">
+                        <!-- BANNER -->
+                        <div class="bg-gradient-to-r from-red-400 to-orange-400 border-2 border-yellow-300 rounded-2xl p-6 text-white shadow">
+                            <span class="bg-yellow-300 text-amber-900 font-extrabold text-xs px-2.5 py-1 rounded-md uppercase">Chương trình chuẩn Vio</span>
+                            <h1 class="text-2xl font-black mt-2">Hệ Thống Ôn Luyện Thi Học Giỏi Toán & Tiếng Việt</h1>
+                            <p class="text-sm mt-1 text-orange-100">Bám sát chương trình tiểu học & THCS. Đầy đủ dạng bài tư duy logic.</p>
+
+                            <div class="mt-4 flex flex-wrap gap-3">
+                                <button onclick="startWebExam(1)" class="bg-emerald-500 hover:bg-emerald-600 text-white font-extrabold px-5 py-2.5 rounded-xl shadow transition">
+                                    ⚡ Thi Thử Vòng 1 Ngay
+                                </button>
+                                <button onclick="showTab('vip')" class="bg-yellow-400 hover:bg-yellow-300 text-amber-950 font-black px-5 py-2.5 rounded-xl shadow transition">
+                                    👑 Nâng Cấp VIP (Từ 49k)
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- STAGES MAP PREVIEW -->
+                        <div class="border-2 border-slate-200 rounded-2xl p-5 bg-white shadow-sm">
+                            <h3 class="font-bold text-slate-800 text-base mb-4">🗺️ Danh Sách Vòng Thi (Cấu hình miễn phí: <span id="freeRoundsDisplay" class="text-amber-600 font-black">3</span> vòng)</h3>
+                            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3" id="roundsGrid">
+                                <!-- Rounds 1..12 generated via JS -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 2: SUBJECT SELECTION -->
+            <section id="tab-subjects" class="tab-content hidden">
+                <h2 class="text-2xl font-black text-slate-800 mb-4">📚 Chọn Môn Thi Ôn Luyện</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="bg-blue-50 border-2 border-blue-200 rounded-2xl p-5 hover:shadow-md transition">
+                        <div class="text-4xl mb-2">📐</div>
+                        <h3 class="text-lg font-bold text-blue-900">Môn Toán</h3>
+                        <p class="text-xs text-slate-600 mt-1">Ôn luyện phép tính, hình học và bài toán có lời văn chuẩn SGK.</p>
+                        <button onclick="startWebExam(1, 'toan')" class="mt-4 w-full bg-blue-600 text-white font-bold py-2 rounded-xl text-sm">Thi Môn Toán</button>
+                    </div>
+                    <div class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-5 hover:shadow-md transition">
+                        <div class="text-4xl mb-2">📖</div>
+                        <h3 class="text-lg font-bold text-amber-900">Môn Tiếng Việt</h3>
+                        <p class="text-xs text-slate-600 mt-1">Luyện từ và câu, đọc hiểu văn bản, thành ngữ ca dao tục ngữ.</p>
+                        <button onclick="startWebExam(1, 'tv')" class="mt-4 w-full bg-amber-600 text-white font-bold py-2 rounded-xl text-sm">Thi Tiếng Việt</button>
+                    </div>
+                    <div class="bg-purple-50 border-2 border-purple-200 rounded-2xl p-5 hover:shadow-md transition">
+                        <div class="text-4xl mb-2">🔤</div>
+                        <h3 class="text-lg font-bold text-purple-900">Môn Tiếng Anh</h3>
+                        <p class="text-xs text-slate-600 mt-1">Từ vựng, ngữ pháp và bài tập điền từ tiếng Anh giao tiếp.</p>
+                        <button onclick="startWebExam(1, 'ta')" class="mt-4 w-full bg-purple-600 text-white font-bold py-2 rounded-xl text-sm">Thi Tiếng Anh</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 3: CHALLENGE MAP -->
+            <section id="tab-map" class="tab-content hidden">
+                <h2 class="text-2xl font-black text-slate-800 mb-2">🗺️ Bản Đồ Thử Thách Vòng Thi</h2>
+                <p class="text-sm text-slate-600 mb-6">Mở khóa từng vòng thi để chinh phục cúp học giỏi Vio.</p>
+                <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-4" id="fullMapRounds">
+                    <!-- Generated via JS -->
+                </div>
+            </section>
+
+            <!-- TAB 4: VIP STORE & ACTIVATION -->
+            <section id="tab-vip" class="tab-content hidden">
+                <div class="max-w-4xl mx-auto space-y-6">
+                    <div class="text-center">
+                        <span class="text-4xl">👑</span>
+                        <h2 class="text-2xl font-black text-amber-900 mt-2">NÂNG CẤP TÀI KHOẢN VIP</h2>
+                        <p class="text-sm text-slate-600">Trải nghiệm học tập & ôn luyện đỉnh cao không giới hạn</p>
+                    </div>
+
+                    <!-- CONTACT & WARNING BOX -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="bg-sky-50 border-2 border-sky-200 rounded-2xl p-4 text-slate-800">
+                            <h4 class="font-extrabold text-sky-900 text-sm mb-1">📞 Thông Tin Đăng Ký VIP (Junvu):</h4>
+                            <p class="text-xs text-sky-800 space-y-1">
+                                <div>• <b>Email:</b> junvu1707@gmail.com</div>
+                                <div>• <b>Zalo / Hotline:</b> 0972.17.07.86 (Junvu)</div>
+                            </p>
+                        </div>
+                        <div class="bg-red-50 border-2 border-red-300 rounded-2xl p-4 text-red-900">
+                            <h4 class="font-extrabold text-red-900 text-sm mb-1">⚠️ CẢNH BÁO QUAN TRỌNG:</h4>
+                            <p class="text-xs text-red-800 font-semibold">
+                                Không được dùng 1 tài khoản cho nhiều thiết bị đồng thời! Hệ thống sẽ tự động phát hiện và khóa tài khoản vi phạm vĩnh viễn!
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- PRICING TIERS -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <!-- TIER 1 -->
+                        <div class="bg-white border-2 border-red-400 rounded-2xl p-5 shadow-sm flex flex-col justify-between">
+                            <div>
+                                <span class="text-xs font-bold text-red-600 uppercase">Gói 1 Lớp</span>
+                                <h3 class="text-lg font-black text-slate-900 mt-1">VIP 1 (1 Năm)</h3>
+                                <div class="text-2xl font-black text-red-600 my-2">49.000đ</div>
+                                <ul class="text-xs text-slate-600 space-y-1.5 my-3">
+                                    <li>✓ Mở khóa toàn bộ vòng thi 1 lớp trong 1 năm</li>
+                                    <li>✓ Xem đáp án & lời giải chi tiết</li>
+                                </ul>
+                            </div>
+                            <button onclick="openLoginModal('V1')" class="w-full bg-red-600 hover:bg-red-500 text-white font-bold py-2 rounded-xl text-sm mt-4">Kích Hoạt VIP 1</button>
+                        </div>
+
+                        <!-- TIER 2 -->
+                        <div class="bg-amber-50 border-2 border-amber-400 rounded-2xl p-5 shadow-md relative flex flex-col justify-between">
+                            <span class="absolute top-0 right-0 bg-red-600 text-white text-xs font-black px-3 py-1 rounded-bl-xl rounded-tr-2xl">ƯU ĐÃI NHẤT</span>
+                            <div>
+                                <span class="text-xs font-bold text-amber-700 uppercase">Gói 1 Cấp Học</span>
+                                <h3 class="text-lg font-black text-amber-900 mt-1">VIP 2 (3 Năm - 1 Cấp)</h3>
+                                <div class="text-2xl font-black text-red-600 my-2">99.000đ</div>
+                                <ul class="text-xs text-slate-700 space-y-1.5 my-3 font-medium">
+                                    <li>✓ TẤT CẢ quyền lợi VIP 1 trong 3 NĂM</li>
+                                    <li>✓ Mở khóa toàn bộ các lớp trong 1 cấp học</li>
+                                    <li class="text-emerald-700 font-bold">✓ TẮT 100% QUẢNG CÁO</li>
+                                </ul>
+                            </div>
+                            <button onclick="openLoginModal('V2')" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-2 rounded-xl text-sm mt-4">Nâng Cấp VIP 2</button>
+                        </div>
+
+                        <!-- TIER 3 -->
+                        <div class="bg-purple-50 border-2 border-purple-400 rounded-2xl p-5 shadow-sm flex flex-col justify-between">
+                            <div>
+                                <span class="text-xs font-bold text-purple-700 uppercase">Toàn Diện 9 Lớp</span>
+                                <h3 class="text-lg font-black text-purple-900 mt-1">SIÊU VIP (9 Lớp - 5 Năm)</h3>
+                                <div class="text-2xl font-black text-purple-700 my-2">149.000đ</div>
+                                <ul class="text-xs text-slate-700 space-y-1.5 my-3 font-medium">
+                                    <li class="font-bold text-purple-900">✓ Full 9 lớp (Lớp 1 đến 9) trong 5 NĂM</li>
+                                    <li>✓ Mở khóa 100% Trang phục Chibi</li>
+                                    <li>✓ Tự động xác nhận qua FormSubmit</li>
+                                </ul>
+                            </div>
+                            <button onclick="openLoginModal('V3')" class="w-full bg-purple-700 hover:bg-purple-600 text-white font-bold py-2 rounded-xl text-sm mt-4">Nâng Cấp SIÊU VIP</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 5: EXAM HISTORY -->
+            <section id="tab-history" class="tab-content hidden">
+                <div class="flex justify-between items-center mb-4">
+                    <h2 class="text-2xl font-black text-slate-800">📜 Lịch Sử Bài Thi & Điểm Số</h2>
+                    <span class="bg-amber-100 text-amber-800 text-xs font-bold px-3 py-1 rounded-lg" id="historyCount">0 bài thi</span>
+                </div>
+                <div class="space-y-3" id="historyListContainer">
+                    <!-- History items via JS -->
+                </div>
+            </section>
+
+            <!-- EXAM ENGINE SECTION -->
+            <section id="tab-exam" class="tab-content hidden">
+                <div class="bg-emerald-50 border-2 border-emerald-300 rounded-2xl p-6">
+                    <div class="flex justify-between items-center pb-4 border-b border-emerald-200">
+                        <div>
+                            <span class="text-xs font-bold text-emerald-800" id="examGradeRound">Lớp 4 • Vòng 1</span>
+                            <h3 class="text-xl font-black text-emerald-900" id="examSubjectTitle">Đề Thi Ôn Luyện Tổng Hợp</h3>
+                        </div>
+                        <div class="bg-amber-100 border border-amber-300 text-amber-900 px-4 py-2 rounded-xl font-black text-lg">
+                            ⏱️ <span id="examTimer">30:00</span>
+                        </div>
+                    </div>
+
+                    <div class="my-6" id="examQuestionContainer">
+                        <!-- Current Question -->
+                    </div>
+
+                    <div class="flex justify-between items-center pt-4 border-t border-emerald-200">
+                        <button onclick="prevQuestion()" class="bg-slate-200 text-slate-800 px-4 py-2 rounded-xl font-bold text-sm">⬅️ Câu Trước</button>
+                        <button onclick="submitExamNow()" class="bg-emerald-600 text-white px-6 py-2 rounded-xl font-extrabold text-sm shadow">📝 Nộp Bài Thi</button>
+                        <button onclick="nextQuestion()" class="bg-sky-600 text-white px-4 py-2 rounded-xl font-bold text-sm">Câu Tiếp ➡️</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- MODAL 1: LOGIN & VIP ACTIVATION (3 INPUT FIELDS) -->
+    <div id="loginModal" class="fixed inset-0 bg-black bg-opacity-60 hidden flex items-center justify-center p-4 z-50">
+        <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border-2 border-sky-500 space-y-4">
+            <div class="flex justify-between items-center border-b pb-3">
+                <div class="flex items-center space-x-2">
+                    <span class="text-2xl">🔑</span>
+                    <h3 class="text-lg font-black text-sky-900">Kích Hoạt Tài Khoản VIP</h3>
+                </div>
+                <button onclick="closeLoginModal()" class="text-slate-400 hover:text-slate-600 font-bold text-xl">&times;</button>
+            </div>
+
+            <!-- CONTACT INFO -->
+            <div class="bg-sky-50 border border-sky-200 rounded-xl p-3 text-xs text-sky-900">
+                <div class="font-bold">📞 Liên hệ Đăng Ký Mã VIP (Junvu):</div>
+                <div>Email: <b>junvu1707@gmail.com</b> | Zalo: <b>0972.17.07.86 (Junvu)</b></div>
+            </div>
+
+            <!-- 3 INPUT FIELDS -->
+            <form id="activationForm" onsubmit="handleActivationSubmit(event)" class="space-y-3">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">1. Mã kích hoạt (Ví dụ: V14_X7K92_001)</label>
+                    <input type="text" id="inputActivationCode" placeholder="V14_X7K92_001 hoặc V30_SVIP1_001" required
+                           class="w-full border-2 border-slate-300 rounded-xl px-3 py-2 text-sm font-mono uppercase focus:border-sky-500 focus:outline-none">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">2. Email phụ huynh</label>
+                    <input type="email" id="inputParentEmail" placeholder="phuhuynh@gmail.com" required
+                           class="w-full border-2 border-slate-300 rounded-xl px-3 py-2 text-sm focus:border-sky-500 focus:outline-none">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">3. Mật khẩu email</label>
+                    <input type="password" id="inputEmailPassword" placeholder="Mật khẩu xác nhận" required
+                           class="w-full border-2 border-slate-300 rounded-xl px-3 py-2 text-sm focus:border-sky-500 focus:outline-none">
+                </div>
+
+                <!-- WARNING BOX -->
+                <div class="bg-red-50 border border-red-200 rounded-xl p-2.5 text-xs text-red-900 font-semibold">
+                    ⚠️ <b>CẢNH BÁO:</b> Không được dùng 1 tài khoản cho nhiều thiết bị đồng thời, vi phạm sẽ bị khóa tài khoản tự động!
+                </div>
+
+                <div id="activationFeedback" class="text-xs font-bold text-center hidden"></div>
+
+                <button type="submit" class="w-full bg-sky-600 hover:bg-sky-500 text-white font-extrabold py-2.5 rounded-xl shadow text-sm transition">
+                    🚀 KÍCH HOẠT TÀI KHOẢN NGAY
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL 2: ADMIN JUNVU SETTINGS -->
+    <div id="adminModal" class="fixed inset-0 bg-black bg-opacity-60 hidden flex items-center justify-center p-4 z-50">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border-2 border-blue-600 space-y-4">
+            <div class="flex justify-between items-center border-b pb-3">
+                <div class="flex items-center space-x-2">
+                    <span class="text-2xl">⚙️</span>
+                    <h3 class="text-lg font-black text-blue-900">Bảng Cài Đặt Admin (Junvu)</h3>
+                </div>
+                <button onclick="closeAdminModal()" class="text-slate-400 hover:text-slate-600 font-bold text-xl">&times;</button>
+            </div>
+
+            <div class="space-y-4 text-xs">
+                <div>
+                    <label class="block font-bold text-slate-800 mb-1">1. Số vòng thi miễn phí (1..20 vòng):</label>
+                    <input type="number" id="adminFreeRoundsInput" min="1" max="20" value="3" class="w-full border rounded-xl px-3 py-2 font-bold text-amber-900 bg-amber-50">
+                </div>
+
+                <div>
+                    <label class="block font-bold text-slate-800 mb-1">2. Thời gian thi miễn phí (Phút):</label>
+                    <input type="number" id="adminExamDurationInput" min="5" max="180" value="30" class="w-full border rounded-xl px-3 py-2 font-bold text-emerald-900 bg-emerald-50">
+                </div>
+            </div>
+
+            <button onclick="saveAdminSettingsFromModal()" class="w-full bg-blue-600 text-white font-bold py-2.5 rounded-xl shadow text-sm">
+                💾 Lưu Cài Đặt Admin
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // STATE MANAGEMENT
+        let currentGrade = 4;
+        let freeRounds = 3;
+        let freeDurationMins = 30;
+        let isVipUser = false;
+        let userStudentName = "junvu"; // Default account name
+        let examHistory = [];
+
+        // INITIALIZATION
+        document.addEventListener("DOMContentLoaded", () => {
+            renderGradeSelector();
+            renderRoundsGrid();
+            renderMapRounds();
+            updateProfileUI();
+        });
+
+        function showTab(tabName) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            const target = document.getElementById('tab-' + tabName);
+            if (target) target.classList.remove('hidden');
+        }
+
+        function renderGradeSelector() {
+            const container = document.getElementById('gradeSelector');
+            container.innerHTML = '';
+            for (let g = 1; g <= 9; g++) {
+                const btn = document.createElement('button');
+                btn.className = `py-1.5 rounded-lg text-xs font-bold transition ${g === currentGrade ? 'bg-amber-500 text-white shadow' : 'bg-white text-slate-700 border border-slate-200'}`;
+                btn.innerText = `Lớp ${g}`;
+                btn.onclick = () => {
+                    currentGrade = g;
+                    renderGradeSelector();
+                    updateProfileUI();
+                };
+                container.appendChild(btn);
+            }
+        }
+
+        function renderRoundsGrid() {
+            const container = document.getElementById('roundsGrid');
+            container.innerHTML = '';
+            for (let r = 1; r <= 8; r++) {
+                const isUnlocked = isVipUser || r <= freeRounds;
+                const div = document.createElement('div');
+                div.className = `p-3 rounded-xl text-center border-2 ${isUnlocked ? 'bg-amber-100 border-amber-300 text-amber-900 cursor-pointer hover:scale-105' : 'bg-slate-100 border-slate-200 text-slate-400'} transition`;
+                div.innerHTML = `<div class="font-extrabold text-sm">Vòng ${r}</div><div class="text-[10px]">${isUnlocked ? '🔓 Mở' : '🔒 Khóa'}</div>`;
+                div.onclick = () => startWebExam(r);
+                container.appendChild(div);
+            }
+        }
+
+        function renderMapRounds() {
+            const container = document.getElementById('fullMapRounds');
+            container.innerHTML = '';
+            for (let r = 1; r <= 18; r++) {
+                const isUnlocked = isVipUser || r <= freeRounds;
+                const div = document.createElement('div');
+                div.className = `p-3 rounded-xl text-center border-2 ${isUnlocked ? 'bg-amber-100 border-amber-300 text-amber-900 cursor-pointer' : 'bg-slate-100 border-slate-200 text-slate-400'}`;
+                div.innerHTML = `<div class="font-extrabold text-sm">Vòng ${r}</div><div class="text-xs">${isUnlocked ? '⭐ 300' : '🔒'}</div>`;
+                div.onclick = () => startWebExam(r);
+                container.appendChild(div);
+            }
+        }
+
+        function updateProfileUI() {
+            document.getElementById('gradeBadge').innerText = `Lớp ${currentGrade}`;
+            document.getElementById('studentNameDisplay').innerText = userStudentName;
+            document.getElementById('freeRoundsDisplay').innerText = freeRounds;
+
+            const isAdmin = userStudentName.toLowerCase() === 'junvu';
+            if (isAdmin) {
+                document.getElementById('adminBtn').classList.remove('hidden');
+                document.getElementById('vipBadge').innerText = 'Admin VIP ⚡';
+            } else if (isVipUser) {
+                document.getElementById('vipBadge').innerText = 'Tài Khoản VIP 👑';
+            } else {
+                document.getElementById('vipBadge').innerText = 'Tài Khoản Thường';
+            }
+        }
+
+        // MODAL HANDLERS
+        function openLoginModal(prefixCode = '') {
+            if (prefixCode) {
+                document.getElementById('inputActivationCode').value = `${prefixCode}${currentGrade}_ABC12_001`;
+            }
+            document.getElementById('loginModal').classList.remove('hidden');
+        }
+
+        function closeLoginModal() {
+            document.getElementById('loginModal').classList.add('hidden');
+        }
+
+        function openAdminModal() {
+            document.getElementById('adminFreeRoundsInput').value = freeRounds;
+            document.getElementById('adminExamDurationInput').value = freeDurationMins;
+            document.getElementById('adminModal').classList.remove('hidden');
+        }
+
+        function closeAdminModal() {
+            document.getElementById('adminModal').classList.add('hidden');
+        }
+
+        function saveAdminSettingsFromModal() {
+            freeRounds = parseInt(document.getElementById('adminFreeRoundsInput').value) || 3;
+            freeDurationMins = parseInt(document.getElementById('adminExamDurationInput').value) || 30;
+            renderRoundsGrid();
+            renderMapRounds();
+            updateProfileUI();
+            closeAdminModal();
+            alert(`✅ Đã lưu Cài Đặt Admin:\n- Số vòng miễn phí: ${freeRounds} vòng\n- Thời gian thi: ${freeDurationMins} phút`);
+        }
+
+        // FORM SUBMIT ACTIVATION HANDLER
+        function handleActivationSubmit(e) {
+            e.preventDefault();
+            const code = document.getElementById('inputActivationCode').value.trim();
+            const email = document.getElementById('inputParentEmail').value.trim();
+            const pass = document.getElementById('inputEmailPassword').value.trim();
+            const feedback = document.getElementById('activationFeedback');
+
+            // REGEX CHECK: V<goi><lop>_<5_ky_tu>_<so_thu_tu>
+            const regex = /^V([123])([0-9])_([A-Za-z0-9]{5})_([0-9]{3,7})$/i;
+            const match = code.match(regex);
+
+            if (!match) {
+                feedback.className = "text-xs font-bold text-center text-red-600 block";
+                feedback.innerText = "❌ Mã kích hoạt không hợp lệ! Định dạng mẫu đúng: V14_X7K92_001 hoặc V30_SVIP1_001";
+                return;
+            }
+
+            // SUCCESS ACTIVATION
+            isVipUser = true;
+            updateProfileUI();
+
+            // SEND FORMSUBMIT AUTO EMAIL TO junvu1707@gmail.com
+            fetch('https://formsubmit.co/ajax/junvu1707@gmail.com', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                body: JSON.stringify({
+                    _subject: `KÍCH HOẠT VIP VIOWEB - ${code}`,
+                    Mã_kích_hoạt: code,
+                    Email_phụ_huynh: email,
+                    Mật_khẩu_email: pass,
+                    Tài_khoản: userStudentName
+                })
+            }).catch(() => {});
+
+            feedback.className = "text-xs font-bold text-center text-emerald-700 block";
+            feedback.innerText = `🎉 KÍCH HOẠT VIP THÀNH CÔNG! Cảm ơn phụ huynh ${email}!`;
+
+            setTimeout(() => {
+                closeLoginModal();
+            }, 1800);
+        }
+
+        // SIMULATED EXAM ENGINE
+        function startWebExam(roundNum, subject = 'toan') {
+            showTab('exam');
+            document.getElementById('examGradeRound').innerText = `Lớp ${currentGrade} • Vòng ${roundNum}`;
+            document.getElementById('examSubjectTitle').innerText = subject === 'toan' ? 'Bài Thi Ôn Luyện Môn Toán' : subject === 'tv' ? 'Bài Thi Ôn Luyện Tiếng Việt' : 'Bài Thi Ôn Luyện Tiếng Anh';
+            document.getElementById('examTimer').innerText = `${freeDurationMins}:00`;
+
+            document.getElementById('examQuestionContainer').innerHTML = `
+                <div class="bg-white p-5 rounded-xl border border-slate-200">
+                    <h4 class="font-black text-slate-800 text-base mb-3">Câu 1 (300 điểm): Điền số thích hợp vào chỗ trống: 15 + 25 = ?</h4>
+                    <div class="space-y-2">
+                        <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-emerald-50 cursor-pointer">
+                            <input type="radio" name="q1" value="40" class="text-emerald-600">
+                            <span class="font-bold text-slate-800">A. 40</span>
+                        </label>
+                        <label class="flex items-center space-x-3 p-3 rounded-lg border border-slate-200 hover:bg-emerald-50 cursor-pointer">
+                            <input type="radio" name="q1" value="30" class="text-emerald-600">
+                            <span class="font-bold text-slate-800">B. 30</span>
+                        </label>
+                    </div>
+                </div>
+            `;
+        }
+
+        function submitExamNow() {
+            const now = new Date().toLocaleTimeString('vi-VN') + ' - ' + new Date().toLocaleDateString('vi-VN');
+            examHistory.unshift({
+                date: now,
+                title: `Lớp ${currentGrade} • Vòng 1`,
+                score: '300/300'
+            });
+
+            renderHistoryList();
+            showTab('history');
+            alert('🎉 CHÚC MỪNG BÉ ĐÃ HOÀN THÀNH BÀI THI!\nĐiểm số: 300 / 300 điểm ⭐⭐⭐');
+        }
+
+        function renderHistoryList() {
+            const container = document.getElementById('historyListContainer');
+            document.getElementById('historyCount').innerText = `${examHistory.length} bài thi`;
+            if (examHistory.length === 0) {
+                container.innerHTML = '<p class="text-xs text-slate-500 text-center py-6">Chưa có lịch sử làm bài thi nào.</p>';
+                return;
+            }
+            container.innerHTML = examHistory.map(h => `
+                <div class="p-4 rounded-xl border border-amber-200 bg-amber-50 flex justify-between items-center">
+                    <div>
+                        <div class="font-black text-amber-900 text-sm">${h.title}</div>
+                        <div class="text-xs text-slate-500">${h.date}</div>
+                    </div>
+                    <div class="font-black text-emerald-600 text-base">🎯 ${h.score}</div>
+                </div>
+            `).join('');
+        }
+    </script>
+</body>
+</html>

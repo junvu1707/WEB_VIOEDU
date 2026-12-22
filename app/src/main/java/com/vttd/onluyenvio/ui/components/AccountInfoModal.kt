@@ -29,11 +29,15 @@ fun AccountInfoModal(
     onBadgesClick: () -> Unit = {},
     onToggleSound: () -> Unit,
     onUpdateStudentName: (String) -> Unit = {},
-    onSaveAdminSettings: (freeRounds: Int, durationMins: Int) -> Unit = { _, _ -> }
+    onSaveAdminSettings: (freeRounds: Int, durationMins: Int) -> Unit = { _, _ -> },
+    historyList: List<com.vttd.onluyenvio.data.model.ExamHistoryRecord> = emptyList(),
+    onActivateCode: (code: String, email: String, password: String) -> Pair<Boolean, String> = { _, _, _ -> Pair(false, "") }
 ) {
     var showEditNameDialog by remember { mutableStateOf(false) }
     var showPrivacyPolicyModal by remember { mutableStateOf(false) }
     var showAdminSettingsModal by remember { mutableStateOf(false) }
+    var showExamHistoryModal by remember { mutableStateOf(false) }
+    var showLoginActivationModal by remember { mutableStateOf(false) }
     var inputName by remember { mutableStateOf(userProfile.studentName) }
 
     val activeAvatar = ChibiAvatarItem.SAMPLE_AVATARS.find { it.id == userProfile.currentAvatarId }
@@ -273,6 +277,28 @@ fun AccountInfoModal(
                     Text("🎭 TỦ ĐỒ CHIBI & PHỤ KIỆN", fontWeight = FontWeight.Bold, color = Color.White)
                 }
 
+                Button(
+                    onClick = { showExamHistoryModal = true },
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(44.dp),
+                    colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF059669)),
+                    shape = RoundedCornerShape(12.dp)
+                ) {
+                    Text("📜 LỊCH SỬ BÀI THI & ĐIỂM SỐ", fontWeight = FontWeight.Bold, color = Color.White)
+                }
+
+                Button(
+                    onClick = { showLoginActivationModal = true },
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(44.dp),
+                    colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF0284C7)),
+                    shape = RoundedCornerShape(12.dp)
+                ) {
+                    Text("🔑 ĐĂNG NHẬP / KÍCH HOẠT VIP", fontWeight = FontWeight.Bold, color = Color.White)
+                }
+
                 OutlinedButton(
                     onClick = onToggleSound,
                     modifier = Modifier
@@ -313,6 +339,21 @@ fun AccountInfoModal(
                     Spacer(modifier = Modifier.width(8.dp))
                     Text("CHÍNH SÁCH BẢO MẬT & BẢN QUYỀN 🔒", fontWeight = FontWeight.Bold, color = Color(0xFF0284C7), fontSize = 11.5.sp)
                 }
+            }
+
+            if (showExamHistoryModal) {
+                ExamHistoryModal(
+                    historyList = historyList,
+                    onDismiss = { showExamHistoryModal = false }
+                )
+            }
+
+            if (showLoginActivationModal) {
+                LoginActivationModal(
+                    userProfile = userProfile,
+                    onDismiss = { showLoginActivationModal = false },
+                    onActivateCode = onActivateCode
+                )
             }
 
             if (showPrivacyPolicyModal) {

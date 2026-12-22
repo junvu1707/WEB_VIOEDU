@@ -89,6 +89,7 @@ fun AppNavigation(
     onRouteChange: (ScreenRoute) -> Unit
 ) {
     val userProfile by viewModel.userProfile.collectAsState()
+    val historyList by viewModel.examHistory.collectAsState()
     val examState by viewModel.examState.collectAsState()
     val syncMessage by viewModel.syncMessage.collectAsState()
     val context = androidx.compose.ui.platform.LocalContext.current
@@ -130,7 +131,9 @@ fun AppNavigation(
             onBuyAvatarWithStars = { avatarId, stars -> viewModel.preferencesRepo.unlockAvatarWithStars(avatarId, stars) },
             onToggleSound = { viewModel.preferencesRepo.toggleSound() },
             onUpdateStudentName = { name -> viewModel.updateStudentName(name) },
-            onSaveAdminSettings = { freeRounds, durationMins -> viewModel.updateAdminSettings(freeRounds, durationMins) }
+            onSaveAdminSettings = { freeRounds, durationMins -> viewModel.updateAdminSettings(freeRounds, durationMins) },
+            historyList = historyList,
+            onActivateCode = { code, email, pass -> viewModel.preferencesRepo.activateVipWithCode(code, email, pass) }
         )
 
         ScreenRoute.SUBJECT_SELECTION -> SubjectSelectionScreen(

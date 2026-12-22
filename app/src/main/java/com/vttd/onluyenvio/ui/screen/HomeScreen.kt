@@ -48,7 +48,9 @@ fun HomeScreen(
     onBuyAvatarWithStars: (String, Int) -> Unit,
     onToggleSound: () -> Unit,
     onUpdateStudentName: (String) -> Unit = {},
-    onSaveAdminSettings: (freeRounds: Int, durationMins: Int) -> Unit = { _, _ -> }
+    onSaveAdminSettings: (freeRounds: Int, durationMins: Int) -> Unit = { _, _ -> },
+    historyList: List<com.vttd.onluyenvio.data.model.ExamHistoryRecord> = emptyList(),
+    onActivateCode: (code: String, email: String, password: String) -> Pair<Boolean, String> = { _, _, _ -> Pair(false, "") }
 ) {
     var selectedGrade by remember { mutableStateOf(userProfile.selectedGrade) }
     var selectedOptionId by remember(selectedGrade) {
@@ -599,7 +601,9 @@ fun HomeScreen(
             },
             onToggleSound = onToggleSound,
             onUpdateStudentName = onUpdateStudentName,
-            onSaveAdminSettings = onSaveAdminSettings
+            onSaveAdminSettings = onSaveAdminSettings,
+            historyList = historyList,
+            onActivateCode = onActivateCode
         )
     }
 
