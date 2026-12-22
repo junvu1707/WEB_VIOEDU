@@ -67,7 +67,8 @@ class MainActivity : ComponentActivity() {
                     currentRoute = currentRoute,
                     userProfile = userProfile,
                     onNavigate = { route -> currentRoute = route },
-                    onToggleSound = { viewModel.preferencesRepo.toggleSound() }
+                    onToggleSound = { viewModel.preferencesRepo.toggleSound() },
+                    onSaveAdminSettings = { freeRounds, durationMins -> viewModel.updateAdminSettings(freeRounds, durationMins) }
                 ) {
                     AppNavigation(
                         viewModel = viewModel,
@@ -128,7 +129,8 @@ fun AppNavigation(
             onEquipAccessory = { id -> viewModel.preferencesRepo.equipAccessory(id) },
             onBuyAvatarWithStars = { avatarId, stars -> viewModel.preferencesRepo.unlockAvatarWithStars(avatarId, stars) },
             onToggleSound = { viewModel.preferencesRepo.toggleSound() },
-            onUpdateStudentName = { name -> viewModel.updateStudentName(name) }
+            onUpdateStudentName = { name -> viewModel.updateStudentName(name) },
+            onSaveAdminSettings = { freeRounds, durationMins -> viewModel.updateAdminSettings(freeRounds, durationMins) }
         )
 
         ScreenRoute.SUBJECT_SELECTION -> SubjectSelectionScreen(

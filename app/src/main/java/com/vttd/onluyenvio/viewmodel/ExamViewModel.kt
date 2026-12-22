@@ -103,11 +103,13 @@ class ExamViewModel(application: Application) : AndroidViewModel(application) {
                 questionCount = questionCount
             )
 
+            val durationSecs = preferencesRepo.userProfile.value.freeExamDurationMins * 60
+
             _examState.value = ExamState.Active(
                 questions = questions,
                 currentIndex = 0,
                 userAnswers = emptyMap(),
-                timeRemainingSeconds = questionCount * 45, // 45 seconds per question
+                timeRemainingSeconds = if (durationSecs > 0) durationSecs else questionCount * 45,
                 selectedSubjects = selectedSubjects,
                 round = round
             )
@@ -248,6 +250,10 @@ class ExamViewModel(application: Application) : AndroidViewModel(application) {
 
     fun updateStudentName(name: String) {
         preferencesRepo.updateStudentName(name)
+    }
+
+    fun updateAdminSettings(freeRounds: Int, durationMins: Int) {
+        preferencesRepo.updateAdminSettings(freeRounds, durationMins)
     }
 
     fun selectGrade(grade: Int) {

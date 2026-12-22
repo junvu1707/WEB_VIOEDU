@@ -10,7 +10,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
-import androidx.compose.runtime.Composable
+import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -32,8 +32,11 @@ fun WebDesktopLayout(
     userProfile: UserProfile,
     onNavigate: (ScreenRoute) -> Unit,
     onToggleSound: () -> Unit,
+    onSaveAdminSettings: (freeRounds: Int, durationMins: Int) -> Unit = { _, _ -> },
     content: @Composable () -> Unit
 ) {
+    var showJunvuAdminModal by remember { mutableStateOf(false) }
+
     BoxWithConstraints(
         modifier = Modifier
             .fillMaxSize()
@@ -155,11 +158,29 @@ fun WebDesktopLayout(
                         }
                     }
 
-                    // RIGHT: Sound Toggle & User Info
+                    // RIGHT: Sound Toggle, Admin Settings & User Info
                     Row(
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
+                        if (userProfile.isAdmin) {
+                            // Admin Settings Button for junvu
+                            IconButton(
+                                onClick = { showJunvuAdminModal = true },
+                                modifier = Modifier
+                                    .size(36.dp)
+                                    .clip(RoundedCornerShape(10.dp))
+                                    .background(Color(0xFF2563EB))
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Default.Settings,
+                                    contentDescription = "Cài đặt Admin",
+                                    tint = Color.White,
+                                    modifier = Modifier.size(20.dp)
+                                )
+                            }
+                        }
+
                         // Sound Button
                         IconButton(
                             onClick = onToggleSound,
@@ -193,6 +214,14 @@ fun WebDesktopLayout(
                         }
                     }
                 }
+            }
+
+            if (showJunvuAdminModal) {
+                JunvuAdminSettingsModal(
+                    userProfile = userProfile,
+                    onDismiss = { showJunvuAdminModal = false },
+                    onSaveSettings = onSaveAdminSettings
+                )
             }
 
             // MAIN CONTAINER (Centered desktop web card container max 1240dp)

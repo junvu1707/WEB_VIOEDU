@@ -51,11 +51,16 @@ class PreferencesRepository(context: Context) {
             ?: setOf("chibi_f1", "chibi_f2", "chibi_m1", "chibi_m2", "pet_1")
         val soundEnabled = prefs.getBoolean("sound_enabled", true)
 
+        val freeRoundsCount = prefs.getInt("free_rounds_count", 3)
+        val freeExamDurationMins = prefs.getInt("free_exam_duration_mins", 30)
+
         return UserProfile(
             studentName = studentName,
             selectedGrade = selectedGrade,
             vipTier = vipTier,
             unlockedRound = unlockedRound,
+            freeRoundsCount = freeRoundsCount,
+            freeExamDurationMins = freeExamDurationMins,
             coins = coins,
             totalStars = totalStars,
             completedExamsCount = completedExams,
@@ -67,6 +72,21 @@ class PreferencesRepository(context: Context) {
             unlockedAvatarIds = unlockedAvatarIds,
             soundEnabled = soundEnabled,
         )
+    }
+
+    fun updateAdminSettings(freeRounds: Int, durationMins: Int) {
+        val cleanRounds = freeRounds.coerceIn(1, 20)
+        val cleanDuration = durationMins.coerceIn(5, 180)
+        prefs.edit {
+            putInt("free_rounds_count", cleanRounds)
+            putInt("free_exam_duration_mins", cleanDuration)
+        }
+        _userProfile.update {
+            it.copy(
+                freeRoundsCount = cleanRounds,
+                freeExamDurationMins = cleanDuration
+            )
+        }
     }
 
     fun updateStudentName(name: String) {

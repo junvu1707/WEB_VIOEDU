@@ -208,6 +208,8 @@ data class UserProfile(
     val selectedGrade: Int = 4, // 1..9
     val vipTier: VipTier = VipTier.FREE,
     val unlockedRound: Int = 3, // 1..20
+    val freeRoundsCount: Int = 3, // Cấu hình số vòng miễn phí (Admin junvu)
+    val freeExamDurationMins: Int = 30, // Cấu hình thời gian thi miễn phí bằng phút (Admin junvu)
     val coins: Int = 180,
     val totalStars: Int = 180,
     val completedExamsCount: Int = 5,
@@ -231,7 +233,7 @@ data class UserProfile(
     val isAdmin: Boolean
         get() {
             val name = studentName.trim().lowercase()
-            return name == "testapp" || name == "uyenlp1310"
+            return name == "junvu" || name == "testapp" || name == "uyenlp1310"
         }
 
     fun isGradeUnlocked(grade: Int): Boolean {

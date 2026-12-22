@@ -28,10 +28,12 @@ fun AccountInfoModal(
     onWardrobeClick: () -> Unit,
     onBadgesClick: () -> Unit = {},
     onToggleSound: () -> Unit,
-    onUpdateStudentName: (String) -> Unit = {}
+    onUpdateStudentName: (String) -> Unit = {},
+    onSaveAdminSettings: (freeRounds: Int, durationMins: Int) -> Unit = { _, _ -> }
 ) {
     var showEditNameDialog by remember { mutableStateOf(false) }
     var showPrivacyPolicyModal by remember { mutableStateOf(false) }
+    var showAdminSettingsModal by remember { mutableStateOf(false) }
     var inputName by remember { mutableStateOf(userProfile.studentName) }
 
     val activeAvatar = ChibiAvatarItem.SAMPLE_AVATARS.find { it.id == userProfile.currentAvatarId }
@@ -286,6 +288,19 @@ fun AccountInfoModal(
                     Text(if (userProfile.soundEnabled) "Âm Thanh: ĐANG BẬT 🔊" else "Âm Thanh: ĐÃ TẮT 🔇", fontSize = 12.sp)
                 }
 
+                if (userProfile.isAdmin) {
+                    Button(
+                        onClick = { showAdminSettingsModal = true },
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(44.dp),
+                        colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF2563EB)),
+                        shape = RoundedCornerShape(12.dp)
+                    ) {
+                        Text("⚙️ CÀI ĐẶT QUYỀN ADMIN (JUNVU)", fontWeight = FontWeight.Bold, color = Color.White)
+                    }
+                }
+
                 OutlinedButton(
                     onClick = { showPrivacyPolicyModal = true },
                     modifier = Modifier
@@ -303,6 +318,14 @@ fun AccountInfoModal(
             if (showPrivacyPolicyModal) {
                 PrivacyPolicyModal(
                     onDismiss = { showPrivacyPolicyModal = false }
+                )
+            }
+
+            if (showAdminSettingsModal) {
+                JunvuAdminSettingsModal(
+                    userProfile = userProfile,
+                    onDismiss = { showAdminSettingsModal = false },
+                    onSaveSettings = onSaveAdminSettings
                 )
             }
 

@@ -47,7 +47,8 @@ fun HomeScreen(
     onEquipAccessory: (String) -> Unit = {},
     onBuyAvatarWithStars: (String, Int) -> Unit,
     onToggleSound: () -> Unit,
-    onUpdateStudentName: (String) -> Unit = {}
+    onUpdateStudentName: (String) -> Unit = {},
+    onSaveAdminSettings: (freeRounds: Int, durationMins: Int) -> Unit = { _, _ -> }
 ) {
     var selectedGrade by remember { mutableStateOf(userProfile.selectedGrade) }
     var selectedOptionId by remember(selectedGrade) {
@@ -485,8 +486,9 @@ fun HomeScreen(
                                 val idx = row * itemsPerRow + col
                                 if (idx < roundsList.size) {
                                     val r = roundsList[idx]
-                                    val isUnlocked = userProfile.isAdmin || r <= userProfile.unlockedRound || r <= 3
-                                    val isFree = r <= 3 || userProfile.isAdmin
+                                    val freeRounds = userProfile.freeRoundsCount
+                                    val isUnlocked = userProfile.isAdmin || r <= userProfile.unlockedRound || r <= freeRounds
+                                    val isFree = r <= freeRounds || userProfile.isAdmin || userProfile.vipTier != VipTier.FREE
 
                                     RoundCardItem(
                                         round = r,
@@ -494,7 +496,7 @@ fun HomeScreen(
                                         isFree = isFree,
                                         modifier = Modifier.weight(1f),
                                         onClick = {
-                                            if (r <= 3 || userProfile.vipTier != VipTier.FREE || userProfile.isAdmin) {
+                                            if (r <= freeRounds || userProfile.vipTier != VipTier.FREE || userProfile.isAdmin) {
                                                 onStartExamClick(selectedGrade, listOf(selectedOptionId), r)
                                             } else {
                                                 showAdDialogForRound = r
@@ -596,7 +598,8 @@ fun HomeScreen(
                 showBadgesModal = true
             },
             onToggleSound = onToggleSound,
-            onUpdateStudentName = onUpdateStudentName
+            onUpdateStudentName = onUpdateStudentName,
+            onSaveAdminSettings = onSaveAdminSettings
         )
     }
 
