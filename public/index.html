@@ -3,235 +3,303 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ôn Luyện Vio - Web PC</title>
+    <title>Ôn Luyện Vio - Web Desktop</title>
     <link rel="icon" href="https://api.iconify.design/emojione-v1:cat-face.svg" type="image/svg+xml">
     <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
     <style>
         body {
-            background-color: #EAF5EC; /* Soft Mint/Green Canvas matching Web/Mobile Screenshots */
+            background-color: #FFFBEB; /* Warm Cream background exact match */
             min-height: 100vh;
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
             color: #1e293b;
         }
 
-        .top-header-bar {
-            background-color: #2D9A53; /* Green Solid Header matching Screenshots */
-            border-bottom: 2px solid #238043;
+        .header-top-banner {
+            background: linear-gradient(90deg, #F87171 0%, #FB923C 100%);
+            padding: 10px 16px;
         }
 
-        .hero-card {
-            background: #FFFFFF;
-            border: 2.5px solid #A7F3D0;
-            border-radius: 24px;
-            box-shadow: 0 10px 25px -5px rgba(16, 185, 129, 0.15);
+        .pill-gold {
+            background-color: #FEF3C7;
+            border: 1px solid #F59E0B;
+            color: #92400E;
+            font-weight: 800;
         }
 
-        .avatar-circle {
+        .pill-green {
+            background-color: #DCFCE7;
+            border: 1px solid #16A34A;
+            color: #166534;
+            font-weight: 800;
+        }
+
+        .square-control-btn {
+            background-color: #FEF3C7;
+            border: 1px solid #F59E0B;
+            border-radius: 8px;
+            width: 28px;
+            height: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            cursor: pointer;
+        }
+
+        .avatar-frame {
             width: 68px;
             height: 68px;
             border-radius: 9999px;
-            border: 3px solid #F59E0B;
+            border: 2.5px solid #F59E0B;
+            background: #FFFFFF;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 38px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .logo-frame {
+            width: 72px;
+            height: 72px;
+            border-radius: 9999px;
+            border: 2.5px solid #F59E0B;
             background: #FFFFFF;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 36px;
-            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            font-size: 38px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
         }
 
-        .grade-btn-active {
-            background: linear-gradient(180deg, #DC2626 0%, #B91C1C 100%);
+        .hero-main-card {
+            background: #FFFFFF;
+            border: 2px solid #FDE047;
+            border-radius: 22px;
+            padding: 18px;
+            box-shadow: 0 4px 12px rgba(245, 158, 11, 0.08);
+        }
+
+        .grade-pill-active {
+            background: #DC2626;
             color: #FFFFFF;
-            border: 1.5px solid #991B1B;
-            box-shadow: 0 4px 10px rgba(220, 38, 38, 0.3);
+            border: 1.5px solid #B91C1C;
+            border-radius: 12px;
+            font-weight: 800;
+            padding: 6px 16px;
+            box-shadow: 0 2px 6px rgba(220, 38, 38, 0.3);
         }
 
-        .grade-btn-inactive {
-            background: #FEF3C7;
-            color: #78350F;
-            border: 1.5px solid #FDE047;
+        .grade-pill-inactive {
+            background: #E0F2FE;
+            color: #0369A1;
+            border: 1.5px solid #38BDF8;
+            border-radius: 12px;
+            font-weight: 800;
+            padding: 6px 16px;
         }
 
-        .stage-card-box {
+        .opt-card-active {
+            background: #EA580C;
+            color: #FFFFFF;
+            border-radius: 16px;
+            padding: 14px;
+            text-align: center;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(234, 88, 12, 0.3);
+        }
+
+        .opt-card-inactive {
+            background: #E0F2FE;
+            color: #0369A1;
+            border: 2px solid #38BDF8;
+            border-radius: 16px;
+            padding: 14px;
+            text-align: center;
+            cursor: pointer;
+        }
+
+        .stage-title-pill {
+            background: #E0F2FE;
+            border: 1.5px solid #BAE6FD;
+            color: #0369A1;
+            border-radius: 14px;
+            padding: 10px 16px;
+            font-weight: 900;
+            font-size: 15px;
+        }
+
+        .card-unlocked {
             background: #FFFFFF;
             border: 2px solid #A7F3D0;
-            border-radius: 20px;
+            border-radius: 18px;
             position: relative;
-            transition: all 0.25s ease;
+            padding: 16px 12px 12px 12px;
+            text-align: center;
         }
 
-        .stage-card-box:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 12px 20px -5px rgba(16, 185, 129, 0.2);
-        }
-
-        .pill-free {
-            background-color: #10B981;
-            color: #FFFFFF;
-            border-radius: 9999px;
-            font-size: 11px;
-            font-weight: 800;
-            padding: 3px 12px;
-        }
-
-        .pill-locked {
-            background-color: #94A3B8;
-            color: #FFFFFF;
-            border-radius: 9999px;
-            font-size: 11px;
-            font-weight: 800;
-            padding: 3px 12px;
-        }
-
-        .btn-kham-pha {
-            background: linear-gradient(180deg, #F59E0B 0%, #D97706 100%);
-            color: #FFFFFF;
-            border-radius: 14px;
-            font-weight: 800;
-            box-shadow: 0 4px 10px rgba(217, 119, 6, 0.3);
-        }
-
-        .btn-mo-khoa {
-            background: #E2E8F0;
-            color: #64748B;
-            border-radius: 14px;
-            font-weight: 800;
-        }
-
-        .orange-alert-box {
-            background: linear-gradient(90deg, #F97316 0%, #EA580C 100%);
+        .card-locked {
+            background: #FEF9C3;
             border: 2px solid #FDE047;
             border-radius: 18px;
+            position: relative;
+            padding: 16px 12px 12px 12px;
+            text-align: center;
+        }
+
+        .top-badge-unlocked {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #10B981;
             color: #FFFFFF;
+            font-size: 10.5px;
+            font-weight: 800;
+            padding: 2px 12px;
+            border-radius: 9999px;
+            box-shadow: 0 2px 4px rgba(16, 185, 129, 0.3);
+        }
+
+        .top-badge-locked {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #64748B;
+            color: #FFFFFF;
+            font-size: 10.5px;
+            font-weight: 800;
+            padding: 2px 12px;
+            border-radius: 9999px;
+            box-shadow: 0 2px 4px rgba(100, 116, 139, 0.3);
+        }
+
+        .btn-kham-pha-orange {
+            background: #F59E0B;
+            color: #FFFFFF;
+            border-radius: 12px;
+            font-weight: 800;
+            padding: 7px 0;
+            width: 100%;
+            font-size: 12px;
+            box-shadow: 0 2px 6px rgba(245, 158, 11, 0.3);
+        }
+
+        .btn-mo-khoa-brown {
+            background: #D97706;
+            color: #FFFFFF;
+            border-radius: 12px;
+            font-weight: 800;
+            padding: 7px 0;
+            width: 100%;
+            font-size: 12px;
+            box-shadow: 0 2px 6px rgba(217, 119, 6, 0.3);
         }
     </style>
 </head>
-<body class="p-0 sm:p-4 md:p-6">
-    <div class="max-w-6xl mx-auto space-y-6">
+<body class="p-0 sm:p-3 md:p-5">
+    <div class="max-w-4xl mx-auto space-y-4">
 
-        <!-- TOP GREEN HEADER BAR (MATCHING SCREENSHOT 1 & SCREENSHOT 2) -->
-        <header class="top-header-bar p-3 md:p-4 text-white rounded-none sm:rounded-2xl shadow-md">
-            <div class="flex flex-wrap justify-between items-center gap-3">
+        <!-- TOP RED-ORANGE BANNER (MATCHING IMAGE 3 EXACTLY) -->
+        <header class="header-top-banner rounded-none sm:rounded-2xl shadow-sm text-white">
+            <div class="flex items-center justify-between">
 
-                <!-- LEFT SIDE: AVATAR & STUDENT INFO -->
+                <!-- LEFT SIDE: AVATAR & NAME & TAGS -->
                 <div class="flex items-center space-x-3 cursor-pointer" onclick="openAccountModal()">
-                    <div class="avatar-circle">
+                    <div class="avatar-frame">
                         🐱
                     </div>
                     <div>
-                        <div class="flex items-center space-x-2">
-                            <span id="headerStudentName" class="text-base font-extrabold text-white">Bé Hạt Tiêu</span>
+                        <div class="flex items-center space-x-1.5">
+                            <span id="headerStudentName" class="text-base font-extrabold text-white">bé hạt tiêu</span>
                             <span class="text-amber-200 text-xs">✏️</span>
                         </div>
-                        <div class="flex items-center space-x-2 mt-1">
-                            <span id="headerGradeTag" class="bg-amber-800 bg-opacity-40 text-amber-200 text-[11px] font-bold px-2 py-0.5 rounded-md border border-amber-400">Lớp 4</span>
-                            <span id="headerVipTag" class="bg-emerald-800 bg-opacity-40 text-emerald-200 text-[11px] font-bold px-2 py-0.5 rounded-md border border-emerald-400">Thường</span>
-                            <button onclick="event.stopPropagation(); openWardrobeModal();" class="bg-amber-400 text-amber-950 text-[11px] font-black px-2.5 py-0.5 rounded-md shadow">🎭 Tủ đồ</button>
+                        <div class="flex items-center space-x-1.5 mt-1">
+                            <span id="headerGradeTag" class="pill-gold text-[10px] px-2 py-0.5 rounded-md">Lớp 4</span>
+                            <span id="headerVipTag" class="pill-green text-[10px] px-2 py-0.5 rounded-md">Thường</span>
                         </div>
                     </div>
                 </div>
 
-                <!-- RIGHT SIDE: LOGIN, VIP, STARS, SOUND CONTROLS -->
-                <div class="flex items-center space-x-2">
-                    <button id="adminHeaderBtn" onclick="openAdminModal()" class="hidden bg-blue-600 hover:bg-blue-500 text-white font-extrabold text-xs px-3 py-2 rounded-xl shadow">
-                        ⚙️ Admin
-                    </button>
-                    <button onclick="openLoginModal()" class="bg-amber-200 hover:bg-amber-100 text-amber-950 font-black text-xs px-3.5 py-2 rounded-xl shadow border border-amber-400">
-                        🔑 Đăng nhập
-                    </button>
-                    <button onclick="openVipModal()" class="bg-amber-300 hover:bg-amber-200 text-amber-950 font-black text-xs px-3.5 py-2 rounded-xl shadow border border-amber-400">
-                        👑 Nâng cấp VIP
-                    </button>
-                    <div class="bg-amber-900 bg-opacity-40 text-amber-200 font-extrabold text-xs px-3 py-2 rounded-xl border border-amber-400">
-                        ⭐ <span id="headerStars">180</span>
+                <!-- RIGHT SIDE: CONTROL BUTTONS, STARS, LOGO -->
+                <div class="flex items-center space-x-3">
+                    <div class="flex flex-col items-end space-y-1">
+                        <div class="flex items-center space-x-1">
+                            <button onclick="openHistoryModal()" class="square-control-btn">🏆</button>
+                            <button onclick="openVipModal()" class="square-control-btn">👑</button>
+                            <button id="adminHeaderBtn" onclick="openAdminModal()" class="hidden bg-blue-600 hover:bg-blue-500 text-white font-bold px-2 py-1 rounded-md text-[10px]">⚙️ Admin</button>
+                        </div>
+                        <div class="pill-gold text-[10px] px-2.5 py-0.5 rounded-md flex items-center space-x-1">
+                            <span>⭐</span>
+                            <span id="headerStars" class="font-extrabold">180</span>
+                        </div>
                     </div>
-                    <button onclick="toggleSound()" class="bg-amber-900 bg-opacity-40 text-white p-2 rounded-xl border border-amber-400">
-                        🔊
-                    </button>
+
+                    <!-- LARGE LOGO BADGE -->
+                    <div class="logo-frame">
+                        🐱
+                    </div>
                 </div>
+
             </div>
         </header>
 
-        <!-- MAIN HERO CANVAS CARD (MATCHING SCREENSHOT 1 & SCREENSHOT 2) -->
-        <main class="hero-card p-5 md:p-8 space-y-6">
+        <!-- HERO MAIN CARD (MATCHING IMAGE 3 EXACTLY) -->
+        <main class="hero-main-card space-y-4">
 
-            <!-- SECTION 1: HERO CONTAINER HEADER & LOGIN CALLOUT -->
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-center">
-                <!-- LEFT BRANDING -->
-                <div class="md:col-span-2 flex items-center space-x-4">
-                    <div class="w-20 h-20 rounded-full border-3 border-emerald-400 bg-emerald-50 flex items-center justify-center text-4xl shadow-sm flex-shrink-0">
-                        🐱
-                    </div>
-                    <div>
-                        <h1 class="text-2xl font-black text-amber-900">Ôn Luyện Vio <span class="text-emerald-600">Toán & Tiếng Việt</span></h1>
-                        <span class="inline-block mt-1 bg-emerald-100 text-emerald-800 text-[11px] font-extrabold px-3 py-1 rounded-full border border-emerald-300">
-                            DÀNH CHO HỌC SINH & GIÁO VIÊN TIỂU HỌC & THCS
-                        </span>
-                    </div>
-                </div>
-
-                <!-- RIGHT ORANGE CALLOUT BOX -->
-                <div class="orange-alert-box p-3.5 shadow-sm text-xs">
-                    <div class="font-black text-yellow-200 flex items-center space-x-1 mb-1">
-                        <span>🔑</span>
-                        <span>YÊU CẦU ĐĂNG NHẬP TÀI KHOẢN</span>
-                    </div>
-                    <p class="text-white text-[11px] leading-relaxed">
-                        Mở khóa trọn bộ 18 vòng thi. Liên hệ Zalo/SĐT: <b>0972.170.786</b> hoặc Email: <b>junvu1707@gmail.com</b>!
-                    </p>
-                </div>
-            </div>
-
-            <!-- QUICK ACTION BUTTONS -->
-            <div class="flex flex-wrap gap-3">
-                <button onclick="openAccountModal()" class="flex-1 bg-amber-100 hover:bg-amber-200 border-2 border-amber-400 text-amber-950 font-black py-2 px-4 rounded-2xl text-xs flex items-center justify-center space-x-2 shadow-sm">
-                    <span>👤</span> <span>Tài Khoản</span>
-                </button>
-                <button onclick="openWardrobeModal()" class="flex-1 bg-amber-100 hover:bg-amber-200 border-2 border-amber-400 text-amber-950 font-black py-2 px-4 rounded-2xl text-xs flex items-center justify-center space-x-2 shadow-sm">
-                    <span>🎭</span> <span>Tủ Đồ Chibi</span>
-                </button>
-                <button onclick="openHistoryModal()" class="flex-1 bg-emerald-100 hover:bg-emerald-200 border-2 border-emerald-400 text-emerald-950 font-black py-2 px-4 rounded-2xl text-xs flex items-center justify-center space-x-2 shadow-sm">
-                    <span>📜</span> <span>Lịch Sử Bài Thi</span>
-                </button>
-            </div>
-
-            <hr class="border-emerald-100">
-
-            <!-- GRADE SELECTION ROW -->
+            <!-- SECTION 1: KHỐI LỚP CỦA BÉ -->
             <div class="space-y-3">
-                <div class="flex justify-between items-center text-xs">
-                    <span class="font-extrabold text-amber-950">🎓 KHỐI LỚP CỦA BÉ:</span>
-                    <span class="text-amber-900 font-bold">Đang chọn: <b id="selectedGradeText" class="text-red-600 font-black">Lớp 4</b></span>
+                <div class="text-xs font-black text-amber-950 flex items-center space-x-2">
+                    <span>🎓 KHỐI LỚP CỦA BÉ (Đang chọn: <b id="selectedGradeLabel" class="text-amber-900 font-extrabold">Lớp 4</b>):</span>
                 </div>
 
-                <div class="grid grid-cols-5 sm:grid-cols-9 gap-2" id="gradePillsContainer">
-                    <!-- Grade Buttons Lớp 1 - 9 generated via JS -->
+                <!-- CẤP 1 -->
+                <div class="flex items-center space-x-2 text-xs">
+                    <span class="font-extrabold text-orange-700 min-w-[45px]">Cấp 1:</span>
+                    <div class="flex flex-wrap gap-1.5" id="cap1Grades"></div>
+                </div>
+
+                <!-- CẤP 2 -->
+                <div class="flex items-center space-x-2 text-xs">
+                    <span class="font-extrabold text-orange-700 min-w-[45px]">Cấp 2:</span>
+                    <div class="flex flex-wrap gap-1.5" id="cap2Grades"></div>
                 </div>
             </div>
 
-            <!-- SUBJECT & EXAM OPTION SELECTION -->
-            <div class="space-y-3">
-                <span class="font-extrabold text-amber-950 text-xs">🎯 BÀI TẬP VÀ ĐỀ THI ÔN LUYỆN:</span>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="examOptionsGrid">
-                    <div onclick="selectExamOption('kethop')" id="optBoxKethop" class="p-3.5 rounded-2xl border-2 border-red-500 bg-gradient-to-r from-red-500 to-orange-500 text-white cursor-pointer shadow-sm text-center">
-                        <div class="font-black text-sm">Kết hợp tổng hợp</div>
-                        <div class="text-[11px] text-red-100 mt-0.5">30 câu / 20 phút</div>
+            <!-- SECTION 2: CHỌN MÔN THI -->
+            <div class="space-y-2 pt-2 border-t border-yellow-100">
+                <div class="text-xs font-black text-amber-950">
+                    📚 Chọn môn thi (<span id="optGradeLabel">Lớp 4</span> - Chọn 1 trong 2):
+                </div>
+
+                <div class="grid grid-cols-2 gap-3 text-xs font-bold">
+                    <div onclick="selectExamOption('kethop')" id="optBoxKethop" class="opt-card-active">
+                        <div class="font-black text-sm">Kết hợp</div>
+                        <div class="text-[11px] opacity-90 mt-0.5">30 câu / 20 phút</div>
                     </div>
-                    <div onclick="selectExamOption('ta')" id="optBoxTa" class="p-3.5 rounded-2xl border-2 border-sky-300 bg-sky-50 text-sky-900 cursor-pointer shadow-sm text-center">
-                        <div class="font-black text-sm">Tiếng Anh chuyên sâu</div>
+                    <div onclick="selectExamOption('ta')" id="optBoxTa" class="opt-card-inactive">
+                        <div class="font-black text-sm">Tiếng Anh</div>
                         <div class="text-[11px] text-sky-700 mt-0.5">30 câu / 20 phút</div>
                     </div>
                 </div>
             </div>
 
-            <hr class="border-emerald-100">
-
-            <!-- CHALLENGE STAGES SECTION (MATCHING SCREENSHOT 1, 2, 3) -->
-            <div class="space-y-6" id="challengeStagesSection">
-                <!-- Stages & Rounds Grid generated via JS -->
-            </div>
-
         </main>
+
+        <!-- SECTION 3: HỆ THỐNG 18 THỬ THÁCH (MATCHING IMAGE 3 EXACTLY) -->
+        <section class="space-y-4">
+            <h2 class="text-sm font-black text-red-900 flex items-center space-x-1">
+                <span>📌</span>
+                <span>Hệ Thống 18 Thử Thách</span>
+            </h2>
+
+            <div class="space-y-5" id="stagesContainer">
+                <!-- Stages & Rounds generated via JS -->
+            </div>
+        </section>
+
     </div>
 
     <!-- MODAL 1: VIP STORE & ACTIVATION MODAL -->
@@ -250,7 +318,7 @@
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
                 <div class="bg-sky-50 border border-sky-200 rounded-xl p-3 text-sky-900">
-                    <div class="font-extrabold text-sky-950 mb-1">📞 Liên hệ Mã VIP (Junvu):</div>
+                    <div class="font-extrabold text-sky-950 mb-1">📞 Đăng Ký Mã VIP (Junvu):</div>
                     <div>• <b>Email:</b> junvu1707@gmail.com</div>
                     <div>• <b>Zalo / Hotline:</b> 0972.17.07.86 (Junvu)</div>
                 </div>
@@ -378,14 +446,14 @@
         let freeRounds = 3;
         let freeDurationMins = 30;
         let isVip = false;
-        let studentName = "Bé Hạt Tiêu";
+        let studentName = "bé hạt tiêu";
         let historyData = [];
 
         const STAGES = [
-            { id: 1, name: "Mèo con chăm học", range: [1, 6], desc: "70% Cơ bản SGK + 30% Nâng cao nhẹ", icon: "🐱" },
-            { id: 2, name: "Khám phá thế giới", range: [7, 12], desc: "70% Cơ bản SGK + 30% Nâng cao", icon: "🌍" },
-            { id: 3, name: "Bay tới ngân hà", range: [13, 15], desc: "50% Cơ bản + 50% Nâng cao tư duy logic", icon: "🚀" },
-            { id: 4, name: "Chinh phục đỉnh cao", range: [16, 18], desc: "30% Cơ bản + 70% Nâng cao tư duy chuyên sâu", icon: "🏆" }
+            { id: 1, name: "Mèo con chăm học", range: [1, 6] },
+            { id: 2, name: "Khám phá thế giới", range: [7, 12] },
+            { id: 3, name: "Bay tới ngân hà", range: [13, 15] },
+            { id: 4, name: "Chinh phục đỉnh cao", range: [16, 18] }
         ];
 
         document.addEventListener("DOMContentLoaded", () => {
@@ -395,12 +463,13 @@
         });
 
         function renderGradePills() {
-            const container = document.getElementById('gradePillsContainer');
-            container.innerHTML = '';
+            const cap1 = document.getElementById('cap1Grades');
+            const cap2 = document.getElementById('cap2Grades');
+            cap1.innerHTML = ''; cap2.innerHTML = '';
 
             for (let g = 1; g <= 9; g++) {
                 const btn = document.createElement('button');
-                btn.className = `py-2 px-3 rounded-xl font-black text-xs transition ${g === currentGrade ? 'grade-btn-active' : 'grade-btn-inactive hover:bg-amber-200'}`;
+                btn.className = g === currentGrade ? 'grade-pill-active' : 'grade-pill-inactive';
                 btn.innerText = `Lớp ${g}`;
                 btn.onclick = () => {
                     currentGrade = g;
@@ -408,12 +477,12 @@
                     renderStagesSection();
                     updateUI();
                 };
-                container.appendChild(btn);
+                if (g <= 5) cap1.appendChild(btn); else cap2.appendChild(btn);
             }
         }
 
         function renderStagesSection() {
-            const container = document.getElementById('challengeStagesSection');
+            const container = document.getElementById('stagesContainer');
             container.innerHTML = '';
 
             STAGES.forEach(stg => {
@@ -424,34 +493,31 @@
                 for (let r = stg.range[0]; r <= stg.range[1]; r++) {
                     const isUnlocked = isVip || r <= freeRounds;
                     cardsHtml += `
-                        <div class="stage-card-box p-4 text-center flex flex-col justify-between items-center space-y-3">
-                            <span class="${isUnlocked ? 'pill-free' : 'pill-locked'}">
-                                ${isUnlocked ? 'Miễn Phí ✓' : 'Khóa 🔒'}
+                        <div class="${isUnlocked ? 'card-unlocked' : 'card-locked'} space-y-2">
+                            <span class="${isUnlocked ? 'top-badge-unlocked' : 'top-badge-locked'}">
+                                ${isUnlocked ? 'Đã Mở ✓' : 'Khóa 🔒'}
                             </span>
 
-                            <div class="w-14 h-14 rounded-full border-2 border-amber-300 bg-amber-50 flex items-center justify-center text-3xl shadow-sm">
+                            <div class="w-12 h-12 mx-auto rounded-full border border-amber-300 bg-amber-50 flex items-center justify-center text-2xl shadow-sm mt-1">
                                 🐱
                             </div>
 
                             <div>
-                                <h4 class="font-extrabold text-amber-950 text-sm">Thử thách ${r}</h4>
-                                <p class="text-[11px] text-slate-500 mt-0.5">Ôn Tập • Minigame</p>
+                                <h4 class="font-extrabold text-slate-900 text-xs">Thử thách ${r}</h4>
                             </div>
 
-                            <button onclick="startExam(${r})" class="w-full py-2 ${isUnlocked ? 'btn-kham-pha' : 'btn-mo-khoa'} text-xs">
-                                ${isUnlocked ? 'Khám Phá >' : 'Mở Khóa >'}
+                            <button onclick="startExam(${r})" class="${isUnlocked ? 'btn-kham-pha-orange' : 'btn-mo-khoa-brown'}">
+                                ${isUnlocked ? 'Khám Phá' : 'Mở Khóa >'}
                             </button>
                         </div>
                     `;
                 }
 
                 stageBox.innerHTML = `
-                    <div class="flex items-center space-x-2">
-                        <div class="w-2.5 h-6 bg-emerald-600 rounded-full"></div>
-                        <h3 class="font-black text-amber-950 text-sm sm:text-base">📌 Chặng ${stg.id}: ${stg.name} (Chặng ${stg.range[0]} - ${stg.range[1]})</h3>
-                        <span class="text-xs text-slate-500 font-medium">(${stg.desc})</span>
+                    <div class="stage-title-pill">
+                        ${stg.id}. ${stg.name}
                     </div>
-                    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3.5">${cardsHtml}</div>
+                    <div class="grid grid-cols-3 sm:grid-cols-3 md:grid-cols-3 gap-3">${cardsHtml}</div>
                 `;
                 container.appendChild(stageBox);
             });
@@ -461,21 +527,22 @@
             document.getElementById('headerStudentName').innerText = studentName;
             document.getElementById('headerGradeTag').innerText = `Lớp ${currentGrade}`;
             document.getElementById('selectedGradeText').innerText = `Lớp ${currentGrade}`;
+            document.getElementById('optGradeLabel').innerText = `Lớp ${currentGrade}`;
 
             const isAdmin = studentName.toLowerCase() === 'junvu';
             if (isAdmin) {
                 document.getElementById('adminHeaderBtn').classList.remove('hidden');
-                document.getElementById('headerVipTag').className = 'badge-admin text-[11px] font-bold px-2 py-0.5 rounded-md';
+                document.getElementById('headerVipTag').className = 'pill-gold text-[10px] px-2 py-0.5 rounded-md';
                 document.getElementById('headerVipTag').innerText = 'Admin VIP ⚡';
             } else if (isVip) {
-                document.getElementById('headerVipTag').className = 'badge-vip text-[11px] font-bold px-2 py-0.5 rounded-md';
+                document.getElementById('headerVipTag').className = 'pill-green text-[10px] px-2 py-0.5 rounded-md';
                 document.getElementById('headerVipTag').innerText = 'SIÊU VIP 👑';
             }
         }
 
         function selectExamOption(opt) {
-            document.getElementById('optBoxKethop').className = opt === 'kethop' ? 'p-3.5 rounded-2xl border-2 border-red-500 bg-gradient-to-r from-red-500 to-orange-500 text-white cursor-pointer shadow-sm text-center' : 'p-3.5 rounded-2xl border-2 border-slate-200 bg-slate-50 text-slate-800 cursor-pointer shadow-sm text-center';
-            document.getElementById('optBoxTa').className = opt === 'ta' ? 'p-3.5 rounded-2xl border-2 border-red-500 bg-gradient-to-r from-red-500 to-orange-500 text-white cursor-pointer shadow-sm text-center' : 'p-3.5 rounded-2xl border-2 border-slate-200 bg-slate-50 text-slate-800 cursor-pointer shadow-sm text-center';
+            document.getElementById('optBoxKethop').className = opt === 'kethop' ? 'opt-card-active' : 'opt-card-inactive';
+            document.getElementById('optBoxTa').className = opt === 'ta' ? 'opt-card-active' : 'opt-card-inactive';
         }
 
         function openVipModal() { document.getElementById('vipModal').classList.remove('hidden'); }
