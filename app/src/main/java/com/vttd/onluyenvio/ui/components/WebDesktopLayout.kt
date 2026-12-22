@@ -40,15 +40,7 @@ fun WebDesktopLayout(
     BoxWithConstraints(
         modifier = Modifier
             .fillMaxSize()
-            .background(
-                Brush.verticalGradient(
-                    colors = listOf(
-                        Color(0xFF0F172A), // Dark Slate Web Canvas
-                        Color(0xFF1E293B),
-                        Color(0xFF334155)
-                    )
-                )
-            )
+            .background(Color(0xFFEAF5EC)) // Soft Mint/Green Canvas matching Screenshots 1 & 2
     ) {
         val isWideScreen = maxWidth >= 768.dp
 
@@ -56,12 +48,12 @@ fun WebDesktopLayout(
             modifier = Modifier.fillMaxSize(),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            // DESKTOP WEB NAVIGATION TOP HEADER BAR
+            // DESKTOP WEB NAVIGATION TOP HEADER BAR (SOLID GREEN MATCHING SCREENSHOTS)
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .background(Color(0xFF1E293B))
-                    .border(1.dp, Color(0xFF334155))
+                    .background(Color(0xFF2D9A53))
+                    .border(1.dp, Color(0xFF238043))
                     .padding(horizontal = 16.dp, vertical = 10.dp)
             ) {
                 Row(
@@ -254,8 +246,8 @@ private fun WebNavTab(
     isSelected: Boolean,
     onClick: () -> Unit
 ) {
-    val bgColor = if (isSelected) Color(0xFF0284C7) else Color(0xFF334155)
-    val textColor = if (isSelected) Color.White else Color(0xFFCBD5E1)
+    val bgColor = if (isSelected) Color(0xFFF59E0B) else Color(0xFF1E7E34)
+    val textColor = if (isSelected) Color(0xFF78350F) else Color.White
 
     Box(
         modifier = Modifier
