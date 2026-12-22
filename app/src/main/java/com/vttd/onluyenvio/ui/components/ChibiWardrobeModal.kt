@@ -155,17 +155,13 @@ fun ChibiWardrobeModal(
 
                         Button(
                             onClick = {
-                                AdManager.triggerRewardedAction(context, userProfile) {
-                                    onWatchAdForStars()
-                                }
+                                onWatchAdForStars()
                             },
                             colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF10B981)),
                             contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp),
                             shape = RoundedCornerShape(12.dp)
                         ) {
-                            Icon(Icons.Default.Movie, contentDescription = null, modifier = Modifier.size(14.dp))
-                            Spacer(modifier = Modifier.width(4.dp))
-                            Text("+30 ⭐ (Xem Ad Nhận Sao)", fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                            Text("⭐ +30 (Nhận Sao Miễn Phí)", fontSize = 11.sp, fontWeight = FontWeight.Bold)
                         }
                     }
                 }
@@ -369,23 +365,17 @@ fun ChibiWardrobeModal(
                                         )
                                     }
 
-                                    // Option 3: Dùng thử 1 lần bằng Xem Video 🎬
+                                    // Option 3: Dùng thử 1 lần Miễn phí ✨
                                     Button(
                                         onClick = {
-                                            AdManager.triggerRewardedAction(context, userProfile) {
-                                                previewAvatarId = item.id
-                                                onSelectAvatar(item.id)
-                                            }
+                                            previewAvatarId = item.id
+                                            onSelectAvatar(item.id)
                                         },
                                         colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF0284C7)),
                                         contentPadding = PaddingValues(horizontal = 8.dp, vertical = 2.dp),
                                         shape = RoundedCornerShape(8.dp)
                                     ) {
-                                        Row(verticalAlignment = Alignment.CenterVertically) {
-                                            Icon(Icons.Default.Movie, contentDescription = null, modifier = Modifier.size(10.dp), tint = Color.White)
-                                            Spacer(modifier = Modifier.width(3.dp))
-                                            Text("Thử 1 lần (Xem 🎬)", fontSize = 9.5.sp, fontWeight = FontWeight.Bold, color = Color.White)
-                                        }
+                                        Text("Thử 1 lần (Miễn Phí)", fontSize = 9.5.sp, fontWeight = FontWeight.Bold, color = Color.White)
                                     }
                                 }
                             }

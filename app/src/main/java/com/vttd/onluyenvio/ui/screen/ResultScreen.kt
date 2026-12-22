@@ -586,12 +586,10 @@ fun ResultScreen(
 
                             Spacer(modifier = Modifier.height(4.dp))
 
-                            // Green Button: Xem 1 Video Miễn Phí
+                            // Green Button: Mở Đáp Án Miễn Phí
                             Button(
                                 onClick = {
-                                    com.vttd.onluyenvio.util.AdManager.triggerRewardedAction(userProfile) {
-                                        isAdUnlocked = true
-                                    }
+                                    isAdUnlocked = true
                                 },
                                 shape = RoundedCornerShape(14.dp),
                                 colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF059669)),
@@ -600,10 +598,10 @@ fun ResultScreen(
                                     .height(46.dp)
                             ) {
                                 Row(verticalAlignment = Alignment.CenterVertically) {
-                                    Text("🎬", fontSize = 16.sp)
+                                    Text("🔓", fontSize = 16.sp)
                                     Spacer(modifier = Modifier.width(6.dp))
                                     Text(
-                                        text = "Xem 1 Video Miễn Phí",
+                                        text = "Mở Đáp Án Chi Tiết (Miễn Phí)",
                                         fontSize = 14.sp,
                                         fontWeight = FontWeight.ExtraBold,
                                         color = Color.White

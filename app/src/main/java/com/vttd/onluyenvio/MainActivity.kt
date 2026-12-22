@@ -61,18 +61,19 @@ class MainActivity : ComponentActivity() {
             MyApplicationTheme {
                 val viewModel: ExamViewModel = viewModel()
                 val userProfile by viewModel.userProfile.collectAsState()
+                var currentRoute by remember { mutableStateOf(ScreenRoute.SPLASH) }
 
-                Scaffold(
-                    modifier = Modifier.fillMaxSize(),
-                    bottomBar = {
-                        BottomAdBanner(
-                            userProfile = userProfile
-                        )
-                    }
-                ) { innerPadding ->
-                    Box(modifier = Modifier.padding(innerPadding)) {
-                        AppNavigation(viewModel = viewModel)
-                    }
+                com.vttd.onluyenvio.ui.components.WebDesktopLayout(
+                    currentRoute = currentRoute,
+                    userProfile = userProfile,
+                    onNavigate = { route -> currentRoute = route },
+                    onToggleSound = { viewModel.preferencesRepo.toggleSound() }
+                ) {
+                    AppNavigation(
+                        viewModel = viewModel,
+                        currentRoute = currentRoute,
+                        onRouteChange = { route -> currentRoute = route }
+                    )
                 }
             }
         }
@@ -82,9 +83,10 @@ class MainActivity : ComponentActivity() {
 @Composable
 fun AppNavigation(
     modifier: Modifier = Modifier,
-    viewModel: ExamViewModel
+    viewModel: ExamViewModel,
+    currentRoute: ScreenRoute,
+    onRouteChange: (ScreenRoute) -> Unit
 ) {
-    var currentRoute by remember { mutableStateOf(ScreenRoute.SPLASH) }
     val userProfile by viewModel.userProfile.collectAsState()
     val examState by viewModel.examState.collectAsState()
     val syncMessage by viewModel.syncMessage.collectAsState()
@@ -101,15 +103,15 @@ fun AppNavigation(
     // Automatically transition to RESULT when exam finishes
     LaunchedEffect(examState) {
         if (examState is ExamState.Finished) {
-            currentRoute = ScreenRoute.RESULT
+            onRouteChange(ScreenRoute.RESULT)
         } else if (examState is ExamState.Active && currentRoute != ScreenRoute.EXAM && currentRoute != ScreenRoute.SPLASH) {
-            currentRoute = ScreenRoute.EXAM
+            onRouteChange(ScreenRoute.EXAM)
         }
     }
 
     when (currentRoute) {
         ScreenRoute.SPLASH -> SplashScreen(
-            onSplashFinished = { currentRoute = ScreenRoute.HOME }
+            onSplashFinished = { onRouteChange(ScreenRoute.HOME) }
         )
 
         ScreenRoute.HOME -> HomeScreen(
@@ -117,9 +119,9 @@ fun AppNavigation(
             onGradeSelected = { grade -> viewModel.selectGrade(grade) },
             onStartExamClick = { grade, subjects, round ->
                 viewModel.startExam(grade, subjects, round, 30)
-                currentRoute = ScreenRoute.EXAM
+                onRouteChange(ScreenRoute.EXAM)
             },
-            onVipStoreClick = { currentRoute = ScreenRoute.VIP_STORE },
+            onVipStoreClick = { onRouteChange(ScreenRoute.VIP_STORE) },
             onSelectAvatar = { avatarId -> viewModel.preferencesRepo.selectAvatar(avatarId) },
             onEquipHair = { id -> viewModel.preferencesRepo.equipHair(id) },
             onEquipClothes = { id -> viewModel.preferencesRepo.equipClothes(id) },
@@ -131,16 +133,16 @@ fun AppNavigation(
 
         ScreenRoute.SUBJECT_SELECTION -> SubjectSelectionScreen(
             userProfile = userProfile,
-            onBackClick = { currentRoute = ScreenRoute.HOME },
+            onBackClick = { onRouteChange(ScreenRoute.HOME) },
             onStartExam = { grade, subjects, round, count ->
                 viewModel.startExam(grade, subjects, round, count)
-                currentRoute = ScreenRoute.EXAM
+                onRouteChange(ScreenRoute.EXAM)
             }
         )
 
         ScreenRoute.CHALLENGE_MAP -> ChallengeMapScreen(
             userProfile = userProfile,
-            onBackClick = { currentRoute = ScreenRoute.HOME },
+            onBackClick = { onRouteChange(ScreenRoute.HOME) },
             onSelectRound = { round ->
                 viewModel.startExam(
                     grade = userProfile.selectedGrade,
@@ -148,7 +150,7 @@ fun AppNavigation(
                     round = round,
                     questionCount = 30
                 )
-                currentRoute = ScreenRoute.EXAM
+                onRouteChange(ScreenRoute.EXAM)
             }
         )
 
@@ -162,21 +164,21 @@ fun AppNavigation(
                     onJumpToQuestion = { idx -> viewModel.jumpToQuestion(idx) },
                     onSubmitExamClick = {
                         viewModel.submitExam()
-                        currentRoute = ScreenRoute.RESULT
+                        onRouteChange(ScreenRoute.RESULT)
                     },
                     onExitClick = {
                         viewModel.resetToIdle()
-                        currentRoute = ScreenRoute.HOME
+                        onRouteChange(ScreenRoute.HOME)
                     }
                 )
                 is ExamState.Finished -> {
                     LaunchedEffect(Unit) {
-                        currentRoute = ScreenRoute.RESULT
+                        onRouteChange(ScreenRoute.RESULT)
                     }
                 }
                 else -> {
                     LaunchedEffect(Unit) {
-                        currentRoute = ScreenRoute.HOME
+                        onRouteChange(ScreenRoute.HOME)
                     }
                 }
             }
@@ -190,15 +192,15 @@ fun AppNavigation(
                     userProfile = userProfile,
                     onRetryClick = {
                         viewModel.retryExam()
-                        currentRoute = ScreenRoute.EXAM
+                        onRouteChange(ScreenRoute.EXAM)
                     },
                     onHomeClick = {
                         viewModel.resetToIdle()
-                        currentRoute = ScreenRoute.HOME
+                        onRouteChange(ScreenRoute.HOME)
                     },
                     onSelectOtherExamClick = {
                         viewModel.resetToIdle()
-                        currentRoute = ScreenRoute.HOME
+                        onRouteChange(ScreenRoute.HOME)
                     },
                     onWatchAdRewardClick = {
                         viewModel.preferencesRepo.addRewards(30, 30)
@@ -210,18 +212,18 @@ fun AppNavigation(
                     onBuyAvatarWithStars = { avatarId, stars -> viewModel.preferencesRepo.unlockAvatarWithStars(avatarId, stars) }
                 )
             } else {
-                currentRoute = ScreenRoute.HOME
+                onRouteChange(ScreenRoute.HOME)
             }
         }
 
         ScreenRoute.VIP_STORE -> VipStoreScreen(
             userProfile = userProfile,
-            onBackClick = { currentRoute = ScreenRoute.HOME },
+            onBackClick = { onRouteChange(ScreenRoute.HOME) },
             onBuyVipPackage = { tier -> viewModel.buyVipPackage(tier) }
         )
 
         ScreenRoute.SYNC -> SyncScreen(
-            onBackClick = { currentRoute = ScreenRoute.HOME }
+            onBackClick = { onRouteChange(ScreenRoute.HOME) }
         )
     }
 }

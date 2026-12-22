@@ -1,0 +1,62 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="128dp"
+    android:height="128dp"
+    android:viewportWidth="128"
+    android:viewportHeight="128">
+
+    <!-- Circle Background -->
+    <path
+        android:fillColor="#F59E0B"
+        android:pathData="M64,64m-60,0a60,60 0 1,0 120,0a60,60 0 1,0 -120,0"/>
+
+    <!-- Inner Circle -->
+    <path
+        android:fillColor="#FEF08A"
+        android:pathData="M64,64m-52,0a52,52 0 1,0 104,0a52,52 0 1,0 -104,0"/>
+
+    <!-- Cute Cat Ears -->
+    <path
+        android:fillColor="#EA580C"
+        android:pathData="M34,44 L22,18 L48,32 Z"/>
+    <path
+        android:fillColor="#EA580C"
+        android:pathData="M94,44 L106,18 L80,32 Z"/>
+
+    <!-- Cat Head -->
+    <path
+        android:fillColor="#F97316"
+        android:pathData="M64,96 C40,96 28,78 28,58 C28,38 44,28 64,28 C84,28 100,38 100,58 C100,78 88,96 64,96 Z"/>
+
+    <!-- Cat Eyes -->
+    <path
+        android:fillColor="#1E293B"
+        android:pathData="M48,56m-6,0a6,6 0 1,0 12,0a6,6 0 1,0 -12,0"/>
+    <path
+        android:fillColor="#1E293B"
+        android:pathData="M80,56m-6,0a6,6 0 1,0 12,0a6,6 0 1,0 -12,0"/>
+
+    <!-- Eye Highlights -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M46,54m-2,0a2,2 0 1,0 4,0a2,2 0 1,0 -4,0"/>
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M78,54m-2,0a2,2 0 1,0 4,0a2,2 0 1,0 -4,0"/>
+
+    <!-- Nose & Mouth -->
+    <path
+        android:fillColor="#EF4444"
+        android:pathData="M64,64 L60,60 L68,60 Z"/>
+    <path
+        android:strokeColor="#7C2D12"
+        android:strokeWidth="2.5"
+        android:strokeLineCap="round"
+        android:pathData="M64,64 Q58,72 52,68 M64,64 Q70,72 76,68"/>
+
+    <!-- Whiskers -->
+    <path
+        android:strokeColor="#7C2D12"
+        android:strokeWidth="2"
+        android:strokeLineCap="round"
+        android:pathData="M24,56 L40,58 M22,64 L38,64 M88,58 L104,56 M90,64 L106,64"/>
+</vector>

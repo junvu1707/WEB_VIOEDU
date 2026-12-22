@@ -701,14 +701,12 @@ fun HomeScreen(
 
                         Spacer(modifier = Modifier.height(20.dp))
 
-                        // Green Button: Xem Video
+                        // Green Button: Mở Ngay Miễn Phí
                         Button(
                             onClick = {
                                 val targetRound = roundNum
                                 showAdDialogForRound = null
-                                com.vttd.onluyenvio.util.AdManager.triggerRewardedAction(userProfile) {
-                                    onStartExamClick(selectedGrade, listOf(selectedOptionId), targetRound)
-                                }
+                                onStartExamClick(selectedGrade, listOf(selectedOptionId), targetRound)
                             },
                             modifier = Modifier
                                 .fillMaxWidth()
@@ -717,10 +715,10 @@ fun HomeScreen(
                             colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF10B981))
                         ) {
                             Row(verticalAlignment = Alignment.CenterVertically) {
-                                Text("🎬", fontSize = 16.sp)
+                                Text("⚡", fontSize = 16.sp)
                                 Spacer(modifier = Modifier.width(6.dp))
                                 Text(
-                                    text = "Xem Video (Nhận 1 Lượt Thi)",
+                                    text = "Mở Lượt Thi Ngay (Miễn Phí)",
                                     fontSize = 14.sp,
                                     fontWeight = FontWeight.Bold,
                                     color = Color.White
