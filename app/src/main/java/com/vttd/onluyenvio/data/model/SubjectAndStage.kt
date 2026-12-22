@@ -156,6 +156,9 @@ data class ChibiAvatarItem(
     val emojiIcon: String = "👧",
     val assetFileName: String = ""
 ) {
+    val githubImageUrl: String
+        get() = if (assetFileName.isNotBlank()) "https://raw.githubusercontent.com/junvu1707/chibi/main/$assetFileName" else ""
+
     companion object {
         val SAMPLE_AVATARS = listOf(
             // --- BÉ GÁI (FEMALE) ---

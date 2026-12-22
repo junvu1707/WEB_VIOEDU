@@ -4,28 +4,39 @@
     android:viewportWidth="128"
     android:viewportHeight="128">
 
-    <!-- Circle Background -->
+    <!-- Outer Yellow Circle Border -->
     <path
-        android:fillColor="#F59E0B"
+        android:fillColor="#FDE047"
         android:pathData="M64,64m-60,0a60,60 0 1,0 120,0a60,60 0 1,0 -120,0"/>
 
-    <!-- Inner Circle -->
+    <!-- Inner Circle Canvas -->
     <path
-        android:fillColor="#FEF08A"
+        android:fillColor="#FFFFFF"
         android:pathData="M64,64m-52,0a52,52 0 1,0 104,0a52,52 0 1,0 -104,0"/>
 
-    <!-- Cute Cat Ears -->
+    <!-- Yellow Ring -->
     <path
-        android:fillColor="#EA580C"
-        android:pathData="M34,44 L22,18 L48,32 Z"/>
-    <path
-        android:fillColor="#EA580C"
-        android:pathData="M94,44 L106,18 L80,32 Z"/>
+        android:strokeColor="#F59E0B"
+        android:strokeWidth="3"
+        android:pathData="M64,64m-48,0a48,48 0 1,0 96,0a48,48 0 1,0 -96,0"/>
 
-    <!-- Cat Head -->
+    <!-- Cute Blue Cat Ears -->
     <path
         android:fillColor="#F97316"
+        android:pathData="M34,44 L22,18 L48,32 Z"/>
+    <path
+        android:fillColor="#F97316"
+        android:pathData="M94,44 L106,18 L80,32 Z"/>
+
+    <!-- Blue Cat Head -->
+    <path
+        android:fillColor="#0284C7"
         android:pathData="M64,96 C40,96 28,78 28,58 C28,38 44,28 64,28 C84,28 100,38 100,58 C100,78 88,96 64,96 Z"/>
+
+    <!-- Yellow Belly/Chest -->
+    <path
+        android:fillColor="#FEF08A"
+        android:pathData="M64,96 C48,96 42,80 42,66 C42,52 52,48 64,48 C76,48 86,52 86,66 C86,80 80,96 64,96 Z"/>
 
     <!-- Cat Eyes -->
     <path
@@ -43,20 +54,36 @@
         android:fillColor="#FFFFFF"
         android:pathData="M78,54m-2,0a2,2 0 1,0 4,0a2,2 0 1,0 -4,0"/>
 
+    <!-- Graduation Cap (Mũ tốt nghiệp) -->
+    <path
+        android:fillColor="#1E3A8A"
+        android:pathData="M64,16 L108,30 L64,44 L20,30 Z"/>
+    <path
+        android:fillColor="#152C5B"
+        android:pathData="M54,38 L74,38 L74,48 L54,48 Z"/>
+    <!-- Yellow Tassel -->
+    <path
+        android:strokeColor="#F59E0B"
+        android:strokeWidth="2.5"
+        android:pathData="M98,33 L104,50"/>
+    <path
+        android:fillColor="#F59E0B"
+        android:pathData="M104,50m-3,0a3,3 0 1,0 6,0a3,3 0 1,0 -6,0"/>
+
     <!-- Nose & Mouth -->
     <path
         android:fillColor="#EF4444"
         android:pathData="M64,64 L60,60 L68,60 Z"/>
     <path
         android:strokeColor="#7C2D12"
-        android:strokeWidth="2.5"
+        android:strokeWidth="2"
         android:strokeLineCap="round"
         android:pathData="M64,64 Q58,72 52,68 M64,64 Q70,72 76,68"/>
 
     <!-- Whiskers -->
     <path
         android:strokeColor="#7C2D12"
-        android:strokeWidth="2"
+        android:strokeWidth="1.5"
         android:strokeLineCap="round"
         android:pathData="M24,56 L40,58 M22,64 L38,64 M88,58 L104,56 M90,64 L106,64"/>
 </vector>
