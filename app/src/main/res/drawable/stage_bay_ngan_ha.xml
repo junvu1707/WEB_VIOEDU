@@ -1,12 +1,43 @@
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
-    android:width="96dp"
-    android:height="96dp"
-    android:viewportWidth="96"
-    android:viewportHeight="96">
+    android:width="128dp"
+    android:height="128dp"
+    android:viewportWidth="128"
+    android:viewportHeight="128">
+
+    <!-- Chặng 3: Bay tới ngân hà (Spiral Galaxy) -->
+    <!-- Deep Space Background -->
     <path
-        android:fillColor="#F3E8FF"
-        android:pathData="M48,48m-44,0a44,44 0 1,0 88,0a44,44 0 1,0 -88,0"/>
+        android:fillColor="#090D16"
+        android:pathData="M64,64m-60,0a60,60 0 1,0 120,0a60,60 0 1,0 -120,0"/>
+
+    <!-- Galaxy Outer Arm 1 -->
     <path
-        android:fillColor="#7C3AED"
-        android:pathData="M48,20 L58,40 L80,48 L58,56 L48,76 L38,56 L16,48 L38,40 Z"/>
+        android:fillColor="#1E1B4B"
+        android:pathData="M64,64 C20,90 10,40 40,20 C70,0 110,30 90,64 C70,98 20,108 10,64 Z"/>
+
+    <!-- Galaxy Inner Arm 2 -->
+    <path
+        android:fillColor="#312E81"
+        android:pathData="M64,64 C30,80 20,48 44,32 C68,16 100,38 84,64 Z"/>
+
+    <!-- Galaxy Spiral Core Glow -->
+    <path
+        android:fillColor="#818CF8"
+        android:pathData="M64,64 C45,74 38,54 52,44 C66,34 84,48 76,64 Z"/>
+
+    <!-- Bright Yellow Center Core -->
+    <path
+        android:fillColor="#FEF08A"
+        android:pathData="M64,64m-12,0a12,12 0 1,0 24,0a12,12 0 1,0 -24,0"/>
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M64,64m-6,0a6,6 0 1,0 12,0a6,6 0 1,0 -12,0"/>
+
+    <!-- Shining Stars -->
+    <path
+        android:fillColor="#FDE047"
+        android:pathData="M95,30 L98,24 L101,30 L107,33 L101,36 L98,42 L95,36 L89,33 Z"/>
+    <path
+        android:fillColor="#FDE047"
+        android:pathData="M25,85 L27,81 L29,85 L33,87 L29,89 L27,93 L25,89 L21,87 Z"/>
 </vector>

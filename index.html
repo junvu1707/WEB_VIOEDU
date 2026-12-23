@@ -483,10 +483,10 @@
         ];
 
         const STAGES = [
-            { id: 1, name: "Mèo con chăm học", range: [1, 6] },
-            { id: 2, name: "Khám phá thế giới", range: [7, 12] },
-            { id: 3, name: "Bay tới ngân hà", range: [13, 15] },
-            { id: 4, name: "Chinh phục đỉnh cao", range: [16, 18] }
+            { id: 1, name: "Mèo con chăm học", range: [1, 6], icon: "🐱" },
+            { id: 2, name: "Khám phá thế giới", range: [7, 12], icon: "👨‍🚀" },
+            { id: 3, name: "Bay tới ngân hà", range: [13, 15], icon: "🌌" },
+            { id: 4, name: "Chinh phục đỉnh cao", range: [16, 18], icon: "🚩" }
         ];
 
         document.addEventListener("DOMContentLoaded", () => {
@@ -532,7 +532,7 @@
                             </span>
 
                             <div class="w-12 h-12 mx-auto rounded-full border border-amber-300 bg-amber-50 flex items-center justify-center text-2xl shadow-sm mt-1 overflow-hidden">
-                                <img src="${currentAvatarSrc}" alt="Avatar" class="w-full h-full object-cover" onError="this.onerror=null; this.parentElement.innerText='🐱';">
+                                <span>${stg.icon}</span>
                             </div>
 
                             <div>
