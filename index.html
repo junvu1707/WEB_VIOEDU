@@ -208,7 +208,7 @@
                 <!-- LEFT SIDE: CHIBI AVATAR & NAME & TAGS -->
                 <div class="flex items-center space-x-3 cursor-pointer" onclick="openWardrobeModal()">
                     <div class="avatar-frame">
-                        <img id="avatarImageDisplay" src="https://raw.githubusercontent.com/junvu1707/chibi/main/chibi_f8.webp" alt="Chibi Avatar" class="w-full h-full object-contain p-0.5" onError="this.onerror=null; this.src='assets/app_logo.svg';">
+                        <img id="avatarImageDisplay" src="assets/chibi/chibi_f8.webp" alt="Chibi Avatar" class="w-full h-full object-contain p-0.5" onError="this.onerror=null; this.src='https://raw.githubusercontent.com/junvu1707/chibi/main/chibi_f8.webp';">
                     </div>
                     <div>
                         <div class="flex items-center space-x-1.5">
@@ -631,13 +631,15 @@
             container.innerHTML = '';
 
             const currentActive = CHIBI_LIST.find(c => c.id === activeAvatarId) || CHIBI_LIST[0];
+            const currentImgUrl = `assets/chibi/${currentActive.file}`;
             document.getElementById('activeChibiPreviewName').innerText = currentActive.name;
-            document.getElementById('activeChibiPreviewImg').src = `https://raw.githubusercontent.com/junvu1707/chibi/main/${currentActive.file}`;
+            document.getElementById('activeChibiPreviewImg').src = currentImgUrl;
 
             CHIBI_LIST.forEach((item, index) => {
                 const isItemUnlocked = isVip || item.free || index < 5 || item.price === 0;
                 const isCurrentlySelected = activeAvatarId === item.id;
-                const githubUrl = `https://raw.githubusercontent.com/junvu1707/chibi/main/${item.file}`;
+                const localUrl = `assets/chibi/${item.file}`;
+                const rawGithubUrl = `https://raw.githubusercontent.com/junvu1707/chibi/main/${item.file}`;
 
                 const div = document.createElement('div');
                 div.className = `p-3 rounded-2xl border-2 bg-white flex items-center justify-between shadow-sm ${isCurrentlySelected ? 'border-red-500 bg-red-50' : 'border-amber-200'}`;
@@ -646,15 +648,15 @@
                 if (isCurrentlySelected) {
                     btnHtml = `<button class="bg-gradient-to-r from-red-600 to-red-500 text-white font-extrabold px-3 py-1.5 rounded-xl text-[11px] shadow-sm">Đang chọn ✓</button>`;
                 } else if (isItemUnlocked) {
-                    btnHtml = `<button onclick="equipChibi('${item.id}', '${item.name}', '${githubUrl}', true, 0)" class="bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold px-3 py-1.5 rounded-xl text-[11px] shadow-sm">Chọn dùng</button>`;
+                    btnHtml = `<button onclick="equipChibi('${item.id}', '${item.name}', '${localUrl}', true, 0)" class="bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold px-3 py-1.5 rounded-xl text-[11px] shadow-sm">Chọn dùng</button>`;
                 } else {
-                    btnHtml = `<button onclick="equipChibi('${item.id}', '${item.name}', '${githubUrl}', false, ${item.price})" class="bg-amber-500 hover:bg-amber-400 text-white font-extrabold px-3 py-1.5 rounded-xl text-[11px] shadow-sm">Mở khóa</button>`;
+                    btnHtml = `<button onclick="equipChibi('${item.id}', '${item.name}', '${localUrl}', false, ${item.price})" class="bg-amber-500 hover:bg-amber-400 text-white font-extrabold px-3 py-1.5 rounded-xl text-[11px] shadow-sm">Mở khóa</button>`;
                 }
 
                 div.innerHTML = `
                     <div class="flex items-center space-x-2.5">
                         <div class="w-12 h-12 rounded-full border-2 border-amber-400 bg-amber-50 flex items-center justify-center overflow-hidden flex-shrink-0 shadow-sm">
-                            <img src="${githubUrl}" alt="${item.name}" class="w-full h-full object-contain p-0.5" onError="this.onerror=null; this.src='assets/app_logo.svg';">
+                            <img src="${localUrl}" alt="${item.name}" class="w-full h-full object-contain p-0.5" onError="this.onerror=null; this.src='${rawGithubUrl}';">
                         </div>
                         <div>
                             <div class="font-black text-amber-950 text-xs">${item.name}</div>

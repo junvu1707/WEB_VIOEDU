@@ -208,7 +208,7 @@
                 <!-- LEFT SIDE: CHIBI AVATAR & NAME & TAGS -->
                 <div class="flex items-center space-x-3 cursor-pointer" onclick="openWardrobeModal()">
                     <div class="avatar-frame">
-                        <img id="avatarImageDisplay" src="https://raw.githubusercontent.com/junvu1707/chibi/main/chibi_f8.webp" alt="Chibi Avatar" class="w-full h-full object-contain p-0.5" onError="this.onerror=null; this.src='assets/app_logo.svg';">
+                        <img id="avatarImageDisplay" src="assets/chibi/chibi_f8.webp" alt="Chibi Avatar" class="w-full h-full object-contain p-0.5" onError="this.onerror=null; this.src='https://raw.githubusercontent.com/junvu1707/chibi/main/chibi_f8.webp';">
                     </div>
                     <div>
                         <div class="flex items-center space-x-1.5">
@@ -425,7 +425,7 @@
             <!-- SELECTED CHIBI ACTIVE CARD (MATCHING IMAGE 2) -->
             <div class="bg-amber-200 border-2 border-amber-400 rounded-2xl p-3 flex items-center space-x-3 shadow-sm">
                 <div class="w-16 h-16 rounded-full border-2 border-amber-500 bg-white flex items-center justify-center overflow-hidden flex-shrink-0 shadow">
-                    <img id="activeChibiPreviewImg" src="https://raw.githubusercontent.com/junvu1707/chibi/main/chibi_f8.webp" alt="Chibi Preview" class="w-full h-full object-contain p-0.5">
+                    <img id="activeChibiPreviewImg" src="assets/chibi/chibi_f8.webp" alt="Chibi Preview" class="w-full h-full object-contain p-0.5">
                 </div>
                 <div>
                     <div class="text-[10px] font-bold text-amber-800 uppercase tracking-wide">HÌNH MẪU ĐANG CHỌN:</div>
@@ -493,7 +493,7 @@
         let studentName = "Cô bé dễ thương";
         let activeAvatarId = "chibi_f8";
         let userStars = 440;
-        let currentAvatarSrc = "https://raw.githubusercontent.com/junvu1707/chibi/main/chibi_f8.webp";
+        let currentAvatarSrc = "assets/chibi/chibi_f8.webp";
         let historyData = [];
 
         // FULL 36 CHIBI AVATARS FROM GITHUB JUNVU1707/CHIBI
@@ -515,7 +515,7 @@
             { id: "chibi_f10", name: "Cô bé năng động", file: "chibi_f10.webp", free: false, price: 400 },
             { id: "chibi_m4", name: "Cậu bé thể thao", file: "chibi_m4.webp", free: false, price: 400 },
             { id: "chibi_m5", name: "Trạng nguyên nhí", file: "chibi_m5.webp", free: false, price: 400 },
-            { id: "chibi_m7", name: "Chiến sĩ nhí", file: "chibi_m7.webp", file: "pet_1.webp", free: false, price: 400 },
+            { id: "chibi_m7", name: "Chiến sĩ nhí", file: "chibi_m7.webp", free: false, price: 400 },
             { id: "chibi_m9", name: "Nam sinh thanh lịch", file: "chibi_m9.webp", free: false, price: 400 },
             { id: "chibi_m11", name: "Cậu bé thủy thủ", file: "chibi_m11.webp", free: false, price: 400 },
             { id: "pet_1", name: "Mèo con chăm học", file: "pet_1.webp", free: false, price: 200 },
@@ -631,13 +631,15 @@
             container.innerHTML = '';
 
             const currentActive = CHIBI_LIST.find(c => c.id === activeAvatarId) || CHIBI_LIST[0];
+            const currentImgUrl = `assets/chibi/${currentActive.file}`;
             document.getElementById('activeChibiPreviewName').innerText = currentActive.name;
-            document.getElementById('activeChibiPreviewImg').src = `https://raw.githubusercontent.com/junvu1707/chibi/main/${currentActive.file}`;
+            document.getElementById('activeChibiPreviewImg').src = currentImgUrl;
 
             CHIBI_LIST.forEach((item, index) => {
                 const isItemUnlocked = isVip || item.free || index < 5 || item.price === 0;
                 const isCurrentlySelected = activeAvatarId === item.id;
-                const githubUrl = `https://raw.githubusercontent.com/junvu1707/chibi/main/${item.file}`;
+                const localUrl = `assets/chibi/${item.file}`;
+                const rawGithubUrl = `https://raw.githubusercontent.com/junvu1707/chibi/main/${item.file}`;
 
                 const div = document.createElement('div');
                 div.className = `p-3 rounded-2xl border-2 bg-white flex items-center justify-between shadow-sm ${isCurrentlySelected ? 'border-red-500 bg-red-50' : 'border-amber-200'}`;
@@ -646,15 +648,15 @@
                 if (isCurrentlySelected) {
                     btnHtml = `<button class="bg-gradient-to-r from-red-600 to-red-500 text-white font-extrabold px-3 py-1.5 rounded-xl text-[11px] shadow-sm">Đang chọn ✓</button>`;
                 } else if (isItemUnlocked) {
-                    btnHtml = `<button onclick="equipChibi('${item.id}', '${item.name}', '${githubUrl}', true, 0)" class="bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold px-3 py-1.5 rounded-xl text-[11px] shadow-sm">Chọn dùng</button>`;
+                    btnHtml = `<button onclick="equipChibi('${item.id}', '${item.name}', '${localUrl}', true, 0)" class="bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold px-3 py-1.5 rounded-xl text-[11px] shadow-sm">Chọn dùng</button>`;
                 } else {
-                    btnHtml = `<button onclick="equipChibi('${item.id}', '${item.name}', '${githubUrl}', false, ${item.price})" class="bg-amber-500 hover:bg-amber-400 text-white font-extrabold px-3 py-1.5 rounded-xl text-[11px] shadow-sm">Mở khóa</button>`;
+                    btnHtml = `<button onclick="equipChibi('${item.id}', '${item.name}', '${localUrl}', false, ${item.price})" class="bg-amber-500 hover:bg-amber-400 text-white font-extrabold px-3 py-1.5 rounded-xl text-[11px] shadow-sm">Mở khóa</button>`;
                 }
 
                 div.innerHTML = `
                     <div class="flex items-center space-x-2.5">
                         <div class="w-12 h-12 rounded-full border-2 border-amber-400 bg-amber-50 flex items-center justify-center overflow-hidden flex-shrink-0 shadow-sm">
-                            <img src="${githubUrl}" alt="${item.name}" class="w-full h-full object-contain p-0.5" onError="this.onerror=null; this.src='assets/app_logo.svg';">
+                            <img src="${localUrl}" alt="${item.name}" class="w-full h-full object-contain p-0.5" onError="this.onerror=null; this.src='${rawGithubUrl}';">
                         </div>
                         <div>
                             <div class="font-black text-amber-950 text-xs">${item.name}</div>
