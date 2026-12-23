@@ -201,18 +201,18 @@
 <body class="p-0 sm:p-3 md:p-5">
     <div class="max-w-4xl mx-auto space-y-4">
 
-        <!-- TOP RED-ORANGE BANNER (MATCHING MOBILE APP HEADER) -->
+        <!-- TOP RED-ORANGE BANNER (LEFT: CHIBI AVATAR, RIGHT: BLUE CAT LOGO) -->
         <header class="header-top-banner rounded-none sm:rounded-2xl shadow-sm text-white">
             <div class="flex items-center justify-between">
 
-                <!-- LEFT SIDE: AVATAR & NAME & TAGS -->
-                <div class="flex items-center space-x-3 cursor-pointer" onclick="openAccountModal()">
+                <!-- LEFT SIDE: CHIBI AVATAR & NAME & TAGS -->
+                <div class="flex items-center space-x-3 cursor-pointer" onclick="openWardrobeModal()">
                     <div class="avatar-frame">
-                        <img id="avatarImageDisplay" src="https://raw.githubusercontent.com/junvu1707/chibi/main/pet_1.webp" alt="Avatar" class="w-full h-full object-contain p-0.5" onError="this.onerror=null; this.parentElement.innerText='🐱';">
+                        <img id="avatarImageDisplay" src="https://raw.githubusercontent.com/junvu1707/chibi/main/chibi_f8.webp" alt="Chibi Avatar" class="w-full h-full object-contain p-0.5" onError="this.onerror=null; this.src='assets/app_logo.svg';">
                     </div>
                     <div>
                         <div class="flex items-center space-x-1.5">
-                            <span id="headerStudentName" class="text-base font-extrabold text-white">bé hạt tiêu</span>
+                            <span id="headerStudentName" class="text-base font-extrabold text-white">Cô bé dễ thương</span>
                             <span class="text-amber-200 text-xs">✏️</span>
                         </div>
                         <div class="flex items-center space-x-1.5 mt-1">
@@ -222,7 +222,7 @@
                     </div>
                 </div>
 
-                <!-- RIGHT SIDE: CONTROL BUTTONS, STARS, LOGO -->
+                <!-- RIGHT SIDE: CONTROL BUTTONS, STARS, LOGO EMBLEM -->
                 <div class="flex items-center space-x-3">
                     <div class="flex flex-col items-end space-y-1">
                         <div class="flex items-center space-x-1">
@@ -232,11 +232,11 @@
                         </div>
                         <div class="pill-gold text-[10px] px-2.5 py-0.5 rounded-md flex items-center space-x-1">
                             <span>⭐</span>
-                            <span id="headerStars" class="font-extrabold">180</span>
+                            <span id="headerStars" class="font-extrabold">440</span>
                         </div>
                     </div>
 
-                    <!-- BLUE CAT APPLOGO BADGE -->
+                    <!-- LOGO EMBLEM ON EXTREME RIGHT -->
                     <div class="logo-frame">
                         <img src="assets/app_logo.svg" alt="Logo Ôn Luyện Vio" class="w-full h-full object-contain p-0.5">
                     </div>
@@ -361,7 +361,7 @@
         </div>
     </div>
 
-    <!-- MODAL 2: LOGIN & ACTIVATION FORM (3 INPUT FIELDS) -->
+    <!-- MODAL 2: LOGIN & ACTIVATION FORM -->
     <div id="loginModal" class="fixed inset-0 bg-black bg-opacity-60 hidden flex items-center justify-center p-4 z-50">
         <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border-2 border-sky-500 space-y-4">
             <div class="flex justify-between items-center border-b pb-3">
@@ -404,21 +404,47 @@
         </div>
     </div>
 
-    <!-- MODAL 3: CHIBI WARDROBE MODAL (5 FREE CHIBI AVATARS / VIP UNLOCK ALL) -->
-    <div id="wardrobeModal" class="fixed inset-0 bg-black bg-opacity-60 hidden flex items-center justify-center p-4 z-50">
-        <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl border-2 border-amber-400 space-y-4 max-h-[85vh] overflow-y-auto">
-            <div class="flex justify-between items-center border-b pb-3">
+    <!-- MODAL 3: CỬA HÀNG HÌNH MẪU CHIBI (MATCHING IMAGE 2 EXACTLY) -->
+    <div id="wardrobeModal" class="fixed inset-0 bg-black bg-opacity-60 hidden flex items-center justify-center p-3 sm:p-4 z-50">
+        <div class="bg-amber-50 rounded-3xl max-w-2xl w-full p-5 sm:p-6 shadow-2xl border-3 border-amber-300 space-y-4 max-h-[90vh] overflow-y-auto">
+            <!-- Header Row -->
+            <div class="flex justify-between items-center border-b border-amber-200 pb-3">
                 <div class="flex items-center space-x-2">
-                    <span class="text-2xl">🎭</span>
-                    <h3 class="text-lg font-black text-amber-900">Tủ Đồ Chibi & Nhân Vật</h3>
+                    <span class="bg-red-600 text-white text-xs font-black px-3 py-1.5 rounded-xl shadow">🖼️ Cửa Hàng Hình Mẫu Chibi</span>
                 </div>
-                <button onclick="closeWardrobeModal()" class="text-slate-400 font-bold text-2xl">&times;</button>
+
+                <div class="flex items-center space-x-3">
+                    <div class="bg-amber-100 border border-amber-400 text-amber-900 font-black text-xs px-3 py-1.5 rounded-xl flex items-center space-x-1 shadow-sm">
+                        <span>⭐</span>
+                        <span id="modalStarsCount">440 Sao</span>
+                    </div>
+                    <button onclick="closeWardrobeModal()" class="text-slate-400 hover:text-slate-600 font-bold text-2xl">&times;</button>
+                </div>
             </div>
 
-            <p class="text-xs text-slate-600 font-medium">5 nhân vật đầu tiên miễn phí đổi dùng sao ⭐. Nâng cấp VIP để mở toàn bộ trang phục!</p>
+            <!-- SELECTED CHIBI ACTIVE CARD (MATCHING IMAGE 2) -->
+            <div class="bg-amber-200 border-2 border-amber-400 rounded-2xl p-3 flex items-center space-x-3 shadow-sm">
+                <div class="w-16 h-16 rounded-full border-2 border-amber-500 bg-white flex items-center justify-center overflow-hidden flex-shrink-0 shadow">
+                    <img id="activeChibiPreviewImg" src="https://raw.githubusercontent.com/junvu1707/chibi/main/chibi_f8.webp" alt="Chibi Preview" class="w-full h-full object-contain p-0.5">
+                </div>
+                <div>
+                    <div class="text-[10px] font-bold text-amber-800 uppercase tracking-wide">HÌNH MẪU ĐANG CHỌN:</div>
+                    <div id="activeChibiPreviewName" class="text-base font-black text-amber-950">Cô bé dễ thương</div>
+                </div>
+            </div>
 
-            <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs" id="chibiItemsGrid">
-                <!-- Chibi Items generated via JS -->
+            <div class="text-xs font-black text-amber-900 flex items-center space-x-1">
+                <span>✨ DANH SÁCH HÌNH MẪU CHIBI (36 NHÂN VẬT):</span>
+            </div>
+
+            <!-- CHIBI 36 ITEMS GRID (2 COLUMNS MATCHING IMAGE 2) -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs" id="chibiItemsGrid">
+                <!-- 36 Chibi Cards generated via JS -->
+            </div>
+
+            <div class="flex justify-between items-center pt-2 border-t border-amber-200 text-xs font-bold text-slate-500">
+                <span>Thi để nhận thêm Sao!</span>
+                <button onclick="closeWardrobeModal()" class="bg-slate-200 text-slate-700 px-4 py-2 rounded-xl hover:bg-slate-300 font-bold">Đóng Cửa Hàng</button>
             </div>
         </div>
     </div>
@@ -464,22 +490,46 @@
         let freeRounds = 3;
         let freeDurationMins = 30;
         let isVip = false;
-        let studentName = "bé hạt tiêu";
-        let userStars = 180;
-        let currentAvatarSrc = "https://raw.githubusercontent.com/junvu1707/chibi/main/pet_1.webp";
+        let studentName = "Cô bé dễ thương";
+        let activeAvatarId = "chibi_f8";
+        let userStars = 440;
+        let currentAvatarSrc = "https://raw.githubusercontent.com/junvu1707/chibi/main/chibi_f8.webp";
         let historyData = [];
 
-        // CHIBI ITEMS (5 FREE / VIP UNLOCK ALL / LOAD FROM GITHUB JUNVU1707/CHIBI)
+        // FULL 36 CHIBI AVATARS FROM GITHUB JUNVU1707/CHIBI
         const CHIBI_LIST = [
-            { id: "chibi_f1", name: "Cô bé gấu nâu", file: "chibi_f1.webp", free: true, price: 0, emoji: "🐻" },
-            { id: "chibi_f2", name: "Công chúa tóc mây", file: "chibi_f2.webp", free: true, price: 0, emoji: "💐" },
-            { id: "chibi_m1", name: "Cậu bé tai thỏ", file: "chibi_m1.webp", free: true, price: 0, emoji: "🐰" },
-            { id: "chibi_m2", name: "Cậu bé chăm chỉ", file: "chibi_m2.webp", free: true, price: 0, emoji: "🎒" },
-            { id: "pet_1", name: "Mèo con chăm học", file: "pet_1.webp", free: true, price: 0, emoji: "🐱" },
-            { id: "chibi_f3", name: "Tóc ngắn tinh nghịch", file: "chibi_f3.webp", free: false, price: 200, emoji: "🌸" },
-            { id: "chibi_f4", name: "Cô bé hoa đào", file: "chibi_f4.webp", free: false, price: 200, emoji: "🌸" },
-            { id: "chibi_m5", name: "Trạng nguyên nhí", file: "chibi_m5.webp", free: false, price: 300, emoji: "🎓" },
-            { id: "pet_8", name: "Mèo xám tinh nghịch", file: "pet_8.webp", free: false, price: 400, emoji: "🐱" }
+            { id: "chibi_f1", name: "Siêu Trạng Nhí", file: "chibi_f1.webp", free: true, price: 0 },
+            { id: "chibi_f8", name: "Cô bé dễ thương", file: "chibi_f8.webp", free: true, price: 0 },
+            { id: "chibi_m3", name: "Hoàng tử hào hoa", file: "chibi_m3.webp", free: true, price: 0 },
+            { id: "chibi_m2", name: "Chú bé dễ thương", file: "chibi_m2.webp", free: true, price: 0 },
+            { id: "chibi_f4", name: "Cô bé nơ đỏ", file: "chibi_f4.webp", free: true, price: 0 },
+            { id: "chibi_f5", name: "Bé cute siêu cấp", file: "chibi_f5.webp", free: false, price: 200 },
+            { id: "chibi_f2", name: "Bé thỏ hồng xinh", file: "chibi_f2.webp", free: false, price: 200 },
+            { id: "chibi_f11", name: "Cô bé kem ngọt ngào", file: "chibi_f11.webp", free: false, price: 200 },
+            { id: "chibi_m1", name: "Cậu bé vui vẻ", file: "chibi_m1.webp", free: false, price: 300 },
+            { id: "chibi_m10", name: "Cậu bé ấm áp", file: "chibi_m10.webp", free: false, price: 300 },
+            { id: "chibi_f6", name: "Cô bé xinh xắn", file: "chibi_f6.webp", free: false, price: 300 },
+            { id: "chibi_f7", name: "Cô bé tóc dài", file: "chibi_f7.webp", free: false, price: 300 },
+            { id: "chibi_f3", name: "Tóc ngắn tinh nghịch", file: "chibi_f3.webp", free: false, price: 300 },
+            { id: "chibi_f9", name: "Cô bé nhút nhát", file: "chibi_f9.webp", free: false, price: 400 },
+            { id: "chibi_f10", name: "Cô bé năng động", file: "chibi_f10.webp", free: false, price: 400 },
+            { id: "chibi_m4", name: "Cậu bé thể thao", file: "chibi_m4.webp", free: false, price: 400 },
+            { id: "chibi_m5", name: "Trạng nguyên nhí", file: "chibi_m5.webp", free: false, price: 400 },
+            { id: "chibi_m7", name: "Chiến sĩ nhí", file: "chibi_m7.webp", free: false, price: 400 },
+            { id: "chibi_m9", name: "Nam sinh thanh lịch", file: "chibi_m9.webp", free: false, price: 400 },
+            { id: "chibi_m11", name: "Cậu bé thủy thủ", file: "chibi_m11.webp", free: false, price: 400 },
+            { id: "pet_1", name: "Mèo con chăm học", file: "pet_1.webp", free: false, price: 200 },
+            { id: "pet_5", name: "Lợn hồng xinh xắn", file: "pet_5.webp", free: false, price: 300 },
+            { id: "pet_6", name: "Rồng xanh vui tính", file: "pet_6.webp", free: false, price: 300 },
+            { id: "pet_7", name: "Bé lân cute", file: "pet_7.webp", free: false, price: 300 },
+            { id: "pet_8", name: "Mèo xám tinh nghịch", file: "pet_8.webp", free: false, price: 400 },
+            { id: "pet_9", name: "Cừu vui vẻ", file: "pet_9.webp", free: false, price: 400 },
+            { id: "pet_10", name: "Thỏ trắng đáng yêu", file: "pet_10.webp", free: false, price: 400 },
+            { id: "pet_11", name: "Bò sữa hay cười", file: "pet_11.webp", free: false, price: 400 },
+            { id: "pet_12", name: "Đôi bạn cùng tiến", file: "pet_12.webp", free: false, price: 500 },
+            { id: "pet_13", name: "Rồng cute", file: "pet_13.webp", free: false, price: 500 },
+            { id: "pet_14", name: "Cún con vui vẻ", file: "pet_14.webp", free: false, price: 500 },
+            { id: "pet_15", name: "Cáo mắt nai", file: "pet_15.webp", free: false, price: 500 }
         ];
 
         const STAGES = [
@@ -563,6 +613,7 @@
             document.getElementById('selectedGradeText').innerText = `Lớp ${currentGrade}`;
             document.getElementById('optGradeLabel').innerText = `Lớp ${currentGrade}`;
             document.getElementById('headerStars').innerText = userStars;
+            document.getElementById('modalStarsCount').innerText = `${userStars} Sao`;
 
             const isAdmin = studentName.toLowerCase() === 'junvu';
             if (isAdmin) {
@@ -579,43 +630,62 @@
             const container = document.getElementById('chibiItemsGrid');
             container.innerHTML = '';
 
-            CHIBI_LIST.forEach(item => {
-                const isItemUnlocked = isVip || item.free || item.price === 0;
+            const currentActive = CHIBI_LIST.find(c => c.id === activeAvatarId) || CHIBI_LIST[0];
+            document.getElementById('activeChibiPreviewName').innerText = currentActive.name;
+            document.getElementById('activeChibiPreviewImg').src = `https://raw.githubusercontent.com/junvu1707/chibi/main/${currentActive.file}`;
+
+            CHIBI_LIST.forEach((item, index) => {
+                const isItemUnlocked = isVip || item.free || index < 5 || item.price === 0;
+                const isCurrentlySelected = activeAvatarId === item.id;
                 const githubUrl = `https://raw.githubusercontent.com/junvu1707/chibi/main/${item.file}`;
 
                 const div = document.createElement('div');
-                div.className = `p-3 rounded-2xl border-2 text-center flex flex-col items-center justify-between ${isItemUnlocked ? 'border-amber-300 bg-amber-50' : 'border-slate-200 bg-slate-50 opacity-80'}`;
+                div.className = `p-3 rounded-2xl border-2 bg-white flex items-center justify-between shadow-sm ${isCurrentlySelected ? 'border-red-500 bg-red-50' : 'border-amber-200'}`;
+
+                let btnHtml = '';
+                if (isCurrentlySelected) {
+                    btnHtml = `<button class="bg-gradient-to-r from-red-600 to-red-500 text-white font-extrabold px-3 py-1.5 rounded-xl text-[11px] shadow-sm">Đang chọn ✓</button>`;
+                } else if (isItemUnlocked) {
+                    btnHtml = `<button onclick="equipChibi('${item.id}', '${item.name}', '${githubUrl}', true, 0)" class="bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold px-3 py-1.5 rounded-xl text-[11px] shadow-sm">Chọn dùng</button>`;
+                } else {
+                    btnHtml = `<button onclick="equipChibi('${item.id}', '${item.name}', '${githubUrl}', false, ${item.price})" class="bg-amber-500 hover:bg-amber-400 text-white font-extrabold px-3 py-1.5 rounded-xl text-[11px] shadow-sm">Mở khóa</button>`;
+                }
 
                 div.innerHTML = `
-                    <div class="w-16 h-16 rounded-full border-2 border-amber-400 bg-white flex items-center justify-center text-3xl shadow-sm overflow-hidden mb-2">
-                        <img src="${githubUrl}" alt="${item.name}" class="w-full h-full object-contain p-1" onError="this.onerror=null; this.src='assets/app_logo.svg';">
+                    <div class="flex items-center space-x-2.5">
+                        <div class="w-12 h-12 rounded-full border-2 border-amber-400 bg-amber-50 flex items-center justify-center overflow-hidden flex-shrink-0 shadow-sm">
+                            <img src="${githubUrl}" alt="${item.name}" class="w-full h-full object-contain p-0.5" onError="this.onerror=null; this.src='assets/app_logo.svg';">
+                        </div>
+                        <div>
+                            <div class="font-black text-amber-950 text-xs">${item.name}</div>
+                            <span class="${isItemUnlocked ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'} text-[9.5px] font-bold px-2 py-0.5 rounded-md inline-block mt-0.5">
+                                ${isItemUnlocked ? 'Đã mở ✓' : '🔒 Khóa'}
+                            </span>
+                        </div>
                     </div>
-                    <div class="font-extrabold text-amber-950 text-xs">${item.name}</div>
-                    <div class="text-[10px] text-slate-500 my-1">${isItemUnlocked ? '🔓 Đã mở' : `⭐ ${item.price} Sao`}</div>
-                    <button onclick="equipChibi('${item.id}', '${githubUrl}', ${isItemUnlocked}, ${item.price})" class="w-full py-1 bg-amber-500 hover:bg-amber-400 text-white font-bold rounded-xl text-[11px]">
-                        ${isItemUnlocked ? 'Sử Dụng' : 'Đổi Sao'}
-                    </button>
+                    <div>${btnHtml}</div>
                 `;
                 container.appendChild(div);
             });
         }
 
-        function equipChibi(id, url, unlocked, price) {
+        function equipChibi(id, name, url, unlocked, price) {
             if (!unlocked) {
                 if (userStars >= price) {
                     userStars -= price;
                     unlocked = true;
-                    alert(`🎉 Đã dùng ${price} ⭐ để đổi nhân vật!`);
+                    alert(`🎉 Đã dùng ${price} ⭐ để mở khóa nhân vật ${name}!`);
                 } else {
-                    alert(`⚠️ Bạn cần ${price} ⭐ để đổi nhân vật này (Hiện có: ${userStars} ⭐).`);
+                    alert(`⚠️ Bạn cần ${price} ⭐ để mở khóa nhân vật ${name} (Hiện có: ${userStars} ⭐).`);
                     return;
                 }
             }
+            activeAvatarId = id;
+            studentName = name;
             currentAvatarSrc = url;
             document.getElementById('avatarImageDisplay').src = url;
-            renderStagesSection();
+            renderWardrobeModal();
             updateUI();
-            closeWardrobeModal();
         }
 
         function openVipModal() { document.getElementById('vipModal').classList.remove('hidden'); }
