@@ -208,7 +208,7 @@
                 <!-- LEFT SIDE: AVATAR & NAME & TAGS -->
                 <div class="flex items-center space-x-3 cursor-pointer" onclick="openAccountModal()">
                     <div class="avatar-frame">
-                        <img id="avatarImageDisplay" src="assets/app_logo.svg" alt="Avatar" class="w-full h-full object-cover" onError="this.onerror=null; this.parentElement.innerText='🐱';">
+                        <img id="avatarImageDisplay" src="assets/app_logo.svg" alt="Avatar" class="w-full h-full object-contain p-1" onError="this.onerror=null; this.parentElement.innerText='🐱';">
                     </div>
                     <div>
                         <div class="flex items-center space-x-1.5">
@@ -238,7 +238,7 @@
 
                     <!-- BLUE CAT APPLOGO BADGE -->
                     <div class="logo-frame">
-                        <img src="assets/app_logo.svg" alt="Logo Ôn Luyện Vio" class="w-full h-full object-cover">
+                        <img src="assets/app_logo.svg" alt="Logo Ôn Luyện Vio" class="w-full h-full object-contain p-1">
                     </div>
                 </div>
 
@@ -361,7 +361,7 @@
         </div>
     </div>
 
-    <!-- MODAL 2: LOGIN & ACTIVATION FORM (3 INPUT FIELDS) -->
+    <!-- MODAL 2: LOGIN & ACTIVATION FORM -->
     <div id="loginModal" class="fixed inset-0 bg-black bg-opacity-60 hidden flex items-center justify-center p-4 z-50">
         <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border-2 border-sky-500 space-y-4">
             <div class="flex justify-between items-center border-b pb-3">
@@ -587,7 +587,7 @@
 
                 div.innerHTML = `
                     <div class="w-16 h-16 rounded-full border-2 border-amber-400 bg-white flex items-center justify-center text-3xl shadow-sm overflow-hidden mb-2">
-                        <img src="${githubUrl}" alt="${item.name}" class="w-full h-full object-cover" onError="this.onerror=null; this.src='assets/app_logo.svg';">
+                        <img src="${githubUrl}" alt="${item.name}" class="w-full h-full object-contain p-1" onError="this.onerror=null; this.src='assets/app_logo.svg';">
                     </div>
                     <div class="font-extrabold text-amber-950 text-xs">${item.name}</div>
                     <div class="text-[10px] text-slate-500 my-1">${isItemUnlocked ? '🔓 Đã mở' : `⭐ ${item.price} Sao`}</div>

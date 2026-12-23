@@ -65,8 +65,8 @@ fun ChibiImageView(
         Image(
             bitmap = localBitmap,
             contentDescription = contentDescription,
-            modifier = modifier,
-            contentScale = ContentScale.Crop
+            modifier = modifier.aspectRatio(1f),
+            contentScale = ContentScale.Fit
         )
     } else if (githubUrl.isNotBlank()) {
         AsyncImage(
@@ -75,8 +75,8 @@ fun ChibiImageView(
                 .crossfade(true)
                 .build(),
             contentDescription = contentDescription,
-            modifier = modifier,
-            contentScale = ContentScale.Crop
+            modifier = modifier.aspectRatio(1f),
+            contentScale = ContentScale.Fit
         )
     } else {
         Box(modifier = modifier, contentAlignment = Alignment.Center) {
