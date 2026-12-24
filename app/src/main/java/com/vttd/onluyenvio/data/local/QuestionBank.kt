@@ -17,11 +17,17 @@ import com.vttd.onluyenvio.data.model.Question
 object QuestionBank {
 
     fun getStageCode(round: Int): String {
-        return when {
-            round <= 6 -> "c1"
-            round <= 12 -> "c2"
-            round <= 15 -> "c3"
-            else -> "c4"
+        return when (round) {
+            19 -> "c1" // Vòng Loại (l4c1.json / l5c1.json)
+            20 -> "c2" // Vòng Trường (l4c2.json / l5c2.json)
+            21 -> "c3" // Vòng Phường (l4c3.json / l5c3.json)
+            22 -> "c4" // Vòng Tỉnh (l4c4.json / l5c4.json)
+            else -> when {
+                round <= 6 -> "c1"
+                round <= 12 -> "c2"
+                round <= 15 -> "c3"
+                else -> "c4"
+            }
         }
     }
 

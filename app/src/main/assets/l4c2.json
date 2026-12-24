@@ -1,0 +1,62 @@
+[
+  {
+    "id": "l4_c2_001",
+    "grade": 4,
+    "subject": "t",
+    "difficulty": 2,
+    "type": "tn",
+    "level": "VD",
+    "question": "Vòng Cấp Trường Lớp 4: Giá trị của biểu thức 25 x 4 + 150 : 3 là bao nhiêu?",
+    "options": ["150", "200", "180", "100"],
+    "answer": 0,
+    "explanation": "25 x 4 = 100, 150 : 3 = 50. 100 + 50 = 150."
+  },
+  {
+    "id": "l4_c2_002",
+    "grade": 4,
+    "subject": "t",
+    "difficulty": 2,
+    "type": "tn",
+    "level": "VD",
+    "question": "Tích của 125 và 8 có bao nhiêu chữ số 0 ở tận cùng?",
+    "options": ["1 chữ số", "2 chữ số", "3 chữ số", "4 chữ số"],
+    "answer": 2,
+    "explanation": "125 x 8 = 1000, có 3 chữ số 0 ở tận cùng."
+  },
+  {
+    "id": "l4_c2_003",
+    "grade": 4,
+    "subject": "tv",
+    "difficulty": 2,
+    "type": "tn",
+    "level": "VD",
+    "question": "Từ nào sau đây không cùng nhóm với các từ còn lại?",
+    "options": ["Chăm chỉ", "Cần cù", "Siêng năng", "Rộng lượng"],
+    "answer": 3,
+    "explanation": "'Rộng lượng' nói về lòng vị tha, các từ còn lại nói về sự chăm chỉ."
+  },
+  {
+    "id": "l4_c2_004",
+    "grade": 4,
+    "subject": "tta",
+    "difficulty": 2,
+    "type": "tn",
+    "level": "VD",
+    "question": "What time is it when the short hand points to 9 and the long hand points to 12?",
+    "options": ["9:00", "12:00", "9:30", "12:09"],
+    "answer": 0,
+    "explanation": "Short hand on 9 and long hand on 12 is 9 o'clock (9:00)."
+  },
+  {
+    "id": "l4_c2_005",
+    "grade": 4,
+    "subject": "t",
+    "difficulty": 2,
+    "type": "tn",
+    "level": "VD",
+    "question": "Tìm trung bình cộng của các số: 10, 20, 30, 40, 50.",
+    "options": ["25", "30", "35", "40"],
+    "answer": 1,
+    "explanation": "(10 + 20 + 30 + 40 + 50) : 5 = 150 : 5 = 30."
+  }
+]

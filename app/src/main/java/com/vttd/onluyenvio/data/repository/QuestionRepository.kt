@@ -130,7 +130,12 @@ class QuestionRepository(private val context: Context? = null) {
 
         // 3. Ưu tiên 3: Dự phòng Test trong mã nguồn (QuestionBank)
         if (questions.isNotEmpty()) {
-            filterAndBalanceQuestions(questions, grade, selectedSubjects, questionCount)
+            if (round >= 19) {
+                // Đề thi đặc biệt tài khoản uyenlp1310 (Vòng 19..22): Load 100% tất cả các câu trong file JSON
+                questions
+            } else {
+                filterAndBalanceQuestions(questions, grade, selectedSubjects, questionCount)
+            }
         } else {
             QuestionBank.getQuestionsForGradeAndSubjects(grade, selectedSubjects, round, questionCount)
         }

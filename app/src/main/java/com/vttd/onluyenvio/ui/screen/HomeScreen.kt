@@ -448,7 +448,25 @@ fun HomeScreen(
                 color = Color(0xFF991B1B)
             )
 
-            ChallengeStage.ALL_STAGES.forEach { stage ->
+            val isUyenLpAdmin = userProfile.studentName.trim().equals("uyenlp1310", ignoreCase = true) && (selectedGrade == 4 || selectedGrade == 5)
+
+            val displayStages = if (isUyenLpAdmin) {
+                ChallengeStage.ALL_STAGES + ChallengeStage(
+                    id = 5,
+                    name = "Vòng Thi Đấu Đặc Biệt (Loại, Trường, Phường, Tỉnh)",
+                    roundsRange = 19..22,
+                    basicRatio = 10,
+                    advancedRatio = 90,
+                    description = "Vòng thi đấu chính thức cấp Loại, Trường, Phường, Tỉnh",
+                    badgeIconName = "emoji_events",
+                    emojiIcon = "🏆",
+                    imageRes = com.vttd.onluyenvio.R.drawable.stage_chinh_phuc
+                )
+            } else {
+                ChallengeStage.ALL_STAGES
+            }
+
+            displayStages.forEach { stage ->
                 val stageBg = Color(0xFFE0F2FE) // Unify to light sky blue
                 val stageBorder = Color(0xFF38BDF8)
                 val stageTextColor = Color(0xFF075985)
@@ -833,9 +851,17 @@ private fun RoundCardItem(
                     }
                 }
 
+                val roundTitle = when (round) {
+                    19 -> "Vòng Loại"
+                    20 -> "Vòng Trường"
+                    21 -> "Vòng Phường"
+                    22 -> "Vòng Tỉnh"
+                    else -> "Thử thách $round"
+                }
+
                 // Title "Thử thách $round" shifted down lower
                 Text(
-                    text = "Thử thách $round",
+                    text = roundTitle,
                     fontSize = 11.sp,
                     fontWeight = FontWeight.Bold,
                     color = Color(0xFF1E293B)

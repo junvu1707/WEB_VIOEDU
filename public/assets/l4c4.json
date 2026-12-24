@@ -1,0 +1,62 @@
+[
+  {
+    "id": "l4_c4_001",
+    "grade": 4,
+    "subject": "t",
+    "difficulty": 4,
+    "type": "tn",
+    "level": "VDC",
+    "question": "Vòng Cấp Tỉnh Lớp 4: Tìm số có hai chữ số sao cho tổng hai chữ số bằng 12 và hiệu hai chữ số bằng 4 (chữ số hàng chục lớn hơn hàng đơn vị)?",
+    "options": ["84", "75", "93", "62"],
+    "answer": 0,
+    "explanation": "Hàng chục = (12+4)/2 = 8, hàng đơn vị = 4. Số cần tìm là 84."
+  },
+  {
+    "id": "l4_c4_002",
+    "grade": 4,
+    "subject": "tv",
+    "difficulty": 4,
+    "type": "tn",
+    "level": "VDC",
+    "question": "Thành ngữ nào sau đây đồng nghĩa với 'Uống nước nhớ nguồn'?",
+    "options": ["Ăn quả nhớ kẻ trồng cây", "Ăn vóc học hay", "Đi một ngày đàng học một sàng khôn", "Học đi đôi với hành"],
+    "answer": 0,
+    "explanation": "'Ăn quả nhớ kẻ trồng cây' cùng thể hiện lòng biết ơn truyền thống."
+  },
+  {
+    "id": "l4_c4_003",
+    "grade": 4,
+    "subject": "t",
+    "difficulty": 4,
+    "type": "tn",
+    "level": "VDC",
+    "question": "Một hình vuông có diện tích 64 cm². Hỏi chu vi của hình vuông đó là bao nhiêu?",
+    "options": ["32 cm", "24 cm", "36 cm", "16 cm"],
+    "answer": 0,
+    "explanation": "Cạnh hình vuông = 8 cm (vì 8 x 8 = 64). Chu vi = 8 x 4 = 32 cm."
+  },
+  {
+    "id": "l4_c4_004",
+    "grade": 4,
+    "subject": "tta",
+    "difficulty": 4,
+    "type": "tn",
+    "level": "VDC",
+    "question": "Which word has a different pronunciation in the underlined part?",
+    "options": ["cat", "hat", "car", "map"],
+    "answer": 2,
+    "explanation": "'car' có âm /ɑː/, các từ còn lại có âm /æ/."
+  },
+  {
+    "id": "l4_c4_005",
+    "grade": 4,
+    "subject": "t",
+    "difficulty": 4,
+    "type": "tn",
+    "level": "VDC",
+    "question": "Trung bình cộng của hai số là 150. Số thứ nhất lớn hơn số thứ hai 40 đơn vị. Tìm số thứ nhất?",
+    "options": ["170", "130", "160", "140"],
+    "answer": 0,
+    "explanation": "Tổng = 150 x 2 = 300. Số thứ nhất = (300 + 40) / 2 = 170."
+  }
+]

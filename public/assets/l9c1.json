@@ -1,0 +1,140 @@
+[
+  {
+    "id": "l9_c1_t_tn_001",
+    "grade": 9,
+    "subject": "t",
+    "difficulty": 1,
+    "type": "tn",
+    "question": "Căn thức bậc hai √(x - 3) có nghĩa khi và chỉ khi:",
+    "options": ["x ≥ 3", "x > 3", "x ≤ 3", "x ≠ 3"],
+    "answer": "x ≥ 3",
+    "explanation": "Biểu thức dưới dấu căn không âm: x - 3 ≥ 0 => x ≥ 3."
+  },
+  {
+    "id": "l9_c1_t_tn_002",
+    "grade": 9,
+    "subject": "t",
+    "difficulty": 1,
+    "type": "tn",
+    "question": "Rút gọn biểu thức A = √(16x²) với x < 0 ta được kết quả nào?",
+    "options": ["-4x", "4x", "16x", "-16x"],
+    "answer": "-4x",
+    "explanation": "√(16x²) = 4|x|. Vì x < 0 nên |x| = -x => Kết quả là -4x."
+  },
+  {
+    "id": "l9_c1_t_chon_001",
+    "grade": 9,
+    "subject": "t",
+    "difficulty": 1,
+    "type": "chon",
+    "question": "Chọn TẤT CẢ các hệ thức lượng trong tam giác vuông ABC (vuông tại A, đường cao AH):",
+    "options": [
+      "AB² = BH . BC",
+      "AH² = BH . CH",
+      "AB . AC = AH . BC",
+      "AB² + AC² = BC²",
+      "AH = BH + CH"
+    ],
+    "correctAnswersList": [
+      "AB² = BH . BC",
+      "AH² = BH . CH",
+      "AB . AC = AH . BC",
+      "AB² + AC² = BC²"
+    ],
+    "explanation": "Các hệ thức lượng chuẩn trong tam giác vuông Lớp 9."
+  },
+  {
+    "id": "l9_c1_t_dt_001",
+    "grade": 9,
+    "subject": "t",
+    "difficulty": 1,
+    "type": "dt",
+    "question": "Giải phương trình √(x + 1) = 4. Giá trị của x là ...",
+    "answer": "15",
+    "explanation": "Bình phương hai vế: x + 1 = 16 => x = 15 (thỏa mãn x + 1 ≥ 0)."
+  },
+  {
+    "id": "l9_c1_t_noi_001",
+    "grade": 9,
+    "subject": "t",
+    "difficulty": 1,
+    "type": "noi",
+    "question": "Nối tỉ số lượng giác góc nhọn α trong tam giác vuông:",
+    "matchingLeft": ["sin α", "cos α", "tan α"],
+    "matchingRight": ["Cạnh đối / Cạnh huyền", "Cạnh kề / Cạnh huyền", "Cạnh đối / Cạnh kề"],
+    "correctMatches": {
+      "sin α": "Cạnh đối / Cạnh huyền",
+      "cos α": "Cạnh kề / Cạnh huyền",
+      "tan α": "Cạnh đối / Cạnh kề"
+    },
+    "explanation": "Định nghĩa các tỉ số lượng giác Lớp 9."
+  },
+  {
+    "id": "l9_c1_t_sx_001",
+    "grade": 9,
+    "subject": "t",
+    "difficulty": 1,
+    "type": "sx",
+    "question": "Sắp xếp các bước giải hệ phương trình bằng phương pháp thế:",
+    "sequenceItems": [
+      "Rút x theo y từ một phương trình",
+      "Thế x vào phương trình còn lại để tìm y",
+      "Thay y tìm được vào để tính x và kết luận"
+    ],
+    "correctSequence": [
+      "Rút x theo y từ một phương trình",
+      "Thế x vào phương trình còn lại để tìm y",
+      "Thay y tìm được vào để tính x và kết luận"
+    ],
+    "explanation": "Quy trình giải hệ phương trình đại số."
+  },
+
+  {
+    "id": "l9_c1_a_tn_001",
+    "grade": 9,
+    "subject": "a",
+    "difficulty": 1,
+    "type": "tn",
+    "question": "Reported Speech: Mai said 'I am studying English now.' -> Mai said that she ______ studying English then.",
+    "options": ["was", "is", "were", "has been"],
+    "answer": "was",
+    "explanation": "Reported speech backshift from present continuous 'am' to past continuous 'was'."
+  },
+  {
+    "id": "l9_c1_a_dt_001",
+    "grade": 9,
+    "subject": "a",
+    "difficulty": 1,
+    "type": "dt",
+    "question": "Relative Clause: The student ______ won the first prize in the national contest is my classmate.",
+    "answer": "who",
+    "explanation": "Relative pronoun for person subject is 'who'."
+  },
+  {
+    "id": "l9_c1_a_noi_001",
+    "grade": 9,
+    "subject": "a",
+    "difficulty": 1,
+    "type": "noi",
+    "question": "Match words with pronunciation of '-ed' ending:",
+    "matchingLeft": ["Played", "Wanted", "Watched"],
+    "matchingRight": ["Pronounced /d/", "Pronounced /ɪd/", "Pronounced /t/"],
+    "correctMatches": {
+      "Played": "Pronounced /d/",
+      "Wanted": "Pronounced /ɪd/",
+      "Watched": "Pronounced /t/"
+    },
+    "explanation": "Pronunciation rules for -ed endings."
+  },
+  {
+    "id": "l9_c1_a_sx_001",
+    "grade": 9,
+    "subject": "a",
+    "difficulty": 1,
+    "type": "sx",
+    "question": "Reorder words to make a complete sentence:",
+    "sequenceItems": ["The book", "which", "I bought", "yesterday", "is", "interesting"],
+    "correctSequence": ["The book", "which", "I bought", "yesterday", "is", "interesting"],
+    "explanation": "Relative clause 'which I bought yesterday' describing 'book'."
+  }
+]

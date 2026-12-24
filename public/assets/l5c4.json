@@ -1,0 +1,62 @@
+[
+  {
+    "id": "l5_c4_001",
+    "grade": 5,
+    "subject": "t",
+    "difficulty": 4,
+    "type": "tn",
+    "level": "VDC",
+    "question": "Vòng Cấp Tỉnh Lớp 5: Người thứ nhất đi từ A đến B hết 3 giờ, người thứ hai đi hết 4 giờ. Tỉ số vận tốc của người thứ nhất và người thứ hai là bao nhiêu?",
+    "options": ["4/3", "3/4", "1/3", "1/4"],
+    "answer": 0,
+    "explanation": "Cùng quãng đường, vận tốc tỉ lệ nghịch với thời gian. Tỉ số vận tốc = 4/3."
+  },
+  {
+    "id": "l5_c4_002",
+    "grade": 5,
+    "subject": "tv",
+    "difficulty": 4,
+    "type": "tn",
+    "level": "VDC",
+    "question": "Biện pháp nghệ thuật nào được sử dụng trong câu: 'Tre xung phong vào xe tăng, đại bác. Tre giữ làng, giữ nước, giữ mái nhà tranh'?",
+    "options": ["Nhân hóa và Nhân từ", "Nhân hóa và Điệp từ", "So sánh và Nhân hóa", "Ẩn dụ và Bào chữa"],
+    "answer": 1,
+    "explanation": "'Tre xung phong...' là Nhân hóa, 'giữ..., giữ..., giữ...' là Điệp từ."
+  },
+  {
+    "id": "l5_c4_003",
+    "grade": 5,
+    "subject": "t",
+    "difficulty": 4,
+    "type": "tn",
+    "level": "VDC",
+    "question": "Một bể cá dạng hình hộp chữ nhật có chiều dài 80 cm, chiều rộng 50 cm, chiều cao 40 cm. Bể đang chứa 80% nước. Tính thể tích nước có trong bể?",
+    "options": ["128 lít", "160 lít", "140 lít", "100 lít"],
+    "answer": 0,
+    "explanation": "V bể = 80 x 50 x 40 = 160 000 cm³ = 160 dm³ = 160 lít. Nước = 160 x 80% = 128 lít."
+  },
+  {
+    "id": "l5_c4_004",
+    "grade": 5,
+    "subject": "tta",
+    "difficulty": 4,
+    "type": "tn",
+    "level": "VDC",
+    "question": "If tomorrow is Sunday, today is _____.",
+    "options": ["Friday", "Saturday", "Monday", "Tuesday"],
+    "answer": 1,
+    "explanation": "If tomorrow is Sunday, today is Saturday."
+  },
+  {
+    "id": "l5_c4_005",
+    "grade": 5,
+    "subject": "t",
+    "difficulty": 4,
+    "type": "tn",
+    "level": "VDC",
+    "question": "Giá tiền một chiếc cặp học sinh tăng 20%, sau đó giảm 20%. Hỏi so với giá ban đầu, giá tiền chiếc cặp tăng hay giảm bao nhiêu %?",
+    "options": ["Giảm 4%", "Tăng 4%", "Không đổi", "Giảm 2%"],
+    "answer": 0,
+    "explanation": "Coi giá ban đầu 100. Tăng 20% thành 120. Giảm 20% của 120 là giảm 24 thành 96. Giá mới 96% -> Giảm 4%."
+  }
+]

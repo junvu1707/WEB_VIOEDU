@@ -1,0 +1,233 @@
+[
+  {
+    "id": "l5_c1_t_tn_001",
+    "grade": 5,
+    "subject": "t",
+    "difficulty": 1,
+    "type": "tn",
+    "question": "Hỗn số 3 ¾ được viết dưới dạng số thập phân là bao nhiêu?",
+    "options": ["3,75", "3,4", "3,34", "3,5"],
+    "answer": "3,75",
+    "explanation": "3 ¾ = 3 + 3/4 = 3 + 0,75 = 3,75."
+  },
+  {
+    "id": "l5_c1_t_tn_002",
+    "grade": 5,
+    "subject": "t",
+    "difficulty": 1,
+    "type": "tn",
+    "question": "Kết quả của phép chia 84,6 : 1,2 là bao nhiêu?",
+    "options": ["70,5", "7,05", "705", "68,5"],
+    "answer": "70,5",
+    "explanation": "84,6 : 1,2 = 846 : 12 = 70,5."
+  },
+  {
+    "id": "l5_c1_t_tn_003",
+    "grade": 5,
+    "subject": "t",
+    "difficulty": 1,
+    "type": "tn",
+    "question": "Một hình tam giác có độ dài đáy 14 cm, chiều cao 8 cm. Diện tích hình tam giác đó là:",
+    "options": ["56 cm²", "112 cm²", "48 cm²", "28 cm²"],
+    "answer": "56 cm²",
+    "explanation": "Diện tích S = (14 x 8) / 2 = 56 cm²."
+  },
+  {
+    "id": "l5_c1_t_chon_001",
+    "grade": 5,
+    "subject": "t",
+    "difficulty": 1,
+    "type": "chon",
+    "question": "Chọn TẤT CẢ các số thập phân bằng với 2,5:",
+    "options": ["2,50", "2,500", "2,05", "2,5000", "2,55"],
+    "correctAnswersList": ["2,50", "2,500", "2,5000"],
+    "explanation": "Viết thêm các chữ số 0 vào bên phải phần thập phân giá trị số không đổi."
+  },
+  {
+    "id": "l5_c1_t_dt_001",
+    "grade": 5,
+    "subject": "t",
+    "difficulty": 1,
+    "type": "dt",
+    "question": "Tìm 25% của 240 kg. Kết quả là ... kg.",
+    "answer": "60",
+    "explanation": "240 x 25 / 100 = 60 kg."
+  },
+  {
+    "id": "l5_c1_t_noi_001",
+    "grade": 5,
+    "subject": "t",
+    "difficulty": 1,
+    "type": "noi",
+    "question": "Nối công thức tính hình học Lớp 5:",
+    "matchingLeft": ["Diện tích tam giác", "Diện tích hình thang", "Chu vi hình tròn"],
+    "matchingRight": ["(Đáy x Chiều cao) : 2", "(Đáy lớn + Đáy bé) x Chiều cao : 2", "Đường kính x 3,14"],
+    "correctMatches": {
+      "Diện tích tam giác": "(Đáy x Chiều cao) : 2",
+      "Diện tích hình thang": "(Đáy lớn + Đáy bé) x Chiều cao : 2",
+      "Chu vi hình tròn": "Đường kính x 3,14"
+    },
+    "explanation": "Các công thức hình học chuẩn SGK Lớp 5."
+  },
+  {
+    "id": "l5_c1_t_sx_001",
+    "grade": 5,
+    "subject": "t",
+    "difficulty": 1,
+    "type": "sx",
+    "question": "Sắp xếp các số thập phân sau theo thứ tự từ bé đến lớn:",
+    "sequenceItems": ["4,15", "3,89", "4,05", "3,95"],
+    "correctSequence": ["3,89", "3,95", "4,05", "4,15"],
+    "explanation": "So sánh phần nguyên trước, sau đó so sánh hàng phần mười, phần trăm."
+  },
+
+  {
+    "id": "l5_c1_v_tn_001",
+    "grade": 5,
+    "subject": "v",
+    "difficulty": 1,
+    "type": "tn",
+    "question": "Từ nào dưới đây là từ đồng nghĩa với từ 'bao la'?",
+    "options": ["mênh mông", "nhỏ bé", "chật hẹp", "gần gũi"],
+    "answer": "mênh mông",
+    "explanation": "'Bao la' đồng nghĩa với 'mênh mông' (chỉ không gian rộng lớn)."
+  },
+  {
+    "id": "l5_c1_v_chon_001",
+    "grade": 5,
+    "subject": "v",
+    "difficulty": 1,
+    "type": "chon",
+    "question": "Chọn TẤT CẢ các câu ghép trong danh sách dưới đây:",
+    "options": [
+      "Mặt trời mọc, sương tan dần.",
+      "Vì trời mưa nên chúng em nghỉ học thể dục.",
+      "Em là học sinh Lớp 5.",
+      "Nắng chiếu lung linh qua vòm lá."
+    ],
+    "correctAnswersList": [
+      "Mặt trời mọc, sương tan dần.",
+      "Vì trời mưa nên chúng em nghỉ học thể dục."
+    ],
+    "explanation": "Câu ghép gồm hai hay nhiều vế câu có cấu trúc C-V độc lập."
+  },
+  {
+    "id": "l5_c1_v_dt_001",
+    "grade": 5,
+    "subject": "v",
+    "difficulty": 1,
+    "type": "dt",
+    "question": "Điền cặp quan hệ từ thích hợp: '... trời mưa ... đường rất trượt.'",
+    "answer": "Vì ... nên",
+    "explanation": "Cặp quan hệ từ nguyên nhân - kết quả: 'Vì... nên...'."
+  },
+  {
+    "id": "l5_c1_v_noi_001",
+    "grade": 5,
+    "subject": "v",
+    "difficulty": 1,
+    "type": "noi",
+    "question": "Nối cặp từ trái nghĩa tương ứng:",
+    "matchingLeft": ["Chăm chỉ", "Dũng cảm", "Rộng lớn"],
+    "matchingRight": ["Lười biếng", "Hèn nhát", "Chật hẹp"],
+    "correctMatches": {
+      "Chăm chỉ": "Lười biếng",
+      "Dũng cảm": "Hèn nhát",
+      "Rộng lớn": "Chật hẹp"
+    },
+    "explanation": "Phân loại các cặp từ trái nghĩa Tiếng Việt."
+  },
+  {
+    "id": "l5_c1_v_sx_001",
+    "grade": 5,
+    "subject": "v",
+    "difficulty": 1,
+    "type": "sx",
+    "question": "Sắp xếp các từ thành câu hoàn chỉnh:",
+    "sequenceItems": ["rực rỡ", "Cánh đồng", "màu vàng", "lúa", "chín"],
+    "correctSequence": ["Cánh đồng", "lúa", "chín", "rực rỡ", "màu vàng"],
+    "explanation": "Tạo câu miêu tả thiên nhiên Lớp 5."
+  },
+
+  {
+    "id": "l5_c1_tta_tn_001",
+    "grade": 5,
+    "subject": "tta",
+    "difficulty": 1,
+    "type": "tn",
+    "question": "Math in English: Find the area of a rectangle with length = 12 cm and width = 5 cm.",
+    "options": ["60 cm²", "34 cm²", "17 cm²", "50 cm²"],
+    "answer": "60 cm²",
+    "explanation": "Area = length x width = 12 x 5 = 60 cm²."
+  },
+  {
+    "id": "l5_c1_tta_dt_001",
+    "grade": 5,
+    "subject": "tta",
+    "difficulty": 1,
+    "type": "dt",
+    "question": "What is 20% of 150?",
+    "answer": "30",
+    "explanation": "150 x 20 / 100 = 30."
+  },
+
+  {
+    "id": "l5_c1_a_tn_001",
+    "grade": 5,
+    "subject": "a",
+    "difficulty": 1,
+    "type": "tn",
+    "question": "The Pacific Ocean is ______ than the Atlantic Ocean.",
+    "options": ["larger", "more large", "largest", "most large"],
+    "answer": "larger",
+    "explanation": "Comparative form of short adjective 'large' -> 'larger than'."
+  },
+  {
+    "id": "l5_c1_a_chon_001",
+    "grade": 5,
+    "subject": "a",
+    "difficulty": 1,
+    "type": "chon",
+    "question": "Select ALL adjectives describing feelings:",
+    "options": ["Happy", "Sad", "Excited", "Table", "Runner"],
+    "correctAnswersList": ["Happy", "Sad", "Excited"],
+    "explanation": "Happy, Sad, and Excited are feelings adjectives."
+  },
+  {
+    "id": "l5_c1_a_dt_001",
+    "grade": 5,
+    "subject": "a",
+    "difficulty": 1,
+    "type": "dt",
+    "question": "Fill in the correct preposition: She usually stays ______ home on Sundays.",
+    "answer": "at",
+    "explanation": "Preposition phrase: 'at home'."
+  },
+  {
+    "id": "l5_c1_a_noi_001",
+    "grade": 5,
+    "subject": "a",
+    "difficulty": 1,
+    "type": "noi",
+    "question": "Match English idioms/phrases with their meanings:",
+    "matchingLeft": ["A piece of cake", "Turn off", "Look after"],
+    "matchingRight": ["Rất dễ dàng", "Tắt thiết bị điện", "Chăm sóc"],
+    "correctMatches": {
+      "A piece of cake": "Rất dễ dàng",
+      "Turn off": "Tắt thiết bị điện",
+      "Look after": "Chăm sóc"
+    },
+    "explanation": "Phrasal verbs and idioms matching."
+  },
+  {
+    "id": "l5_c1_a_sx_001",
+    "grade": 5,
+    "subject": "a",
+    "difficulty": 1,
+    "type": "sx",
+    "question": "Reorder words to make a complete sentence:",
+    "sequenceItems": ["are", "We", "going", "to", "visit", "Ha Long Bay"],
+    "correctSequence": ["We", "are", "going", "to", "visit", "Ha Long Bay"],
+    "explanation": "Near future grammar structure."
+  }
+]

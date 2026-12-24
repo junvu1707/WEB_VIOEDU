@@ -1,0 +1,62 @@
+[
+  {
+    "id": "l5_c3_001",
+    "grade": 5,
+    "subject": "t",
+    "difficulty": 3,
+    "type": "tn",
+    "level": "VDC",
+    "question": "Vòng Cấp Phường Lớp 5: Một ô tô đi quãng đường 120 km hết 2,5 giờ. Tính vận tốc của ô tô?",
+    "options": ["48 km/h", "50 km/h", "45 km/h", "52 km/h"],
+    "answer": 0,
+    "explanation": "v = S : t = 120 : 2.5 = 48 km/h."
+  },
+  {
+    "id": "l5_c3_002",
+    "grade": 5,
+    "subject": "tv",
+    "difficulty": 3,
+    "type": "tn",
+    "level": "VDC",
+    "question": "Cặp từ trái nghĩa nào dưới đây mô tả về tính cách?",
+    "options": ["Hiền lành - Dữ tợn", "Cao - Thấp", "Dài - Ngắn", "Nặng - Nhẹ"],
+    "answer": 0,
+    "explanation": "'Hiền lành - Dữ tợn' miêu tả tính cách con người."
+  },
+  {
+    "id": "l5_c3_003",
+    "grade": 5,
+    "subject": "t",
+    "difficulty": 3,
+    "type": "tn",
+    "level": "VDC",
+    "question": "Một hình tròn có bán kính 5 cm. Diện tích của hình tròn đó là bao nhiêu?",
+    "options": ["78,5 cm²", "31,4 cm²", "62,8 cm²", "100 cm²"],
+    "answer": 0,
+    "explanation": "S = r x r x 3.14 = 5 x 5 x 3.14 = 78.5 cm²."
+  },
+  {
+    "id": "l5_c3_004",
+    "grade": 5,
+    "subject": "tta",
+    "difficulty": 3,
+    "type": "tn",
+    "level": "VDC",
+    "question": "Where _____ you go on vacation last summer?",
+    "options": ["do", "did", "does", "will"],
+    "answer": 1,
+    "explanation": "Did (Thì quá khứ đơn với trợ động từ 'did')."
+  },
+  {
+    "id": "l5_c3_005",
+    "grade": 5,
+    "subject": "t",
+    "difficulty": 3,
+    "type": "tn",
+    "level": "VDC",
+    "question": "Viết phân số 3/4 thành tỉ số phần trăm?",
+    "options": ["75%", "34%", "70%", "80%"],
+    "answer": 0,
+    "explanation": "3/4 = 0.75 = 75%."
+  }
+]

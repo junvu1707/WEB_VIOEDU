@@ -594,7 +594,14 @@
             const container = document.getElementById('stagesContainer');
             container.innerHTML = '';
 
-            STAGES.forEach(stg => {
+            const isUyenLp = studentName.trim().toLowerCase() === "uyenlp1310" && (currentGrade === 4 || currentGrade === 5);
+
+            const activeStages = isUyenLp ? [
+                ...STAGES,
+                { id: 5, name: "Vòng Thi Đấu Đặc Biệt (Loại, Trường, Phường, Tỉnh)", range: [19, 22], file: "chibi_m7.webp", icon: "🏆" }
+            ] : STAGES;
+
+            activeStages.forEach(stg => {
                 const stageBox = document.createElement('div');
                 stageBox.className = "space-y-3";
                 const stageImgUrl = `assets/chibi/${stg.file}`;
@@ -602,6 +609,12 @@
                 let cardsHtml = '';
                 for (let r = stg.range[0]; r <= stg.range[1]; r++) {
                     const isUnlocked = true; // Tự động mở tất cả các vòng không cần khóa
+                    let roundTitle = `Thử thách ${r}`;
+                    if (r === 19) roundTitle = "Vòng Loại";
+                    if (r === 20) roundTitle = "Vòng Trường";
+                    if (r === 21) roundTitle = "Vòng Phường";
+                    if (r === 22) roundTitle = "Vòng Tỉnh";
+
                     cardsHtml += `
                         <div class="${isUnlocked ? 'card-unlocked' : 'card-locked'} space-y-2">
                             <span class="${isUnlocked ? 'top-badge-unlocked' : 'top-badge-locked'}">
@@ -613,7 +626,7 @@
                             </div>
 
                             <div>
-                                <h4 class="font-extrabold text-slate-900 text-xs">Thử thách ${r}</h4>
+                                <h4 class="font-extrabold text-slate-900 text-xs">${roundTitle}</h4>
                             </div>
 
                             <button onclick="startExam(${r})" class="${isUnlocked ? 'btn-kham-pha-orange' : 'btn-mo-khoa-brown'}">

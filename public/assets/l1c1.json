@@ -1,0 +1,438 @@
+[
+  {
+    "id": "l1_c1_t_tn_001",
+    "grade": 1,
+    "subject": "t",
+    "difficulty": 1,
+    "type": "tn",
+    "question": "Kết quả của phép tính 3 + 2 là bao nhiêu?",
+    "options": ["4", "5", "6", "7"],
+    "answer": "5",
+    "explanation": "3 cộng thêm 2 bằng 5."
+  },
+  {
+    "id": "l1_c1_t_tn_002",
+    "grade": 1,
+    "subject": "t",
+    "difficulty": 1,
+    "type": "tn",
+    "question": "Số gồm 1 chục và 5 đơn vị được viết là:",
+    "options": ["15", "51", "105", "50"],
+    "answer": "15",
+    "explanation": "1 chục (10) và 5 đơn vị ghép lại thành số 15."
+  },
+  {
+    "id": "l1_c1_t_tn_003",
+    "grade": 1,
+    "subject": "t",
+    "difficulty": 1,
+    "type": "tn",
+    "question": "Hình nào dưới đây có 3 cạnh?",
+    "options": ["Hình tam giác", "Hình vuông", "Hình tròn", "Hình chữ nhật"],
+    "answer": "Hình tam giác",
+    "explanation": "Hình tam giác là hình học phẳng có 3 cạnh."
+  },
+  {
+    "id": "l1_c1_t_tn_004",
+    "grade": 1,
+    "subject": "t",
+    "difficulty": 1,
+    "type": "tn",
+    "question": "Số liền sau của số 9 là số nào?",
+    "options": ["8", "10", "11", "7"],
+    "answer": "10",
+    "explanation": "Số liền sau của 9 là 9 + 1 = 10."
+  },
+  {
+    "id": "l1_c1_t_tn_005",
+    "grade": 1,
+    "subject": "t",
+    "difficulty": 1,
+    "type": "tn",
+    "question": "Điền dấu thích hợp vào chỗ chấm: 7 ... 5",
+    "options": [">", "<", "=", "+"],
+    "answer": ">",
+    "explanation": "7 lớn hơn 5 nên điền dấu >."
+  },
+  {
+    "id": "l1_c1_t_tn_006",
+    "grade": 1,
+    "subject": "t",
+    "difficulty": 1,
+    "type": "tn",
+    "question": "Kết quả của phép tính 10 - 4 là bao nhiêu?",
+    "options": ["5", "6", "7", "4"],
+    "answer": "6",
+    "explanation": "10 bớt đi 4 còn 6."
+  },
+  {
+    "id": "l1_c1_t_tn_007",
+    "grade": 1,
+    "subject": "t",
+    "difficulty": 1,
+    "type": "tn",
+    "question": "Số lớn nhất có một chữ số là số nào?",
+    "options": ["8", "9", "10", "1"],
+    "answer": "9",
+    "explanation": "Các số có 1 chữ số là 0, 1, 2, ..., 9. Trong đó số 9 là số lớn nhất."
+  },
+  {
+    "id": "l1_c1_t_tn_008",
+    "grade": 1,
+    "subject": "t",
+    "difficulty": 1,
+    "type": "tn",
+    "question": "Khối hộp chữ nhật có bao nhiêu mặt?",
+    "options": ["4 mặt", "6 mặt", "8 mặt", "5 mặt"],
+    "answer": "6 mặt",
+    "explanation": "Khối hộp chữ nhật gồm có 6 mặt phẳng."
+  },
+  {
+    "id": "l1_c1_t_chon_001",
+    "grade": 1,
+    "subject": "t",
+    "difficulty": 1,
+    "type": "chon",
+    "question": "Chọn TẤT CẢ các phép tính có kết quả bằng 8:",
+    "options": ["5 + 3", "10 - 2", "4 + 4", "6 + 3", "9 - 2"],
+    "correctAnswersList": ["5 + 3", "10 - 2", "4 + 4"],
+    "explanation": "5 + 3 = 8; 10 - 2 = 8; 4 + 4 = 8."
+  },
+  {
+    "id": "l1_c1_t_chon_002",
+    "grade": 1,
+    "subject": "t",
+    "difficulty": 1,
+    "type": "chon",
+    "question": "Chọn TẤT CẢ các số lớn hơn 5 và bé hơn 9:",
+    "options": ["6", "7", "8", "4", "10"],
+    "correctAnswersList": ["6", "7", "8"],
+    "explanation": "Các số tự nhiên lớn hơn 5 và nhỏ hơn 9 là 6, 7, 8."
+  },
+  {
+    "id": "l1_c1_t_chon_003",
+    "grade": 1,
+    "subject": "t",
+    "difficulty": 1,
+    "type": "chon",
+    "question": "Chọn TẤT CẢ các hình không có góc nhọn:",
+    "options": ["Hình tròn", "Hình vuông", "Hình chữ nhật", "Hình tam giác"],
+    "correctAnswersList": ["Hình tròn", "Hình vuông", "Hình chữ nhật"],
+    "explanation": "Hình tròn không có cạnh/góc; hình vuông và hình chữ nhật chỉ có góc vuông."
+  },
+  {
+    "id": "l1_c1_t_dt_001",
+    "grade": 1,
+    "subject": "t",
+    "difficulty": 1,
+    "type": "dt",
+    "question": "Điền số thích hợp vào chỗ trống: 6 + ... = 10",
+    "answer": "4",
+    "explanation": "10 - 6 = 4 nên số cần điền là 4."
+  },
+  {
+    "id": "l1_c1_t_dt_002",
+    "grade": 1,
+    "subject": "t",
+    "difficulty": 1,
+    "type": "dt",
+    "question": "Điền số thích hợp vào chỗ trống: 9 - ... = 3",
+    "answer": "6",
+    "explanation": "9 - 3 = 6 nên số cần điền là 6."
+  },
+  {
+    "id": "l1_c1_t_dt_003",
+    "grade": 1,
+    "subject": "t",
+    "difficulty": 1,
+    "type": "dt",
+    "question": "Số liền trước của số 20 là số nào?",
+    "answer": "19",
+    "explanation": "20 - 1 = 19."
+  },
+  {
+    "id": "l1_c1_t_noi_001",
+    "grade": 1,
+    "subject": "t",
+    "difficulty": 1,
+    "type": "noi",
+    "question": "Nối phép tính ở cột trái với kết quả ở cột phải:",
+    "matchingLeft": ["2 + 3", "7 - 3", "8 + 2"],
+    "matchingRight": ["5", "4", "10"],
+    "correctMatches": {
+      "2 + 3": "5",
+      "7 - 3": "4",
+      "8 + 2": "10"
+    },
+    "explanation": "Tính nhẩm phép cộng trừ trong phạm vi 10."
+  },
+  {
+    "id": "l1_c1_t_sx_001",
+    "grade": 1,
+    "subject": "t",
+    "difficulty": 1,
+    "type": "sx",
+    "question": "Sắp xếp các số sau theo thứ tự từ bé đến lớn:",
+    "sequenceItems": ["8", "3", "1", "6"],
+    "correctSequence": ["1", "3", "6", "8"],
+    "explanation": "So sánh các số tự nhiên trong phạm vi 10."
+  },
+
+  {
+    "id": "l1_c1_v_tn_001",
+    "grade": 1,
+    "subject": "v",
+    "difficulty": 1,
+    "type": "tn",
+    "question": "Từ nào dưới đây có chứa vần 'an'?",
+    "options": ["bạn bè", "con mèo", "hoa hồng", "dòng sông"],
+    "answer": "bạn bè",
+    "explanation": "Tiếng 'bạn' chứa vần 'an'."
+  },
+  {
+    "id": "l1_c1_v_tn_002",
+    "grade": 1,
+    "subject": "v",
+    "difficulty": 1,
+    "type": "tn",
+    "question": "Từ nào chỉ đồ dùng học tập của học sinh?",
+    "options": ["bút chì", "cái chảo", "đôi dép", "chiếc xe"],
+    "answer": "bút chì",
+    "explanation": "Bút chì là đồ dùng học tập quen thuộc."
+  },
+  {
+    "id": "l1_c1_v_tn_003",
+    "grade": 1,
+    "subject": "v",
+    "difficulty": 1,
+    "type": "tn",
+    "question": "Tiếng nào dưới đây bắt đầu bằng âm 'ch'?",
+    "options": ["chó con", "trái cây", "lá cây", "mặt trời"],
+    "answer": "chó con",
+    "explanation": "Tiếng 'chó' bắt đầu bằng âm 'ch'."
+  },
+  {
+    "id": "l1_c1_v_tn_004",
+    "grade": 1,
+    "subject": "v",
+    "difficulty": 1,
+    "type": "tn",
+    "question": "Từ nào dưới đây viết ĐÚNG chính tả?",
+    "options": ["chăm chỉ", "trăm chỉ", "chăm trỉ", "trăm trỉ"],
+    "answer": "chăm chỉ",
+    "explanation": "Từ viết đúng chính tả là 'chăm chỉ'."
+  },
+  {
+    "id": "l1_c1_v_tn_005",
+    "grade": 1,
+    "subject": "v",
+    "difficulty": 1,
+    "type": "tn",
+    "question": "Từ nào trái nghĩa với từ 'ngoan'?",
+    "options": ["hư", "hiền", "giỏi", "đẹp"],
+    "answer": "hư",
+    "explanation": "'Ngoan' trái nghĩa với 'hư'."
+  },
+  {
+    "id": "l1_c1_v_chon_001",
+    "grade": 1,
+    "subject": "v",
+    "difficulty": 1,
+    "type": "chon",
+    "question": "Chọn TẤT CẢ các từ chỉ con vật trong gia đình:",
+    "options": ["con chó", "con mèo", "con gà", "cái bàn", "quyển sách"],
+    "correctAnswersList": ["con chó", "con mèo", "con gà"],
+    "explanation": "Chó, mèo, gà là các con vật nuôi."
+  },
+  {
+    "id": "l1_c1_v_chon_002",
+    "grade": 1,
+    "subject": "v",
+    "difficulty": 1,
+    "type": "chon",
+    "level": "NB-TH",
+    "question": "Chọn TẤT CẢ các từ chỉ hoạt động học tập:",
+    "options": ["đọc sách", "viết bài", "nghe giảng", "ngủ gật", "xem tivi"],
+    "correctAnswersList": ["đọc sách", "viết bài", "nghe giảng"],
+    "explanation": "Đọc sách, viết bài, nghe giảng là các hoạt động học tập."
+  },
+  {
+    "id": "l1_c1_v_dt_001",
+    "grade": 1,
+    "subject": "v",
+    "difficulty": 1,
+    "type": "dt",
+    "question": "Điền từ còn thiếu vào chỗ trống: 'Học sinh ngoan ...'",
+    "answer": "ngoãn",
+    "explanation": "Từ đầy đủ là 'ngoan ngoãn'."
+  },
+  {
+    "id": "l1_c1_v_noi_001",
+    "grade": 1,
+    "subject": "v",
+    "difficulty": 1,
+    "type": "noi",
+    "question": "Nối từ ở cột trái với hình ảnh/ý nghĩa phù hợp ở cột phải:",
+    "matchingLeft": ["Mặt trời", "Con mèo", "Trường học"],
+    "matchingRight": ["tỏa ánh nắng ấm áp", "kêu meo meo bắt chuột", "nơi bé học điều hay"],
+    "correctMatches": {
+      "Mặt trời": "tỏa ánh nắng ấm áp",
+      "Con mèo": "kêu meo meo bắt chuột",
+      "Trường học": "nơi bé học điều hay"
+    },
+    "explanation": "Nối từ ngữ với đặc điểm đúng."
+  },
+  {
+    "id": "l1_c1_v_sx_001",
+    "grade": 1,
+    "subject": "v",
+    "difficulty": 1,
+    "type": "sx",
+    "question": "Sắp xếp các từ sau thành câu hoàn chỉnh:",
+    "sequenceItems": ["chăm ngoan", "Bé", "rất"],
+    "correctSequence": ["Bé", "rất", "chăm ngoan"],
+    "explanation": "Tạo câu đúng ngữ pháp Tiếng Việt."
+  },
+
+  {
+    "id": "l1_c1_tta_tn_001",
+    "grade": 1,
+    "subject": "tta",
+    "difficulty": 1,
+    "type": "tn",
+    "question": "Math in English: How many apples are there in 2 + 3?",
+    "options": ["5", "4", "6", "3"],
+    "answer": "5",
+    "explanation": "2 + 3 = 5 apples."
+  },
+  {
+    "id": "l1_c1_tta_tn_002",
+    "grade": 1,
+    "subject": "tta",
+    "difficulty": 1,
+    "type": "tn",
+    "question": "What number comes right after number 7?",
+    "options": ["8", "6", "9", "10"],
+    "answer": "8",
+    "explanation": "The number immediately after 7 is 8."
+  },
+  {
+    "id": "l1_c1_tta_dt_001",
+    "grade": 1,
+    "subject": "tta",
+    "difficulty": 1,
+    "type": "dt",
+    "question": "Fill in the missing number: 10 - 3 = ...",
+    "answer": "7",
+    "explanation": "10 minus 3 equals 7."
+  },
+  {
+    "id": "l1_c1_tta_noi_001",
+    "grade": 1,
+    "subject": "tta",
+    "difficulty": 1,
+    "type": "noi",
+    "question": "Match numbers with English words:",
+    "matchingLeft": ["1", "2", "3"],
+    "matchingRight": ["One", "Two", "Three"],
+    "correctMatches": {
+      "1": "One",
+      "2": "Two",
+      "3": "Three"
+    },
+    "explanation": "Number word matching."
+  },
+
+  {
+    "id": "l1_c1_a_tn_001",
+    "grade": 1,
+    "subject": "a",
+    "difficulty": 1,
+    "type": "tn",
+    "question": "What is the English word for 'Con mèo'?",
+    "options": ["Cat", "Dog", "Bird", "Fish"],
+    "answer": "Cat",
+    "explanation": "Cat means 'Con mèo'."
+  },
+  {
+    "id": "l1_c1_a_tn_002",
+    "grade": 1,
+    "subject": "a",
+    "difficulty": 1,
+    "type": "tn",
+    "question": "What color is the sky on a sunny day?",
+    "options": ["Blue", "Red", "Green", "Yellow"],
+    "answer": "Blue",
+    "explanation": "The sky is blue."
+  },
+  {
+    "id": "l1_c1_a_tn_003",
+    "grade": 1,
+    "subject": "a",
+    "difficulty": 1,
+    "type": "tn",
+    "question": "Choose the correct greeting when you meet a friend:",
+    "options": ["Hello", "Goodbye", "Goodnight", "Thank you"],
+    "answer": "Hello",
+    "explanation": "Hello is used to greet someone."
+  },
+  {
+    "id": "l1_c1_a_tn_004",
+    "grade": 1,
+    "subject": "a",
+    "difficulty": 1,
+    "type": "tn",
+    "question": "What is 'Trường học' in English?",
+    "options": ["School", "House", "Park", "Class"],
+    "answer": "School",
+    "explanation": "School means 'Trường học'."
+  },
+  {
+    "id": "l1_c1_a_chon_001",
+    "grade": 1,
+    "subject": "a",
+    "difficulty": 1,
+    "type": "chon",
+    "question": "Select ALL animal names in English:",
+    "options": ["Dog", "Cat", "Pen", "Rabbit", "Book"],
+    "correctAnswersList": ["Dog", "Cat", "Rabbit"],
+    "explanation": "Dog, Cat, and Rabbit are animals."
+  },
+  {
+    "id": "l1_c1_a_dt_001",
+    "grade": 1,
+    "subject": "a",
+    "difficulty": 1,
+    "type": "dt",
+    "question": "Fill in the blank: How ______ are you? - I'm fine, thank you.",
+    "answer": "are",
+    "explanation": "Complete greeting: How are you?"
+  },
+  {
+    "id": "l1_c1_a_noi_001",
+    "grade": 1,
+    "subject": "a",
+    "difficulty": 1,
+    "type": "noi",
+    "question": "Match English words with Vietnamese meanings:",
+    "matchingLeft": ["Red", "Green", "Yellow"],
+    "matchingRight": ["Màu đỏ", "Màu xanh lá", "Màu vàng"],
+    "correctMatches": {
+      "Red": "Màu đỏ",
+      "Green": "Màu xanh lá",
+      "Yellow": "Màu vàng"
+    },
+    "explanation": "Color vocabulary matching."
+  },
+  {
+    "id": "l1_c1_a_sx_001",
+    "grade": 1,
+    "subject": "a",
+    "difficulty": 1,
+    "type": "sx",
+    "question": "Reorder words to make a complete sentence:",
+    "sequenceItems": ["name", "My", "is", "Nam"],
+    "correctSequence": ["My", "name", "is", "Nam"],
+    "explanation": "Sentence structure: My name is + Name."
+  }
+]

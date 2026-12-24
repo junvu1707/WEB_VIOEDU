@@ -135,7 +135,19 @@ data class ChallengeStage(
         )
 
         fun getStageForRound(round: Int): ChallengeStage {
-            return ALL_STAGES.find { round in it.roundsRange } ?: ALL_STAGES.first()
+            return ALL_STAGES.find { round in it.roundsRange }
+                ?: if (round >= 19) ChallengeStage(
+                    id = 5,
+                    name = "Vòng Thi Đấu Đặc Biệt (Loại, Trường, Phường, Tỉnh)",
+                    roundsRange = 19..22,
+                    basicRatio = 10,
+                    advancedRatio = 90,
+                    description = "Vòng thi đấu chính thức cấp Loại, Trường, Phường, Tỉnh",
+                    badgeIconName = "emoji_events",
+                    emojiIcon = "🏆",
+                    imageRes = R.drawable.stage_chinh_phuc
+                )
+                else ALL_STAGES.first()
         }
     }
 }

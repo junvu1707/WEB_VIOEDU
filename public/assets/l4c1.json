@@ -1,0 +1,689 @@
+[
+  {
+    "id": "l4_c1_t_tn_001",
+    "grade": 4,
+    "subject": "t",
+    "difficulty": 1,
+    "type": "tn",
+    "level": "NB-TH",
+    "question": "Mẹ mua một chiếc máy giặt có giá 12 485 000 đồng. Trong số 12 485 000, chữ số 4 có giá trị là bao nhiêu?",
+    "options": [
+      "400 000",
+      "40 000",
+      "4 000 000",
+      "4 000"
+    ],
+    "answer": 0,
+    "explanation": "Chữ số 4 nằm ở hàng trăm nghìn (lớp nghìn gồm 485) nên có giá trị là 400 000."
+  },
+  {
+    "id": "l4_c1_t_tn_002",
+    "grade": 4,
+    "subject": "t",
+    "difficulty": 1,
+    "type": "tn",
+    "level": "NB-TH",
+    "question": "Một tấm thảm hình chữ nhật có diện tích là 3 m² 5 dm². Khi đổi sang đơn vị đề-xi-mét vuông, diện tích tấm thảm đó là bao nhiêu?",
+    "options": [
+      "35 dm²",
+      "305 dm²",
+      "350 dm²",
+      "3 005 dm²"
+    ],
+    "answer": 1,
+    "explanation": "Vì 1 m² = 100 dm² nên 3 m² 5 dm² = 300 dm² + 5 dm² = 305 dm²."
+  },
+  {
+    "id": "l4_c1_t_tn_003",
+    "grade": 4,
+    "subject": "t",
+    "difficulty": 1,
+    "type": "tn",
+    "level": "NB-TH",
+    "question": "Vào đúng 4 giờ chiều, kim giờ và kim phút của một chiếc đồng hồ tạo với nhau thành góc gì?",
+    "options": [
+      "Góc nhọn",
+      "Góc vuông",
+      "Góc tù",
+      "Góc bẹt"
+    ],
+    "answer": 2,
+    "explanation": "Lúc 4 giờ đúng, kim phút chỉ số 12 và kim giờ chỉ số 4, tạo thành góc lớn hơn góc vuông và nhỏ hơn góc bẹt (góc tù)."
+  },
+  {
+    "id": "l4_c1_t_tn_004",
+    "grade": 4,
+    "subject": "t",
+    "difficulty": 1,
+    "type": "tn",
+    "level": "NB-TH",
+    "question": "Số 'Bảy mươi lăm triệu hai trăm nghìn' được viết là:",
+    "options": [
+      "75 200 000",
+      "75 020 000",
+      "752 000 000",
+      "7 520 000"
+    ],
+    "answer": 0,
+    "explanation": "75 triệu là 75 000 000, 200 nghìn là 200 000. Viết lại là 75 200 000."
+  },
+  {
+    "id": "l4_c1_t_tn_005",
+    "grade": 4,
+    "subject": "t",
+    "difficulty": 1,
+    "type": "tn",
+    "level": "NB-TH",
+    "question": "Trung bình cộng của hai số 45 và 55 là bao nhiêu?",
+    "options": [
+      "50",
+      "48",
+      "52",
+      "55"
+    ],
+    "answer": 0,
+    "explanation": "Trung bình cộng = (45 + 55) : 2 = 100 : 2 = 50."
+  },
+  {
+    "id": "l4_c1_t_chon_001",
+    "grade": 4,
+    "subject": "t",
+    "difficulty": 1,
+    "type": "chon",
+    "level": "NB-TH",
+    "question": "Chọn TẤT CẢ các số chia hết cho 2 trong các số dưới đây:",
+    "options": [
+      "14",
+      "25",
+      "38",
+      "41",
+      "50"
+    ],
+    "correctAnswersList": [
+      "14",
+      "38",
+      "50"
+    ],
+    "explanation": "Các số có chữ số tận cùng là 0, 2, 4, 6, 8 thì chia hết cho 2."
+  },
+  {
+    "id": "l4_c1_t_chon_002",
+    "grade": 4,
+    "subject": "t",
+    "difficulty": 1,
+    "type": "chon",
+    "level": "NB-TH",
+    "question": "Chọn TẤT CẢ các phân số bằng với phân số 2/3:",
+    "options": [
+      "4/6",
+      "6/9",
+      "3/4",
+      "8/12",
+      "5/8"
+    ],
+    "correctAnswersList": [
+      "4/6",
+      "6/9",
+      "8/12"
+    ],
+    "explanation": "Nhân cả tử và mẫu của 2/3 với 2, 3, 4 ta được 4/6, 6/9, 8/12."
+  },
+  {
+    "id": "l4_c1_t_dt_001",
+    "grade": 4,
+    "subject": "t",
+    "difficulty": 1,
+    "type": "dt",
+    "level": "NB-TH",
+    "question": "Điền số thích hợp vào chỗ trống: 4 tấn 5 kg = ... kg",
+    "answer": "4005",
+    "explanation": "1 tấn = 1000 kg nên 4 tấn = 4000 kg. 4000 + 5 = 4005 kg."
+  },
+  {
+    "id": "l4_c1_t_dt_002",
+    "grade": 4,
+    "subject": "t",
+    "difficulty": 1,
+    "type": "dt",
+    "level": "NB-TH",
+    "question": "Tìm x, biết: x - 245 = 650. x = ...",
+    "answer": "895",
+    "explanation": "x = 650 + 245 = 895."
+  },
+  {
+    "id": "l4_c1_t_dt_003",
+    "grade": 4,
+    "subject": "t",
+    "difficulty": 1,
+    "type": "dt",
+    "level": "NB-TH",
+    "question": "Điền số thích hợp: 2 phút 15 giây = ... giây",
+    "answer": "135",
+    "explanation": "1 phút = 60 giây => 2 phút = 120 giây. 120 + 15 = 135 giây."
+  },
+  {
+    "id": "l4_c1_t_noi_001",
+    "grade": 4,
+    "subject": "t",
+    "difficulty": 1,
+    "type": "noi",
+    "level": "NB-TH",
+    "question": "Nối loại góc với số đo tương ứng:",
+    "matchingLeft": [
+      "Góc nhọn",
+      "Góc tù",
+      "Góc vuông"
+    ],
+    "matchingRight": [
+      "Nhỏ hơn 90 độ",
+      "Lớn hơn 90 độ và nhỏ hơn 180 độ",
+      "Bằng 90 độ"
+    ],
+    "correctMatches": {
+      "Góc nhọn": "Nhỏ hơn 90 độ",
+      "Góc tù": "Lớn hơn 90 độ và nhỏ hơn 180 độ",
+      "Góc vuông": "Bằng 90 độ"
+    },
+    "explanation": "Định nghĩa chuẩn các loại góc trong hình học Lớp 4."
+  },
+  {
+    "id": "l4_c1_t_sx_001",
+    "grade": 4,
+    "subject": "t",
+    "difficulty": 1,
+    "type": "sx",
+    "level": "NB-TH",
+    "question": "Sắp xếp các số sau theo thứ tự từ bé đến lớn:",
+    "sequenceItems": [
+      "45678",
+      "123456",
+      "9876",
+      "45687"
+    ],
+    "correctSequence": [
+      "9876",
+      "45678",
+      "45687",
+      "123456"
+    ],
+    "explanation": "So sánh số chữ số và giá trị các hàng từ trái qua phải."
+  },
+
+  {
+    "id": "l4_c1_v_tn_001",
+    "grade": 4,
+    "subject": "v",
+    "difficulty": 1,
+    "type": "tn",
+    "level": "NB-TH",
+    "question": "Từ nào dưới đây viết ĐÚNG chính tả?",
+    "options": [
+      "long lanh",
+      "nong lanh",
+      "long nan",
+      "nong nan"
+    ],
+    "answer": 0,
+    "explanation": "Từ 'long lanh' bắt đầu bằng âm l đúng chính tả."
+  },
+  {
+    "id": "l4_c1_v_tn_002",
+    "grade": 4,
+    "subject": "v",
+    "difficulty": 1,
+    "type": "tn",
+    "level": "NB-TH",
+    "question": "Tên riêng nào dưới đây được viết ĐÚNG quy tắc viết hoa tên địa lý Việt Nam?",
+    "options": [
+      "Hà nội",
+      "Hà Nội",
+      "hà Nội",
+      "hà nội"
+    ],
+    "answer": 1,
+    "explanation": "Tên địa lý Việt Nam viết hoa chữ cái đầu của mỗi tiếng tạo thành tên đó."
+  },
+  {
+    "id": "l4_c1_v_tn_003",
+    "grade": 4,
+    "subject": "v",
+    "difficulty": 1,
+    "type": "tn",
+    "level": "NB-TH",
+    "question": "Từ nào dưới đây là từ ghép?",
+    "options": [
+      "xe cộ",
+      "long lanh",
+      "rì rào",
+      "ngoan ngoãn"
+    ],
+    "answer": 0,
+    "explanation": "'Xe cộ' là từ ghép tổng hợp."
+  },
+  {
+    "id": "l4_c1_v_tn_004",
+    "grade": 4,
+    "subject": "v",
+    "difficulty": 1,
+    "type": "tn",
+    "level": "NB-TH",
+    "question": "Biện pháp tu từ được sử dụng trong câu: 'Ông mặt trời mặc áo giáp vàng.' là gì?",
+    "options": [
+      "Nhân hóa",
+      "So sánh",
+      "Ẩn dụ",
+      "Hoán dụ"
+    ],
+    "answer": 0,
+    "explanation": "Gán các đặc điểm của người (mặc áo giáp) cho mặt trời là phép nhân hóa."
+  },
+  {
+    "id": "l4_c1_v_chon_001",
+    "grade": 4,
+    "subject": "v",
+    "difficulty": 1,
+    "type": "chon",
+    "level": "NB-TH",
+    "question": "Chọn TẤT CẢ các danh từ chỉ người trong danh sách dưới đây:",
+    "options": [
+      "Giáo viên",
+      "Bút chì",
+      "Bác sĩ",
+      "Cây bàng",
+      "Học sinh"
+    ],
+    "correctAnswersList": [
+      "Giáo viên",
+      "Bác sĩ",
+      "Học sinh"
+    ],
+    "explanation": "Giáo viên, bác sĩ, học sinh là các danh từ chỉ người."
+  },
+  {
+    "id": "l4_c1_v_chon_002",
+    "grade": 4,
+    "subject": "v",
+    "difficulty": 1,
+    "type": "chon",
+    "level": "NB-TH",
+    "question": "Chọn TẤT CẢ các từ láy trong danh sách dưới đây:",
+    "options": [
+      "lung linh",
+      "xanh xao",
+      "bàn ghế",
+      "mượt mà",
+      "nhà cửa"
+    ],
+    "correctAnswersList": [
+      "lung linh",
+      "xanh xao",
+      "mượt mà"
+    ],
+    "explanation": "Lung linh, xanh xao, mượt mà là các từ láy."
+  },
+  {
+    "id": "l4_c1_v_dt_001",
+    "grade": 4,
+    "subject": "v",
+    "difficulty": 1,
+    "type": "dt",
+    "level": "NB-TH",
+    "question": "Điền chữ ch hoặc tr vào chỗ trống: '...ẻ em như búp trên cành'",
+    "answer": "Tr",
+    "explanation": "Từ đúng chính tả là 'Trẻ em'."
+  },
+  {
+    "id": "l4_c1_v_dt_002",
+    "grade": 4,
+    "subject": "v",
+    "difficulty": 1,
+    "type": "dt",
+    "level": "NB-TH",
+    "question": "Điền từ còn thiếu vào câu tục ngữ: 'Ăn quả nhớ kẻ trồng ...'",
+    "answer": "cây",
+    "explanation": "Câu tục ngữ đầy đủ là 'Ăn quả nhớ kẻ trồng cây'."
+  },
+  {
+    "id": "l4_c1_v_noi_001",
+    "grade": 4,
+    "subject": "v",
+    "difficulty": 1,
+    "type": "noi",
+    "level": "NB-TH",
+    "question": "Nối từ ở cột trái với từ loại tương ứng ở cột phải:",
+    "matchingLeft": [
+      "Học sinh",
+      "Chăm chỉ",
+      "Đọc sách"
+    ],
+    "matchingRight": [
+      "Danh từ",
+      "Tính từ",
+      "Động từ"
+    ],
+    "correctMatches": {
+      "Học sinh": "Danh từ",
+      "Chăm chỉ": "Tính từ",
+      "Đọc sách": "Động từ"
+    },
+    "explanation": "Phân loại từ loại Tiếng Việt cơ bản Lớp 4."
+  },
+  {
+    "id": "l4_c1_v_sx_001",
+    "grade": 4,
+    "subject": "v",
+    "difficulty": 1,
+    "type": "sx",
+    "level": "NB-TH",
+    "question": "Sắp xếp các từ sau thành câu tục ngữ nói về lòng nhân hậu:",
+    "sequenceItems": [
+      "như",
+      "Thương người",
+      "thể",
+      "thương thân"
+    ],
+    "correctSequence": [
+      "Thương người",
+      "như",
+      "thể",
+      "thương thân"
+    ],
+    "explanation": "Câu tục ngữ 'Thương người như thể thương thân'."
+  },
+
+  {
+    "id": "l4_c1_tta_tn_001",
+    "grade": 4,
+    "subject": "tta",
+    "difficulty": 1,
+    "type": "tn",
+    "level": "NB-TH",
+    "question": "Math in English: What is the sum of 120 and 380?",
+    "options": [
+      "500",
+      "480",
+      "520",
+      "400"
+    ],
+    "answer": 0,
+    "explanation": "120 + 380 = 500."
+  },
+  {
+    "id": "l4_c1_tta_tn_002",
+    "grade": 4,
+    "subject": "tta",
+    "difficulty": 1,
+    "type": "tn",
+    "level": "NB-TH",
+    "question": "How many sides does a rectangle have?",
+    "options": [
+      "4",
+      "3",
+      "5",
+      "6"
+    ],
+    "answer": 0,
+    "explanation": "A rectangle has 4 sides."
+  },
+  {
+    "id": "l4_c1_tta_tn_003",
+    "grade": 4,
+    "subject": "tta",
+    "difficulty": 1,
+    "type": "tn",
+    "level": "NB-TH",
+    "question": "Which of the following is an EVEN number?",
+    "options": [
+      "24",
+      "15",
+      "33",
+      "47"
+    ],
+    "answer": 0,
+    "explanation": "24 ends with 4, so it is an even number."
+  },
+  {
+    "id": "l4_c1_tta_chon_001",
+    "grade": 4,
+    "subject": "tta",
+    "difficulty": 1,
+    "type": "chon",
+    "level": "NB-TH",
+    "question": "Select ALL numbers greater than 100:",
+    "options": [
+      "125",
+      "85",
+      "210",
+      "99",
+      "150"
+    ],
+    "correctAnswersList": [
+      "125",
+      "210",
+      "150"
+    ],
+    "explanation": "125, 210, and 150 are greater than 100."
+  },
+  {
+    "id": "l4_c1_tta_dt_001",
+    "grade": 4,
+    "subject": "tta",
+    "difficulty": 1,
+    "type": "dt",
+    "level": "NB-TH",
+    "question": "Fill in the number: 50 multiplied by 4 equals ...",
+    "answer": "200",
+    "explanation": "50 x 4 = 200."
+  },
+  {
+    "id": "l4_c1_tta_dt_002",
+    "grade": 4,
+    "subject": "tta",
+    "difficulty": 1,
+    "type": "dt",
+    "level": "NB-TH",
+    "question": "Fill in the number: 360 divided by 6 equals ...",
+    "answer": "60",
+    "explanation": "360 / 6 = 60."
+  },
+  {
+    "id": "l4_c1_tta_noi_001",
+    "grade": 4,
+    "subject": "tta",
+    "difficulty": 1,
+    "type": "noi",
+    "level": "NB-TH",
+    "question": "Match the English Math terms with their Vietnamese meanings:",
+    "matchingLeft": [
+      "Addition",
+      "Subtraction",
+      "Multiplication"
+    ],
+    "matchingRight": [
+      "Phép cộng",
+      "Phép trừ",
+      "Phép nhân"
+    ],
+    "correctMatches": {
+      "Addition": "Phép cộng",
+      "Subtraction": "Phép trừ",
+      "Multiplication": "Phép nhân"
+    },
+    "explanation": "Math terminology in English."
+  },
+  {
+    "id": "l4_c1_tta_sx_001",
+    "grade": 4,
+    "subject": "tta",
+    "difficulty": 1,
+    "type": "sx",
+    "level": "NB-TH",
+    "question": "Arrange numbers in ascending order:",
+    "sequenceItems": [
+      "50",
+      "10",
+      "30",
+      "20"
+    ],
+    "correctSequence": [
+      "10",
+      "20",
+      "30",
+      "50"
+    ],
+    "explanation": "Ascending order means from smallest to largest."
+  },
+
+  {
+    "id": "l4_c1_a_tn_001",
+    "grade": 4,
+    "subject": "a",
+    "difficulty": 1,
+    "type": "tn",
+    "level": "NB-TH",
+    "question": "What would you like to be in the future? - I'd like to be ______ because I want to design houses.",
+    "options": [
+      "an architect",
+      "a doctor",
+      "a pilot",
+      "a teacher"
+    ],
+    "answer": 0,
+    "explanation": "An architect designs houses."
+  },
+  {
+    "id": "l4_c1_a_tn_002",
+    "grade": 4,
+    "subject": "a",
+    "difficulty": 1,
+    "type": "tn",
+    "level": "NB-TH",
+    "question": "How ______ do you practice speaking English? - Every day.",
+    "options": [
+      "often",
+      "many",
+      "much",
+      "old"
+    ],
+    "answer": 0,
+    "explanation": "Frequency question: How often + do/does + S + V?"
+  },
+  {
+    "id": "l4_c1_a_tn_003",
+    "grade": 4,
+    "subject": "a",
+    "difficulty": 1,
+    "type": "tn",
+    "level": "NB-TH",
+    "question": "Where did you go on holiday last summer? - We ______ to Phu Quoc Island by plane.",
+    "options": [
+      "went",
+      "go",
+      "going",
+      "goes"
+    ],
+    "answer": 0,
+    "explanation": "Past simple tense question 'did you go' -> answer 'went'."
+  },
+  {
+    "id": "l4_c1_a_tn_004",
+    "grade": 4,
+    "subject": "a",
+    "difficulty": 1,
+    "type": "tn",
+    "level": "NB-TH",
+    "question": "Why would you like to be a pilot? - ______ I want to fly planes in the sky.",
+    "options": [
+      "Because",
+      "So",
+      "Although",
+      "But"
+    ],
+    "answer": 0,
+    "explanation": "Answer 'Why' question with 'Because'."
+  },
+  {
+    "id": "l4_c1_a_chon_001",
+    "grade": 4,
+    "subject": "a",
+    "difficulty": 1,
+    "type": "chon",
+    "level": "NB-TH",
+    "question": "Select ALL English words for school items:",
+    "options": [
+      "pencil",
+      "dog",
+      "ruler",
+      "cat",
+      "book"
+    ],
+    "correctAnswersList": [
+      "pencil",
+      "ruler",
+      "book"
+    ],
+    "explanation": "Pencil, ruler, and book are school items."
+  },
+  {
+    "id": "l4_c1_a_dt_001",
+    "grade": 4,
+    "subject": "a",
+    "difficulty": 1,
+    "type": "dt",
+    "level": "NB-TH",
+    "question": "Fill in the blank: How ______ are you? - I'm fine, thank you.",
+    "answer": "are",
+    "explanation": "Greeting question: How are you?"
+  },
+  {
+    "id": "l4_c1_a_noi_001",
+    "grade": 4,
+    "subject": "a",
+    "difficulty": 1,
+    "type": "noi",
+    "level": "NB-TH",
+    "question": "Match jobs with their duties:",
+    "matchingLeft": [
+      "Doctor",
+      "Teacher",
+      "Pilot"
+    ],
+    "matchingRight": [
+      "take care of patients",
+      "teach students in school",
+      "fly planes in the sky"
+    ],
+    "correctMatches": {
+      "Doctor": "take care of patients",
+      "Teacher": "teach students in school",
+      "Pilot": "fly planes in the sky"
+    },
+    "explanation": "Vocabulary for jobs and duties."
+  },
+  {
+    "id": "l4_c1_a_sx_001",
+    "grade": 4,
+    "subject": "a",
+    "difficulty": 1,
+    "type": "sx",
+    "level": "NB-TH",
+    "question": "Reorder words to make a complete sentence:",
+    "sequenceItems": [
+      "are",
+      "We",
+      "going",
+      "to",
+      "visit",
+      "Ha Long Bay"
+    ],
+    "correctSequence": [
+      "We",
+      "are",
+      "going",
+      "to",
+      "visit",
+      "Ha Long Bay"
+    ],
+    "explanation": "Near future structure: S + am/is/are + going to + V."
+  }
+]

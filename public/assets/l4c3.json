@@ -1,0 +1,62 @@
+[
+  {
+    "id": "l4_c3_001",
+    "grade": 4,
+    "subject": "t",
+    "difficulty": 3,
+    "type": "tn",
+    "level": "VDC",
+    "question": "Vòng Cấp Phường Lớp 4: Một hình chữ nhật có chu vi 48 cm, chiều dài hơn chiều rộng 4 cm. Tính diện tích hình chữ nhật đó?",
+    "options": ["140 cm²", "144 cm²", "160 cm²", "120 cm²"],
+    "answer": 0,
+    "explanation": "Nửa chu vi = 24 cm. Dài = (24+4)/2 = 14 cm, Rộng = 10 cm. S = 14 x 10 = 140 cm²."
+  },
+  {
+    "id": "l4_c3_002",
+    "grade": 4,
+    "subject": "tv",
+    "difficulty": 3,
+    "type": "tn",
+    "level": "VDC",
+    "question": "Trong câu 'Bầu trời đêm nay tràn ngập muôn ngàn vì sao lấp lánh', từ láy là từ nào?",
+    "options": ["Bầu trời", "Tràn ngập", "Vì sao", "Lấp lánh"],
+    "answer": 3,
+    "explanation": "'Lấp lánh' là từ láy âm đầu L."
+  },
+  {
+    "id": "l4_c3_003",
+    "grade": 4,
+    "subject": "t",
+    "difficulty": 3,
+    "type": "tn",
+    "level": "VDC",
+    "question": "Tính tổng của 10 số tự nhiên liên tiếp đầu tiên kể từ 1?",
+    "options": ["50", "55", "60", "45"],
+    "answer": 1,
+    "explanation": "1+2+3+4+5+6+7+8+9+10 = (1+10) x 10 / 2 = 55."
+  },
+  {
+    "id": "l4_c3_004",
+    "grade": 4,
+    "subject": "tta",
+    "difficulty": 3,
+    "type": "tn",
+    "level": "VDC",
+    "question": "Choose the correct sentence: She _____ to school every morning.",
+    "options": ["walk", "walks", "walking", "walked"],
+    "answer": 1,
+    "explanation": "She walks (Thì hiện tại đơn với chủ ngữ She)."
+  },
+  {
+    "id": "l4_c3_005",
+    "grade": 4,
+    "subject": "t",
+    "difficulty": 3,
+    "type": "tn",
+    "level": "VDC",
+    "question": "Số dư lớn nhất có thể có trong phép chia cho 7 là bao nhiêu?",
+    "options": ["5", "6", "7", "8"],
+    "answer": 1,
+    "explanation": "Phép chia cho 7 thì số dư lớn nhất là 6 (nhỏ hơn số chia 1 đơn vị)."
+  }
+]

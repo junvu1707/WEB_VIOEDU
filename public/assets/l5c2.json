@@ -1,0 +1,62 @@
+[
+  {
+    "id": "l5_c2_001",
+    "grade": 5,
+    "subject": "t",
+    "difficulty": 2,
+    "type": "tn",
+    "level": "VD",
+    "question": "Vòng Cấp Trường Lớp 5: Tính 25% của 120 kg?",
+    "options": ["30 kg", "25 kg", "40 kg", "50 kg"],
+    "answer": 0,
+    "explanation": "120 x 25% = 120 x 0.25 = 30 kg."
+  },
+  {
+    "id": "l5_c2_002",
+    "grade": 5,
+    "subject": "t",
+    "difficulty": 2,
+    "type": "tn",
+    "level": "VD",
+    "question": "Đổi 3,5 giờ ra phút?",
+    "options": ["210 phút", "180 phút", "200 phút", "150 phút"],
+    "answer": 0,
+    "explanation": "3.5 x 60 = 210 phút."
+  },
+  {
+    "id": "l5_c2_003",
+    "grade": 5,
+    "subject": "tv",
+    "difficulty": 2,
+    "type": "tn",
+    "level": "VD",
+    "question": "Trong câu 'Mùa xuân về, trăm hoa đua nở', chủ ngữ là gì?",
+    "options": ["Mùa xuân", "Trăm hoa", "Mùa xuân về", "Đua nở"],
+    "answer": 1,
+    "explanation": "'Trăm hoa' là chủ ngữ thực hiện hành động 'đua nở'. 'Mùa xuân về' là trạng ngữ."
+  },
+  {
+    "id": "l5_c2_004",
+    "grade": 5,
+    "subject": "tta",
+    "difficulty": 2,
+    "type": "tn",
+    "level": "VD",
+    "question": "What is the capital city of Vietnam?",
+    "options": ["Hanoi", "Ho Chi Minh City", "Da Nang", "Hue"],
+    "answer": 0,
+    "explanation": "Hanoi is the capital of Vietnam."
+  },
+  {
+    "id": "l5_c2_005",
+    "grade": 5,
+    "subject": "t",
+    "difficulty": 2,
+    "type": "tn",
+    "level": "VD",
+    "question": "Tính thể tích của hình lập phương có cạnh 4 cm?",
+    "options": ["64 cm³", "16 cm³", "48 cm³", "96 cm³"],
+    "answer": 0,
+    "explanation": "V = 4 x 4 x 4 = 64 cm³."
+  }
+]

@@ -1,0 +1,126 @@
+[
+  {
+    "id": "l7_c1_t_tn_001",
+    "grade": 7,
+    "subject": "t",
+    "difficulty": 1,
+    "type": "tn",
+    "question": "Khẳng định nào sau đây là đúng về tập hợp số hữu tỉ Q?",
+    "options": [
+      "Số hữu tỉ là số viết được dưới dạng phân số a/b với a, b ∈ Z, b ≠ 0.",
+      "Mọi số thực đều là số tự nhiên.",
+      "Số 0 không phải là số hữu tỉ.",
+      "Số hữu tỉ chỉ bao gồm các số nguyên dương."
+    ],
+    "answer": "Số hữu tỉ là số viết được dưới dạng phân số a/b với a, b ∈ Z, b ≠ 0.",
+    "explanation": "Định nghĩa chuẩn tập hợp số hữu tỉ Q."
+  },
+  {
+    "id": "l7_c1_t_tn_002",
+    "grade": 7,
+    "subject": "t",
+    "difficulty": 1,
+    "type": "tn",
+    "question": "Tính căn bậc hai số học: √81 = bao nhiêu?",
+    "options": ["9", "-9", "81", "18"],
+    "answer": "9",
+    "explanation": "Căn bậc hai số học của 81 là 9 (vì 9² = 81 và 9 > 0)."
+  },
+  {
+    "id": "l7_c1_t_chon_001",
+    "grade": 7,
+    "subject": "t",
+    "difficulty": 1,
+    "type": "chon",
+    "question": "Chọn TẤT CẢ các số hữu tỉ dương trong các số sau:",
+    "options": ["2/3", "(-3)/(-4)", "0", "-1/2", "5"],
+    "correctAnswersList": ["2/3", "(-3)/(-4)", "5"],
+    "explanation": "2/3 > 0; (-3)/(-4) = 3/4 > 0; 5 > 0."
+  },
+  {
+    "id": "l7_c1_t_dt_001",
+    "grade": 7,
+    "subject": "t",
+    "difficulty": 1,
+    "type": "dt",
+    "question": "Tính giá trị biểu thức: A = (-2/3)² + 5/9 = ...",
+    "answer": "1",
+    "explanation": "(-2/3)² = 4/9. Khi đó 4/9 + 5/9 = 9/9 = 1."
+  },
+  {
+    "id": "l7_c1_t_noi_001",
+    "grade": 7,
+    "subject": "t",
+    "difficulty": 1,
+    "type": "noi",
+    "question": "Nối hai tam giác bằng nhau theo các trường hợp:",
+    "matchingLeft": ["c-c-c", "c-g-c", "g-c-g"],
+    "matchingRight": ["Ba cặp cạnh tương ứng bằng nhau", "Hai cặp cạnh và góc kẹp giữa bằng nhau", "Một cặp cạnh và hai góc kề bằng nhau"],
+    "correctMatches": {
+      "c-c-c": "Ba cặp cạnh tương ứng bằng nhau",
+      "c-g-c": "Hai cặp cạnh và góc kẹp giữa bằng nhau",
+      "g-c-g": "Một cặp cạnh và hai góc kề bằng nhau"
+    },
+    "explanation": "Các trường hợp bằng nhau của tam giác."
+  },
+  {
+    "id": "l7_c1_t_sx_001",
+    "grade": 7,
+    "subject": "t",
+    "difficulty": 1,
+    "type": "sx",
+    "question": "Sắp xếp các số hữu tỉ sau theo thứ tự từ bé đến lớn:",
+    "sequenceItems": ["1/2", "-3/4", "0", "-1.5"],
+    "correctSequence": ["-1.5", "-3/4", "0", "1/2"],
+    "explanation": "So sánh giá trị các số hữu tỉ trên trục số."
+  },
+
+  {
+    "id": "l7_c1_a_tn_001",
+    "grade": 7,
+    "subject": "a",
+    "difficulty": 1,
+    "type": "tn",
+    "question": "My sister enjoys ______ pictures of nature in her free time.",
+    "options": ["painting", "paint", "painted", "paints"],
+    "answer": "painting",
+    "explanation": "Structure: enjoy + V-ing."
+  },
+  {
+    "id": "l7_c1_a_dt_001",
+    "grade": 7,
+    "subject": "a",
+    "difficulty": 1,
+    "type": "dt",
+    "question": "Fill in the blank: You should eat more vegetables and drink enough water to stay ______.",
+    "answer": "healthy",
+    "explanation": "Phrase: stay healthy."
+  },
+  {
+    "id": "l7_c1_a_noi_001",
+    "grade": 7,
+    "subject": "a",
+    "difficulty": 1,
+    "type": "noi",
+    "question": "Match health problems with advice:",
+    "matchingLeft": ["I have a toothache", "I have a sore throat", "I feel tired"],
+    "matchingRight": ["go to the dentist", "drink warm water", "get enough sleep"],
+    "correctMatches": {
+      "I have a toothache": "go to the dentist",
+      "I have a sore throat": "drink warm water",
+      "I feel tired": "get enough sleep"
+    },
+    "explanation": "Health issues and medical advice."
+  },
+  {
+    "id": "l7_c1_a_sx_001",
+    "grade": 7,
+    "subject": "a",
+    "difficulty": 1,
+    "type": "sx",
+    "question": "Reorder words to make a complete advice sentence:",
+    "sequenceItems": ["You", "shouldn't", "eat", "too", "much", "junk", "food"],
+    "correctSequence": ["You", "shouldn't", "eat", "too", "much", "junk", "food"],
+    "explanation": "Health advice: S + shouldn't + V + too much + noun."
+  }
+]

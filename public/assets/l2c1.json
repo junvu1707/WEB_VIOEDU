@@ -1,0 +1,241 @@
+[
+  {
+    "id": "l2_c1_t_tn_001",
+    "grade": 2,
+    "subject": "t",
+    "difficulty": 1,
+    "type": "tn",
+    "question": "Kết quả của phép tính 25 + 34 là bao nhiêu?",
+    "options": ["59", "58", "69", "57"],
+    "answer": "59",
+    "explanation": "25 + 34 = (20 + 30) + (5 + 4) = 50 + 9 = 59."
+  },
+  {
+    "id": "l2_c1_t_tn_002",
+    "grade": 2,
+    "subject": "t",
+    "difficulty": 1,
+    "type": "tn",
+    "question": "Một ngày có bao nhiêu giờ?",
+    "options": ["24 giờ", "12 giờ", "20 giờ", "48 giờ"],
+    "answer": "24 giờ",
+    "explanation": "Một ngày đêm gồm 24 giờ."
+  },
+  {
+    "id": "l2_c1_t_tn_003",
+    "grade": 2,
+    "subject": "t",
+    "difficulty": 1,
+    "type": "tn",
+    "question": "Thừa số thứ nhất là 2, thừa số thứ hai là 5. Tích là bao nhiêu?",
+    "options": ["10", "7", "3", "12"],
+    "answer": "10",
+    "explanation": "Tích = 2 x 5 = 10."
+  },
+  {
+    "id": "l2_c1_t_chon_001",
+    "grade": 2,
+    "subject": "t",
+    "difficulty": 1,
+    "type": "chon",
+    "question": "Chọn TẤT CẢ các phép tính có kết quả lớn hơn 50:",
+    "options": ["30 + 25", "40 + 15", "20 + 25", "10 + 35", "35 + 20"],
+    "correctAnswersList": ["30 + 25", "40 + 15", "35 + 20"],
+    "explanation": "30 + 25 = 55; 40 + 15 = 55; 35 + 20 = 55 (tất cả > 50)."
+  },
+  {
+    "id": "l2_c1_t_dt_001",
+    "grade": 2,
+    "subject": "t",
+    "difficulty": 1,
+    "type": "dt",
+    "question": "Điền số thích hợp: 5 dm = ... cm",
+    "answer": "50",
+    "explanation": "1 dm = 10 cm nên 5 dm = 50 cm."
+  },
+  {
+    "id": "l2_c1_t_noi_001",
+    "grade": 2,
+    "subject": "t",
+    "difficulty": 1,
+    "type": "noi",
+    "question": "Nối phép tính nhân với kết quả tương ứng:",
+    "matchingLeft": ["2 x 4", "5 x 3", "2 x 9"],
+    "matchingRight": ["8", "15", "18"],
+    "correctMatches": {
+      "2 x 4": "8",
+      "5 x 3": "15",
+      "2 x 9": "18"
+    },
+    "explanation": "Bảng nhân 2 và bảng nhân 5 Lớp 2."
+  },
+  {
+    "id": "l2_c1_t_sx_001",
+    "grade": 2,
+    "subject": "t",
+    "difficulty": 1,
+    "type": "sx",
+    "question": "Sắp xếp các số sau theo thứ tự giảm dần (từ lớn đến bé):",
+    "sequenceItems": ["45", "89", "12", "67"],
+    "correctSequence": ["89", "67", "45", "12"],
+    "explanation": "So sánh các số có 2 chữ số."
+  },
+
+  {
+    "id": "l2_c1_v_tn_001",
+    "grade": 2,
+    "subject": "v",
+    "difficulty": 1,
+    "type": "tn",
+    "question": "Bộ phận trả lời cho câu hỏi 'Ai?' trong câu 'Bác sĩ đang khám bệnh' là gì?",
+    "options": ["Bác sĩ", "khám bệnh", "đang khám", "bệnh nhân"],
+    "answer": "Bác sĩ",
+    "explanation": "Bác sĩ trả lời cho câu hỏi Ai/Con gì/Cái gì."
+  },
+  {
+    "id": "l2_c1_v_chon_001",
+    "grade": 2,
+    "subject": "v",
+    "difficulty": 1,
+    "type": "chon",
+    "question": "Chọn TẤT CẢ các từ chỉ hoạt động của học sinh trong giờ ra chơi:",
+    "options": ["chạy nhảy", "đá cầu", "nhảy dây", "ngủ gật", "viết bài"],
+    "correctAnswersList": ["chạy nhảy", "đá cầu", "nhảy dây"],
+    "explanation": "Chạy nhảy, đá cầu, nhảy dây là các trò chơi thể thao giờ ra chơi."
+  },
+  {
+    "id": "l2_c1_v_dt_001",
+    "grade": 2,
+    "subject": "v",
+    "difficulty": 1,
+    "type": "dt",
+    "question": "Điền từ thích hợp vào câu: 'Kính yêu ông ...', ngẩng đầu vươn vai.",
+    "answer": "bà",
+    "explanation": "Từ đúng là 'ông bà'."
+  },
+  {
+    "id": "l2_c1_v_noi_001",
+    "grade": 2,
+    "subject": "v",
+    "difficulty": 1,
+    "type": "noi",
+    "question": "Nối từ chỉ người với công việc phù hợp:",
+    "matchingLeft": ["Thầy giáo", "Bác sĩ", "Nông dân"],
+    "matchingRight": ["giảng bài trên lớp", "chữa bệnh cho bệnh nhân", "cày cấy trên đồng ruộng"],
+    "correctMatches": {
+      "Thầy giáo": "giảng bài trên lớp",
+      "Bác sĩ": "chữa bệnh cho bệnh nhân",
+      "Nông dân": "cày cấy trên đồng ruộng"
+    },
+    "explanation": "Mối quan hệ giữa nghề nghiệp và công việc."
+  },
+  {
+    "id": "l2_c1_v_sx_001",
+    "grade": 2,
+    "subject": "v",
+    "difficulty": 1,
+    "type": "sx",
+    "question": "Sắp xếp các từ sau thành câu cảm thán hoàn chỉnh:",
+    "sequenceItems": ["Cảnh", "đẹp", "quá", "biển"],
+    "correctSequence": ["Cảnh", "biển", "đẹp", "quá"],
+    "explanation": "Câu cảm thán khen bộc lộ cảm xúc."
+  },
+
+  {
+    "id": "l2_c1_tta_tn_001",
+    "grade": 2,
+    "subject": "tta",
+    "difficulty": 1,
+    "type": "tn",
+    "question": "Math in English: What is 5 multiplied by 4?",
+    "options": ["20", "15", "25", "10"],
+    "answer": "20",
+    "explanation": "5 x 4 = 20."
+  },
+  {
+    "id": "l2_c1_tta_dt_001",
+    "grade": 2,
+    "subject": "tta",
+    "difficulty": 1,
+    "type": "dt",
+    "question": "Fill in the number: 45 minus 15 equals ...",
+    "answer": "30",
+    "explanation": "45 - 15 = 30."
+  },
+  {
+    "id": "l2_c1_tta_noi_001",
+    "grade": 2,
+    "subject": "tta",
+    "difficulty": 1,
+    "type": "noi",
+    "question": "Match Math words with Vietnamese meanings:",
+    "matchingLeft": ["Plus", "Minus", "Equal"],
+    "matchingRight": ["Cộng", "Trừ", "Bằng"],
+    "correctMatches": {
+      "Plus": "Cộng",
+      "Minus": "Trừ",
+      "Equal": "Bằng"
+    },
+    "explanation": "Basic math operation vocabulary."
+  },
+
+  {
+    "id": "l2_c1_a_tn_001",
+    "grade": 2,
+    "subject": "a",
+    "difficulty": 1,
+    "type": "tn",
+    "question": "What is the English word for 'Quả táo'?",
+    "options": ["Apple", "Banana", "Orange", "Grape"],
+    "answer": "Apple",
+    "explanation": "Apple means 'Quả táo'."
+  },
+  {
+    "id": "l2_c1_a_chon_001",
+    "grade": 2,
+    "subject": "a",
+    "difficulty": 1,
+    "type": "chon",
+    "question": "Select ALL family member words in English:",
+    "options": ["Father", "Mother", "Sister", "Pencil", "Desk"],
+    "correctAnswersList": ["Father", "Mother", "Sister"],
+    "explanation": "Father, Mother, Sister are family members."
+  },
+  {
+    "id": "l2_c1_a_dt_001",
+    "grade": 2,
+    "subject": "a",
+    "difficulty": 1,
+    "type": "dt",
+    "question": "Fill in the missing letter: B _ o k (Quyển sách)",
+    "answer": "o",
+    "explanation": "Book is spelled B-O-O-K."
+  },
+  {
+    "id": "l2_c1_a_noi_001",
+    "grade": 2,
+    "subject": "a",
+    "difficulty": 1,
+    "type": "noi",
+    "question": "Match English words with Vietnamese meanings:",
+    "matchingLeft": ["Dog", "Cat", "Bird"],
+    "matchingRight": ["Con chó", "Con mèo", "Con chim"],
+    "correctMatches": {
+      "Dog": "Con chó",
+      "Cat": "Con mèo",
+      "Bird": "Con chim"
+    },
+    "explanation": "Animal vocabulary."
+  },
+  {
+    "id": "l2_c1_a_sx_001",
+    "grade": 2,
+    "subject": "a",
+    "difficulty": 1,
+    "type": "sx",
+    "question": "Reorder words to make a complete sentence:",
+    "sequenceItems": ["love", "I", "my", "family"],
+    "correctSequence": ["I", "love", "my", "family"],
+    "explanation": "Sentence: I love my family."
+  }
+]
