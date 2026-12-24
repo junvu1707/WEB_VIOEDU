@@ -513,7 +513,7 @@
 
     <script>
         let currentGrade = 4;
-        let freeRounds = 3;
+        let freeRounds = 18; // Tự động mở toàn bộ 18 vòng thi
         let freeDurationMins = 30;
         let isVip = false;
         let studentName = "Cô bé dễ thương";
@@ -601,7 +601,7 @@
 
                 let cardsHtml = '';
                 for (let r = stg.range[0]; r <= stg.range[1]; r++) {
-                    const isUnlocked = isVip || r <= freeRounds;
+                    const isUnlocked = true; // Tự động mở tất cả các vòng không cần khóa
                     cardsHtml += `
                         <div class="${isUnlocked ? 'card-unlocked' : 'card-locked'} space-y-2">
                             <span class="${isUnlocked ? 'top-badge-unlocked' : 'top-badge-locked'}">
