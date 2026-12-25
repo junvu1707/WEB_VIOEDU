@@ -210,45 +210,13 @@ export default function App() {
     return list;
   };
 
-  const handleStartExam = async (roundNum: number) => {
+  const handleStartExam = (roundNum: number) => {
     setActiveExamRound(roundNum);
     setCurrentQuestionIndex(0);
     setSelectedAnswers({});
     setTimeLeft(freeDurationMins * 60);
     setIsExamFinished(false);
     setExamScore(null);
-
-    try {
-      const jsonFile = `assets/l${currentGrade}c1.json`;
-      const res = await fetch(jsonFile);
-      if (res.ok) {
-        const rawData = await res.json();
-        if (Array.isArray(rawData) && rawData.length > 0) {
-          const mappedQuestions: Question[] = rawData.map((item: any, idx: number) => {
-            const options = item.options || ["A", "B", "C", "D"];
-            let correctIdx = 0;
-            if (item.answer) {
-              const foundIdx = options.findIndex((opt: string) => opt.toString().trim().toLowerCase() === item.answer.toString().trim().toLowerCase());
-              if (foundIdx !== -1) correctIdx = foundIdx;
-            }
-            return {
-              id: idx + 1,
-              question: item.question || `Câu hỏi số ${idx + 1}`,
-              options: options,
-              correctAnswer: correctIdx,
-              explanation: item.explanation || "Giải thích chi tiết theo chương trình VioEdu."
-            };
-          });
-          if (mappedQuestions.length > 0) {
-            setQuestions(mappedQuestions.slice(0, 15));
-            return;
-          }
-        }
-      }
-    } catch (e) {
-      console.warn("JSON fetch failed or not found, using robust built-in generator", e);
-    }
-
     setQuestions(generateRichQuestions(currentGrade, roundNum, examOption));
   };
 
