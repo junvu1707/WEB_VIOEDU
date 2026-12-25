@@ -131,6 +131,89 @@ export default function App() {
     return () => clearInterval(timer);
   }, [activeExamRound, isExamFinished]);
 
+  const generateRichQuestions = (grade: number, round: number, option: string): Question[] => {
+    const list: Question[] = [];
+    for (let i = 1; i <= 15; i++) {
+      let q = "";
+      let opts: string[] = [];
+      let ansIdx = 0;
+      let explanation = "";
+
+      if (grade === 1) {
+        const a = (i * 3) % 8 + 1;
+        const b = (i * 2) % 5 + 1;
+        q = `[Lớp 1 - Vòng ${round}] Câu ${i}: Kết quả của phép tính ${a} + ${b} = ?`;
+        const correctVal = a + b;
+        opts = [String(correctVal - 1), String(correctVal), String(correctVal + 1), String(correctVal + 2)];
+        ansIdx = 1;
+        explanation = `${a} cộng với ${b} bằng ${correctVal}.`;
+      } else if (grade === 2) {
+        const a = (i * 4) % 15 + 5;
+        const b = (i * 3) % 9 + 2;
+        q = `[Lớp 2 - Vòng ${round}] Câu ${i}: Tính giá trị: ${a} + ${b} - 3 = ?`;
+        const correctVal = a + b - 3;
+        opts = [String(correctVal - 2), String(correctVal), String(correctVal + 2), String(correctVal + 4)];
+        ansIdx = 1;
+        explanation = `Thực hiện từ trái sang phải: ${a} + ${b} = ${a+b}, trừ đi 3 bằng ${correctVal}.`;
+      } else if (grade === 3) {
+        const a = (i * 5) % 8 + 2;
+        const b = (i * 3) % 7 + 2;
+        q = `[Lớp 3 - Vòng ${round}] Câu ${i}: Tìm x biết x : ${a} = ${b}`;
+        const correctVal = a * b;
+        opts = [String(correctVal - 3), String(correctVal), String(correctVal + 4), String(correctVal + 5)];
+        ansIdx = 1;
+        explanation = `x = ${b} × ${a} = ${correctVal}.`;
+      } else if (grade === 4) {
+        const a = (i * 7) % 12 + 3;
+        const b = (i * 4) % 6 + 2;
+        q = `[Lớp 4 - Vòng ${round}] Câu ${i}: Quy đồng mẫu số và tính: ${a}/4 + ${b}/4 = ?`;
+        const sum = a + b;
+        opts = [`${sum}/8`, `${sum}/4`, `${sum+1}/4`, `${sum-1}/4`];
+        ansIdx = 1;
+        explanation = `Cùng mẫu số 4, tử cộng tử: (${a} + ${b})/4 = ${sum}/4.`;
+      } else if (grade === 5) {
+        const a = (i * 2) % 9 + 2;
+        q = `[Lớp 5 - Vòng ${round}] Câu ${i}: Chuyển phân số ${a}/10 thành số thập phân:`;
+        const dec = (a / 10).toFixed(1);
+        opts = [`0.${a+1}`, dec, `1.${a}`, `${a}.0`];
+        ansIdx = 1;
+        explanation = `${a} chia 10 bằng ${dec}.`;
+      } else if (grade === 6) {
+        q = `[Lớp 6 - Vòng ${round}] Câu ${i}: Tìm ước chung lớn nhất của ${i * 4} và ${i * 6}?`;
+        const ucln = i * 2;
+        opts = [String(ucln), String(ucln * 2), String(ucln + 2), String(Math.max(1, ucln - 2))];
+        ansIdx = 0;
+        explanation = `Ước chung lớn nhất của ${i * 4} và ${i * 6} là ${ucln}.`;
+      } else if (grade === 7) {
+        q = `[Lớp 7 - Vòng ${round}] Câu ${i}: Tính giá trị biểu thức A = (-3)². (${i} - 2) = ?`;
+        const val = 9 * (i - 2);
+        opts = [String(val), String(-val), String(val + 5), String(val - 3)];
+        ansIdx = 0;
+        explanation = `(-3)² = 9, nhân với (${i} - 2) bằng ${val}.`;
+      } else if (grade === 8) {
+        q = `[Lớp 8 - Vòng ${round}] Câu ${i}: Phân tích đa thức thành nhân tử: x² - ${i * i} = ?`;
+        opts = [`(x - ${i})(x + ${i})`, `(x - ${i})²`, `(x + ${i})²`, `x(x - ${i})`];
+        ansIdx = 0;
+        explanation = `Áp dụng hằng đẳng thức hiệu hai bình phương: a² - b² = (a-b)(a+b).`;
+      } else {
+        q = `[Lớp ${grade} - Vòng ${round}] Câu ${i}: Giải phương trình đại số nâng cao số ${i}. Nghiệm x = ?`;
+        const xVal = i;
+        opts = [String(xVal), String(xVal + 2), String(xVal - 1), String(xVal * 2)];
+        ansIdx = 0;
+        explanation = `Thay nghiệm x = ${xVal} vào phương trình ta thấy thỏa mãn điều kiện bài toán.`;
+      }
+
+      list.push({
+        id: i,
+        question: q,
+        options: opts,
+        correctAnswer: ansIdx,
+        explanation: explanation
+      });
+    }
+    return list;
+  };
+
   const handleStartExam = async (roundNum: number) => {
     setActiveExamRound(roundNum);
     setCurrentQuestionIndex(0);
@@ -160,48 +243,18 @@ export default function App() {
               explanation: item.explanation || "Giải thích chi tiết theo chương trình VioEdu."
             };
           });
-          setQuestions(mappedQuestions.slice(0, 15));
-          return;
+          if (mappedQuestions.length > 0) {
+            setQuestions(mappedQuestions.slice(0, 15));
+            return;
+          }
         }
       }
     } catch (e) {
-      console.warn("Could not load json question file, using fallback generator", e);
+      console.warn("JSON fetch failed or not found, using robust built-in generator", e);
     }
 
-    // Fallback generator
-    const sampleQuestions: Question[] = [];
-    const subjectsName = examOption === 'kethop' ? 'Toán & Tiếng Việt' : 'Tiếng Anh';
-    for (let i = 1; i <= 10; i++) {
-      let qText = `[Lớp ${currentGrade} - Vòng ${roundNum}] Câu hỏi số ${i} môn ${subjectsName}: `;
-      let opts = [];
-      let correct = 0;
-      if (currentGrade <= 3) {
-        const a = Math.floor(Math.random() * 20) + 1;
-        const b = Math.floor(Math.random() * 20) + 1;
-        qText += `Tính giá trị của biểu thức: ${a} + ${b} × 2 = ?`;
-        const ans = a + b * 2;
-        opts = [String(ans - 2), String(ans), String(ans + 3), String(ans + 5)];
-        correct = 1;
-      } else if (currentGrade <= 6) {
-        const x = Math.floor(Math.random() * 9) + 2;
-        const y = Math.floor(Math.random() * 9) + 2;
-        qText += `Tìm số x biết: x × ${x} = ${x * y}`;
-        opts = [String(y - 1), String(y + 2), String(y), String(y * 2)];
-        correct = 2;
-      } else {
-        qText += `Rút gọn phân số hoặc giải phương trình đại số cơ bản cho lớp ${currentGrade}. Kết quả nào sau đây là đúng?`;
-        opts = ["A. 15", "B. 24", "C. 36", "D. 48"];
-        correct = 1;
-      }
-      sampleQuestions.push({
-        id: i,
-        question: qText,
-        options: opts,
-        correctAnswer: correct,
-        explanation: "Lời giải chi tiết: Áp dụng quy tắc tính toán trong chương trình VioEdu."
-      });
-    }
-    setQuestions(sampleQuestions);
+    // Guaranteed fallback generator
+    setQuestions(generateRichQuestions(currentGrade, roundNum, examOption));
   };
 
   const handleSelectAnswer = (qIndex: number, optIndex: number) => {
