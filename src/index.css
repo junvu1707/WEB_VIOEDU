@@ -1,0 +1,180 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+body {
+  background-color: #FFFBEB;
+  min-height: 100vh;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  color: #1e293b;
+}
+
+.header-top-banner {
+  background: linear-gradient(90deg, #F87171 0%, #FB923C 100%);
+  padding: 10px 16px;
+}
+
+.pill-gold {
+  background-color: #FEF3C7;
+  border: 1px solid #F59E0B;
+  color: #92400E;
+  font-weight: 800;
+}
+
+.pill-green {
+  background-color: #DCFCE7;
+  border: 1px solid #16A34A;
+  color: #166534;
+  font-weight: 800;
+}
+
+.square-control-btn {
+  background-color: #FEF3C7;
+  border: 1px solid #F59E0B;
+  border-radius: 8px;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  cursor: pointer;
+  transition: transform 0.1s ease;
+}
+.square-control-btn:hover {
+  transform: scale(1.05);
+}
+
+.avatar-frame {
+  width: 68px;
+  height: 68px;
+  border-radius: 9999px;
+  border: 2.5px solid #F59E0B;
+  background: #FFFFFF;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.logo-frame {
+  width: 72px;
+  height: 72px;
+  border-radius: 9999px;
+  border: 2.5px solid #F59E0B;
+  background: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.hero-main-card {
+  background: #FFFFFF;
+  border: 2px solid #FDE047;
+  border-radius: 22px;
+  padding: 18px;
+  box-shadow: 0 4px 12px rgba(245, 158, 11, 0.08);
+}
+
+.grade-pill-active {
+  background: #DC2626;
+  color: #FFFFFF;
+  border: 1.5px solid #B91C1C;
+  border-radius: 12px;
+  font-weight: 800;
+  padding: 6px 16px;
+  box-shadow: 0 2px 6px rgba(220, 38, 38, 0.3);
+}
+
+.grade-pill-inactive {
+  background: #E0F2FE;
+  color: #0369A1;
+  border: 1.5px solid #38BDF8;
+  border-radius: 12px;
+  font-weight: 800;
+  padding: 6px 16px;
+  transition: background 0.15s ease;
+}
+.grade-pill-inactive:hover {
+  background: #BAE6FD;
+}
+
+.opt-card-active {
+  background: #EA580C;
+  color: #FFFFFF;
+  border-radius: 16px;
+  padding: 14px;
+  text-align: center;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(234, 88, 12, 0.3);
+}
+
+.opt-card-inactive {
+  background: #E0F2FE;
+  color: #0369A1;
+  border: 2px solid #38BDF8;
+  border-radius: 16px;
+  padding: 14px;
+  text-align: center;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+.opt-card-inactive:hover {
+  background: #BAE6FD;
+}
+
+.stage-title-pill {
+  background: #E0F2FE;
+  border: 1.5px solid #BAE6FD;
+  color: #0369A1;
+  border-radius: 14px;
+  padding: 10px 16px;
+  font-weight: 900;
+  font-size: 15px;
+}
+
+.card-unlocked {
+  background: #FFFFFF;
+  border: 2px solid #A7F3D0;
+  border-radius: 18px;
+  position: relative;
+  padding: 16px 12px 12px 12px;
+  text-align: center;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.card-unlocked:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(16, 185, 129, 0.15);
+}
+
+.top-badge-unlocked {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #10B981;
+  color: #FFFFFF;
+  font-size: 10.5px;
+  font-weight: 800;
+  padding: 2px 12px;
+  border-radius: 9999px;
+  box-shadow: 0 2px 4px rgba(16, 185, 129, 0.3);
+}
+
+.btn-kham-pha-orange {
+  background: #F59E0B;
+  color: #FFFFFF;
+  border-radius: 12px;
+  font-weight: 800;
+  padding: 7px 0;
+  width: 100%;
+  font-size: 12px;
+  box-shadow: 0 2px 6px rgba(245, 158, 11, 0.3);
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+.btn-kham-pha-orange:hover {
+  background: #D97706;
+}
