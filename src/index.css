@@ -10,7 +10,8 @@ body {
 
 .header-top-banner {
   background: linear-gradient(90deg, #F87171 0%, #FB923C 100%);
-  padding: 10px 16px;
+  padding: 10px 12px;
+  flex-wrap: nowrap;
 }
 
 .pill-gold {
@@ -31,43 +32,66 @@ body {
   background-color: #FEF3C7;
   border: 1px solid #F59E0B;
   border-radius: 8px;
-  width: 28px;
-  height: 28px;
+  width: 26px;
+  height: 26px;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 13px;
+  font-size: 12px;
   cursor: pointer;
   transition: transform 0.1s ease;
+  flex-shrink: 0;
 }
 .square-control-btn:hover {
   transform: scale(1.05);
 }
 
 .avatar-frame {
-  width: 68px;
-  height: 68px;
+  width: 52px;
+  height: 52px;
+  min-width: 52px;
+  min-height: 52px;
   border-radius: 9999px;
-  border: 2.5px solid #F59E0B;
+  border: 2px solid #F59E0B;
   background: #FFFFFF;
   overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  flex-shrink: 0;
+}
+@media (min-width: 640px) {
+  .avatar-frame {
+    width: 68px;
+    height: 68px;
+    min-width: 68px;
+    min-height: 68px;
+  }
 }
 
 .logo-frame {
-  width: 72px;
-  height: 72px;
+  width: 52px;
+  height: 52px;
+  min-width: 52px;
+  min-height: 52px;
   border-radius: 9999px;
-  border: 2.5px solid #F59E0B;
+  border: 2px solid #F59E0B;
   background: #FFFFFF;
   display: flex;
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  flex-shrink: 0;
+}
+@media (min-width: 640px) {
+  .logo-frame {
+    width: 72px;
+    height: 72px;
+    min-width: 72px;
+    min-height: 72px;
+  }
 }
 
 .hero-main-card {

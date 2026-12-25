@@ -96,7 +96,7 @@ export default function App() {
   const [questions, setQuestions] = useState<Question[]>([]);
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState<number>(0);
   const [selectedAnswers, setSelectedAnswers] = useState<{ [qIndex: number]: number }>({});
-  const [timeLeft, setTimeLeft] = useState<number>(1800); // 30 mins
+  const [timeLeft, setTimeLeft] = useState<number>(1800);
   const [isExamFinished, setIsExamFinished] = useState<boolean>(false);
   const [examScore, setExamScore] = useState<{ correct: number; total: number; stars: number } | null>(null);
 
@@ -106,16 +106,12 @@ export default function App() {
   const [parentPassInput, setParentPassInput] = useState<string>('');
   const [activationMessage, setActivationMessage] = useState<{ text: string; success: boolean } | null>(null);
 
-  // Admin settings state
-  const [adminFreeRounds, setAdminFreeRounds] = useState<number>(18);
-
   const isAdmin = studentName.toLowerCase() === 'junvu';
   const isUyenLp = studentName.trim().toLowerCase() === "uyenlp1310" && (currentGrade === 4 || currentGrade === 5);
 
   const activeChibi = CHIBI_LIST.find(c => c.id === activeAvatarId) || CHIBI_LIST[1];
   const avatarImgUrl = `assets/chibi/${activeChibi.file}`;
 
-  // Timer effect for Exam
   useEffect(() => {
     if (activeExamRound === null || isExamFinished) return;
     const timer = setInterval(() => {
@@ -253,7 +249,6 @@ export default function App() {
       console.warn("JSON fetch failed or not found, using robust built-in generator", e);
     }
 
-    // Guaranteed fallback generator
     setQuestions(generateRichQuestions(currentGrade, roundNum, examOption));
   };
 
@@ -306,7 +301,6 @@ export default function App() {
       success: true 
     });
 
-    // FormSubmit integration
     fetch('https://formsubmit.co/ajax/junvu1707@gmail.com', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -326,7 +320,6 @@ export default function App() {
     }, 1600);
   };
 
-  // If inside an active exam screen
   if (activeExamRound !== null) {
     if (isExamFinished && examScore) {
       return (
@@ -377,7 +370,6 @@ export default function App() {
 
     return (
       <div className="max-w-3xl mx-auto p-4 md:p-6 space-y-4">
-        {/* Exam Header */}
         <div className="bg-white rounded-2xl p-4 border-2 border-amber-300 shadow-sm flex items-center justify-between">
           <div className="flex items-center space-x-3">
             <button 
@@ -397,7 +389,6 @@ export default function App() {
           </div>
         </div>
 
-        {/* Question Card */}
         {currentQ && (
           <div className="bg-white rounded-3xl border-2 border-yellow-300 p-6 shadow-md space-y-6">
             <div className="flex justify-between items-center text-xs font-black text-slate-500 border-b pb-3">
@@ -467,42 +458,40 @@ export default function App() {
   return (
     <div className="max-w-4xl mx-auto p-0 sm:p-3 md:p-5 space-y-4">
 
-      {/* HEADER TOP BANNER */}
-      <header className="header-top-banner rounded-none sm:rounded-2xl shadow-sm text-white flex items-center justify-between">
-        {/* LEFT SIDE: CHIBI AVATAR (OPEN STORE) & NAME */}
-        <div className="flex items-center space-x-3 cursor-pointer" onClick={() => setShowWardrobe(true)}>
-          <div className="avatar-frame">
+      {/* HEADER TOP BANNER - WARM CREAM & ORANGE-RED GRADIENT */}
+      <header className="header-top-banner rounded-none sm:rounded-2xl shadow-sm text-white flex flex-wrap sm:flex-nowrap items-center justify-between gap-2.5 py-3 px-3 sm:px-4">
+        <div className="flex items-center space-x-2 sm:space-x-3 cursor-pointer" onClick={() => setShowWardrobe(true)}>
+          <div className="w-12 h-12 sm:w-16 sm:h-16 rounded-full border-2 border-amber-400 bg-white overflow-hidden flex items-center justify-center shadow flex-shrink-0">
             <img src={avatarImgUrl} alt="Chibi Avatar" className="w-full h-full object-contain p-0.5" onError={(e)=>{ (e.target as HTMLImageElement).src = 'https://raw.githubusercontent.com/junvu1707/chibi/main/chibi_f8.webp'; }} />
           </div>
-          <div>
-            <div className="flex items-center space-x-1.5">
-              <span className="text-base font-extrabold text-white">{studentName}</span>
+          <div className="min-w-0">
+            <div className="flex items-center space-x-1">
+              <span className="text-xs sm:text-base font-extrabold text-white truncate">{studentName}</span>
               <span className="text-amber-200 text-xs">✏️</span>
             </div>
-            <div className="flex items-center space-x-1.5 mt-1">
-              <span className="pill-gold text-[10px] px-2 py-0.5 rounded-md">Lớp {currentGrade}</span>
-              <span className="pill-green text-[10px] px-2 py-0.5 rounded-md">{isVip ? 'SIÊU VIP' : 'Thường'}</span>
+            <div className="flex items-center space-x-1 mt-0.5 sm:mt-1">
+              <span className="pill-gold text-[9px] sm:text-[10px] px-1.5 py-0.5 rounded-md">Lớp {currentGrade}</span>
+              <span className="pill-green text-[9px] sm:text-[10px] px-1.5 py-0.5 rounded-md">{isVip ? 'SIÊU VIP' : 'Thường'}</span>
             </div>
           </div>
         </div>
 
-        {/* RIGHT SIDE: CONTROLS, STARS, LOGO */}
-        <div className="flex items-center space-x-3">
+        <div className="flex items-center space-x-2 sm:space-x-3 flex-shrink-0">
           <div className="flex flex-col items-end space-y-1">
             <div className="flex items-center space-x-1">
-              <button onClick={() => setShowHistoryModal(true)} className="square-control-btn" title="Lịch sử thi">🏆</button>
-              <button onClick={() => setShowVipModal(true)} className="square-control-btn" title="Cửa hàng VIP">👑</button>
+              <button onClick={() => setShowHistoryModal(true)} className="square-control-btn w-6 h-6 sm:w-7 sm:h-7 text-xs" title="Lịch sử thi">🏆</button>
+              <button onClick={() => setShowVipModal(true)} className="square-control-btn w-6 h-6 sm:w-7 sm:h-7 text-xs" title="Cửa hàng VIP">👑</button>
               {isAdmin && (
-                <button onClick={() => setShowAdminModal(true)} className="bg-blue-600 hover:bg-blue-500 text-white font-bold px-2 py-1 rounded-md text-[10px]">⚙️ Admin</button>
+                <button onClick={() => setShowAdminModal(true)} className="bg-blue-600 hover:bg-blue-500 text-white font-bold px-1.5 py-0.5 rounded-md text-[9px]">⚙️ Admin</button>
               )}
             </div>
-            <div className="pill-gold text-[10px] px-2.5 py-0.5 rounded-md flex items-center space-x-1">
+            <div className="pill-gold text-[9px] sm:text-[10px] px-2 py-0.5 rounded-md flex items-center space-x-1">
               <span>⭐</span>
               <span className="font-extrabold">{userStars}</span>
             </div>
           </div>
 
-          <div className="logo-frame cursor-pointer" onClick={() => setShowHistoryModal(true)}>
+          <div className="w-12 h-12 sm:w-16 sm:h-16 rounded-full border-2 border-amber-400 bg-white flex items-center justify-center overflow-hidden shadow flex-shrink-0 cursor-pointer" onClick={() => setShowHistoryModal(true)}>
             <img src="assets/app_logo.svg" alt="Logo Ôn Luyện Vio" className="w-full h-full object-contain p-0.5" onError={(e)=>{ (e.target as HTMLImageElement).src='https://api.iconify.design/emojione-v1:cat-face.svg'; }} />
           </div>
         </div>
@@ -510,14 +499,12 @@ export default function App() {
 
       {/* HERO MAIN CARD */}
       <main className="hero-main-card space-y-4">
-        {/* SECTION 1: KHỐI LỚP & VIP BANNER */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-3 items-center">
           <div className="lg:col-span-7 space-y-2">
             <div className="text-xs font-black text-amber-950 flex items-center space-x-2">
-              <span>🎓 KHỐI LỚP CỦA BÉ (Đang chọn: <b id="selectedGradeText" className="text-amber-900 font-extrabold">Lớp {currentGrade}</b>):</span>
+              <span>🎓 KHỐI LỚP CỦA BÉ (Đang chọn: <b className="text-amber-900 font-extrabold">Lớp {currentGrade}</b>):</span>
             </div>
 
-            {/* CẤP 1 */}
             <div className="flex items-center space-x-2 text-xs">
               <span className="font-extrabold text-orange-700 min-w-[45px]">Cấp 1:</span>
               <div className="flex flex-wrap gap-1.5">
@@ -533,7 +520,6 @@ export default function App() {
               </div>
             </div>
 
-            {/* CẤP 2 */}
             <div className="flex items-center space-x-2 text-xs">
               <span className="font-extrabold text-orange-700 min-w-[45px]">Cấp 2:</span>
               <div className="flex flex-wrap gap-1.5">
@@ -550,7 +536,6 @@ export default function App() {
             </div>
           </div>
 
-          {/* VIP BANNER RIGHT */}
           <div 
             onClick={() => { setLoginModalCode(`V1${currentGrade}_ABC12_001`); setShowLoginModal(true); }}
             className="lg:col-span-5 rounded-2xl p-3 text-white shadow-md cursor-pointer border-2 border-yellow-300 transition hover:brightness-105"
@@ -572,7 +557,6 @@ export default function App() {
           </div>
         </div>
 
-        {/* SECTION 2: CHỌN MÔN THI */}
         <div className="space-y-2 pt-2 border-t border-yellow-100">
           <div className="text-xs font-black text-amber-950">
             📚 Chọn môn thi (Lớp {currentGrade} - Chọn 1 trong 2):
@@ -591,7 +575,7 @@ export default function App() {
         </div>
       </main>
 
-      {/* SECTION 3: HỆ THỐNG 18 THỬ THÁCH */}
+      {/* SECTION 3: HỆ THỐNG 18 THỬ THÁCH (3 COLUMNS) */}
       <section className="space-y-4">
         <h2 className="text-sm font-black text-red-900 flex items-center space-x-1">
           <span>📌</span>
@@ -611,20 +595,20 @@ export default function App() {
                 <div className="stage-title-pill">
                   {stg.id}. {stg.name}
                 </div>
-                <div className="grid grid-cols-3 sm:grid-cols-3 md:grid-cols-3 gap-3">
+                <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-3 gap-2 sm:gap-3.5">
                   {rounds.map(r => (
-                    <div key={r} className="card-unlocked space-y-2">
-                      <span className="top-badge-unlocked">Đã Mở ✓</span>
+                    <div key={r} className="card-unlocked space-y-1.5 sm:space-y-2 p-2.5 sm:p-3.5">
+                      <span className="top-badge-unlocked text-[9px] sm:text-[10.5px]">Đã Mở ✓</span>
 
-                      <div className="w-12 h-12 mx-auto rounded-full border border-amber-300 bg-amber-50 flex items-center justify-center text-2xl shadow-sm mt-1 overflow-hidden">
+                      <div className="w-10 h-10 sm:w-12 sm:h-12 mx-auto rounded-full border border-amber-300 bg-amber-50 flex items-center justify-center text-xl sm:text-2xl shadow-sm mt-1 overflow-hidden flex-shrink-0">
                         <img src={stageImgUrl} alt={stg.name} className="w-full h-full object-contain p-0.5" onError={(e)=>{ (e.target as HTMLImageElement).parentElement!.innerText = stg.icon; }} />
                       </div>
 
                       <div>
-                        <h4 className="font-extrabold text-slate-900 text-xs">Thử thách {r}</h4>
+                        <h4 className="font-extrabold text-slate-900 text-[11px] sm:text-xs">Thử thách {r}</h4>
                       </div>
 
-                      <button onClick={() => handleStartExam(r)} className="btn-kham-pha-orange">
+                      <button onClick={() => handleStartExam(r)} className="btn-kham-pha-orange text-[11px] sm:text-xs py-1.5 sm:py-2">
                         Khám Phá
                       </button>
                     </div>
@@ -886,8 +870,7 @@ export default function App() {
                 <label className="block font-bold text-slate-800 mb-1">1. Số vòng thi miễn phí (1..22 vòng):</label>
                 <input 
                   type="number" 
-                  value={adminFreeRounds} 
-                  onChange={(e) => setAdminFreeRounds(parseInt(e.target.value) || 18)} 
+                  defaultValue={18} 
                   className="w-full border rounded-xl px-3 py-2 font-bold text-amber-900 bg-amber-50"
                 />
               </div>
