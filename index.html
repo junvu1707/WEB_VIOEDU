@@ -235,10 +235,11 @@
                 <!-- RIGHT SIDE: CONTROL BUTTONS, STARS, LOGO EMBLEM MATCHING ATTACHED IMAGE EXACTLY -->
                 <div class="flex items-center space-x-3">
                     <div class="flex flex-col items-end space-y-1">
-                        <!-- TOP ROW: Cúp Lịch Sử Thi (🏆) & Vương Miện VIP (👑) -->
+                        <!-- TOP ROW: Cúp Lịch Sử Thi (📜 Lịch Sử) & Vương Miện VIP (👑) -->
                         <div class="flex items-center space-x-1.5">
-                            <button onclick="openHistoryModal()" class="square-control-btn shadow-sm hover:brightness-95" title="Lịch Sử Bài Thi">
-                                <span class="text-sm">🏆</span>
+                            <button onclick="openHistoryModal()" class="square-control-btn shadow-sm hover:brightness-95 flex items-center justify-center space-x-1 px-2.5 w-auto" title="Lịch Sử Bài Thi">
+                                <span class="text-sm">📜</span>
+                                <span class="text-xs font-black text-amber-950">Lịch Sử</span>
                             </button>
                             <button onclick="openVipModal()" class="square-control-btn shadow-sm hover:brightness-95" title="Nâng Cấp VIP">
                                 <span class="text-sm">👑</span>
@@ -343,7 +344,7 @@
 
     <!-- MODAL 1: ĐĂNG KÝ MUA GÓI VIP (HOMEPAGE BLURRED BACKDROP) -->
     <div id="vipModal" class="fixed inset-0 hidden flex items-center justify-center p-4 z-50 overflow-y-auto backdrop-blur-md" style="background-color: rgba(0, 0, 0, 0.35) !important;">
-        <div class="rounded-3xl max-w-lg w-full p-6 shadow-2xl border-4 border-[#FBBF24] space-y-4 relative text-center max-h-[92vh] overflow-y-auto" style="background-color: #FFFDF0 !important; color: #1E293B !important;">
+        <div class="rounded-3xl max-w-lg w-full p-6 shadow-2xl space-y-4 relative text-center max-h-[92vh] overflow-y-auto" style="background-color: #FFFDF0 !important; color: #1E293B !important; border: 4px solid #B45309 !important;">
 
             <!-- Close Button -->
             <button onclick="closeVipModal()" class="w-8 h-8 rounded-full border border-amber-300 bg-white text-slate-400 hover:text-slate-700 font-bold flex items-center justify-center text-lg absolute top-4 right-4 shadow-sm transition">&times;</button>
@@ -458,7 +459,7 @@
 
     <!-- MODAL 2: ĐĂNG NHẬP MÃ KÍCH HOẠT VIP (HOMEPAGE BLURRED BACKDROP) -->
     <div id="loginModal" class="fixed inset-0 hidden flex items-center justify-center p-4 z-50 overflow-y-auto backdrop-blur-md" style="background-color: rgba(0, 0, 0, 0.35) !important;">
-        <div class="rounded-3xl max-w-md w-full p-6 shadow-2xl border-4 border-[#FBBF24] space-y-4 relative text-center" style="background-color: #FFFDF0 !important; color: #1E293B !important;">
+        <div class="rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4 relative text-center" style="background-color: #FFFDF0 !important; color: #1E293B !important; border: 4px solid #B45309 !important;">
 
             <!-- Close Button -->
             <button onclick="closeLoginModal()" class="w-8 h-8 rounded-full border border-amber-300 bg-white text-slate-400 hover:text-slate-700 font-bold flex items-center justify-center text-lg absolute top-4 right-4 shadow-sm transition">&times;</button>
@@ -616,9 +617,9 @@
                         <span class="text-[10px]">▼</span>
                     </div>
 
-                    <!-- NỘP BÀI BUTTON ON TOP RIGHT HEADER BANNER -->
-                    <button onclick="submitExam()" class="bg-[#10B981] hover:bg-[#059669] text-white font-black text-xs px-4 py-2 rounded-2xl shadow transition transform hover:scale-105">Nộp Bài</button>
-                    <button onclick="exitExam()" class="bg-[#EF4444] hover:bg-[#DC2626] text-white font-black text-xs px-4 py-2 rounded-2xl shadow">Thoát</button>
+                    <!-- NỘP BÀI & THOÁT BUTTONS ON TOP RIGHT HEADER BANNER MATCHING ATTACHED IMAGE 1 EXACTLY -->
+                    <button onclick="submitExam()" class="font-black text-xs sm:text-sm px-5 py-2 rounded-full shadow-md transition transform hover:scale-105 cursor-pointer" style="background: linear-gradient(180deg, #FDE047 0%, #F59E0B 100%) !important; color: #451A03 !important; border: 1.5px solid #F59E0B !important;">Nộp Bài</button>
+                    <button onclick="exitExam()" class="font-extrabold text-xs sm:text-sm px-4 py-2 rounded-2xl shadow transition hover:brightness-110 cursor-pointer" style="background: rgba(153, 27, 27, 0.45) !important; color: #FFFFFF !important; border: 1px solid rgba(254, 202, 202, 0.3) !important;">Thoát</button>
                 </div>
             </div>
 
@@ -652,7 +653,7 @@
 
     <!-- SUBMIT CONFIRMATION MODAL MATCHING ATTACHED IMAGE 2 EXACTLY -->
     <div id="submitConfirmModal" class="fixed inset-0 hidden overflow-y-auto p-4 flex items-center justify-center z-50 backdrop-blur-md" style="background-color: rgba(0, 0, 0, 0.35) !important;">
-        <div class="rounded-3xl max-w-md w-full p-6 shadow-2xl border-4 border-[#FBBF24] space-y-4 text-center" style="background-color: #FFFDF0 !important; color: #1E293B !important;">
+        <div class="rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4 text-center" style="background-color: #FFFDF0 !important; color: #1E293B !important; border: 4px solid #B45309 !important;">
 
             <!-- Chibi Avatar Badge -->
             <div class="relative w-20 h-20 mx-auto">
@@ -686,7 +687,7 @@
 
     <!-- MODAL 5: EXAM DETAILED RESULT REPORT MODAL (MATCHING IMAGE 2 EXACTLY) -->
     <div id="resultModal" class="fixed inset-0 hidden overflow-y-auto p-3 sm:p-6 z-50" style="background-color: #FFFDF0 !important;">
-        <div class="max-w-3xl mx-auto w-full border-4 border-[#FBBF24] rounded-3xl p-4 sm:p-6 shadow-2xl space-y-5 my-4 text-center" style="background-color: #FFFDF0 !important; color: #1E293B !important;">
+        <div class="max-w-3xl mx-auto w-full rounded-3xl p-4 sm:p-6 shadow-2xl space-y-5 my-4 text-center" style="background-color: #FFFDF0 !important; color: #1E293B !important; border: 4px solid #B45309 !important;">
             <div id="resultModalContent" class="space-y-4">
                 <!-- Detailed Result Report content generated via JS -->
             </div>
@@ -722,7 +723,10 @@
     <div id="historyModal" class="fixed inset-0 hidden flex items-center justify-center p-4 z-50 backdrop-blur-md" style="background-color: rgba(0, 0, 0, 0.35) !important;">
         <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl border-2 border-amber-400 space-y-4 max-h-[85vh] overflow-y-auto">
             <div class="flex justify-between items-center border-b pb-3">
-                <h3 class="text-base font-black text-amber-900">📜 Lịch Sử Bài Thi & Điểm Số</h3>
+                <h3 class="text-base font-black text-amber-900 flex items-center space-x-2">
+                    <span>📜</span>
+                    <span>Lịch Sử Bài Thi & Điểm Số</span>
+                </h3>
                 <button onclick="closeHistoryModal()" class="text-slate-400 font-bold text-xl">&times;</button>
             </div>
             <div class="space-y-3 text-xs" id="historyModalList"></div>
@@ -748,6 +752,17 @@
         let examTimeRemaining = 1800; // 30 phút = 1800 giây
         let examTimerInterval = null;
         let activeExamRound = 1;
+
+        // HELPER TO SHUFFLE AN ARRAY (FISHER-YATES SHUFFLE) FOR DYNAMIC QUESTION & OPTION TRÁO ĐỀ
+        function shuffleArray(array) {
+            if (!array || !Array.isArray(array)) return [];
+            const arr = [...array];
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        }
 
         // MULTI-CHOICE DETECTOR AND OPTION SELECTION HELPERS
         function isMultiChoiceQuestion(q) {
@@ -1000,21 +1015,34 @@
             try {
                 const rawQuestions = await fetchQuestionsPriority(currentGrade, roundNum);
 
-                if (roundNum >= 19) {
-                    currentQuestions = rawQuestions && rawQuestions.length > 0 ? rawQuestions : generateFallbackQuestions(currentGrade, roundNum);
+                if (!rawQuestions || rawQuestions.length === 0) {
+                    currentQuestions = generateFallbackQuestions(currentGrade, roundNum);
                 } else {
-                    if (!rawQuestions || rawQuestions.length === 0) {
-                        currentQuestions = generateFallbackQuestions(currentGrade, roundNum);
-                    } else if (rawQuestions.length < 30) {
+                    // SHUFFLE QUESTIONS NGẪU NHIÊN ĐỂ MỖI LẦN THI LÀ MỘT ĐỀ KHÁC NHAU TƯƠI MỚI!
+                    const shuffledAll = shuffleArray(rawQuestions);
+
+                    if (shuffledAll.length < 30) {
                         const fallback = generateFallbackQuestions(currentGrade, roundNum);
-                        currentQuestions = [...rawQuestions, ...fallback.slice(rawQuestions.length, 30)];
+                        const combined = [...shuffledAll, ...shuffleArray(fallback)];
+                        currentQuestions = combined.slice(0, 30);
                     } else {
-                        currentQuestions = rawQuestions.slice(0, 30);
+                        currentQuestions = shuffledAll.slice(0, 30);
                     }
                 }
+
+                // Shuffling option choices inside each multiple choice question for maximum variety!
+                currentQuestions = currentQuestions.map(q => {
+                    if (q.options && Array.isArray(q.options) && q.options.length > 1 && typeof q.answer === 'number') {
+                        const correctVal = q.options[q.answer];
+                        const shuffledOpts = shuffleArray(q.options);
+                        const newCorrectIdx = shuffledOpts.indexOf(correctVal);
+                        return { ...q, options: shuffledOpts, answer: newCorrectIdx };
+                    }
+                    return q;
+                });
             } catch (err) {
                 console.error("Error loading questions, using fallback:", err);
-                currentQuestions = generateFallbackQuestions(currentGrade, roundNum);
+                currentQuestions = shuffleArray(generateFallbackQuestions(currentGrade, roundNum)).slice(0, 30);
             }
 
             currentQuestionIdx = 0;
@@ -1075,7 +1103,7 @@
             if (q.sequenceItems && Array.isArray(q.sequenceItems) && q.sequenceItems.length > 0) {
                 const currentSelectedIndices = userSortAnswers[q.id] || [];
 
-                // Top Box: Selected Cards (above)
+                // Top Box: Selected Cards (above) - SOFT LIGHT SKY BLUE BACKGROUND WITH BLACK BOLD TEXT MATCHING IMAGE 2
                 let selectedCardsHtml = '';
                 if (currentSelectedIndices.length === 0) {
                     selectedCardsHtml = `<span class="text-xs font-semibold text-slate-400 italic py-2">Click vào các thẻ ở ô dưới để sắp xếp đáp án lên ô này...</span>`;
@@ -1083,9 +1111,9 @@
                     selectedCardsHtml = currentSelectedIndices.map((itemIdx, pos) => {
                         const val = q.sequenceItems[itemIdx];
                         return `
-                            <button onclick="removeSortItem('${q.id}', ${pos})" class="bg-[#10B981] hover:bg-emerald-600 text-white font-black px-4 py-2 rounded-2xl shadow-md text-sm sm:text-base flex items-center space-x-2 transform hover:scale-105 transition cursor-pointer group" title="Click ✕ để bỏ thẻ này về lại ô dưới">
-                                <span>${formatMathHtml(val)}</span>
-                                <span class="bg-emerald-800 text-white w-5 h-5 rounded-full text-xs font-black flex items-center justify-center group-hover:bg-red-600 transition">✕</span>
+                            <button onclick="removeSortItem('${q.id}', ${pos})" class="bg-[#E0F2FE] hover:bg-[#BAE6FD] border-2 border-[#38BDF8] font-black px-4 py-2 rounded-2xl shadow-sm text-sm sm:text-base flex items-center space-x-2 transform hover:scale-105 transition cursor-pointer group" style="background-color: #E0F2FE !important; color: #0F172A !important; border-color: #38BDF8 !important;" title="Click ✕ để bỏ thẻ này về lại ô dưới">
+                                <span style="color: #0F172A !important; font-weight: 900;">${formatMathHtml(val)}</span>
+                                <span class="bg-[#0284C7] text-white w-5 h-5 rounded-full text-xs font-black flex items-center justify-center group-hover:bg-red-600 transition">✕</span>
                             </button>
                         `;
                     }).join('');
@@ -1467,8 +1495,8 @@
                         <span>Trang chủ</span>
                     </button>
 
-                    <button onclick="closeResultModal(); openHistoryModal();" class="px-4 py-2 rounded-2xl shadow-md text-xs sm:text-sm flex items-center space-x-1 transition hover:brightness-105 cursor-pointer" style="background: linear-gradient(135deg, #10B981 0%, #059669 100%) !important; color: #FFFFFF !important; font-weight: 900;">
-                        <span>📗</span>
+                    <button onclick="closeResultModal(); openHistoryModal();" class="px-4 py-2 rounded-2xl shadow-md text-xs sm:text-sm flex items-center space-x-1.5 transition hover:brightness-105 cursor-pointer" style="background: linear-gradient(135deg, #10B981 0%, #059669 100%) !important; color: #FFFFFF !important; font-weight: 900;">
+                        <span class="text-base">📜</span>
                         <span>Lịch sử thi</span>
                     </button>
 
@@ -1501,7 +1529,7 @@
                 <!-- 3 Bright Summary Cards matching Image 2 -->
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-center text-xs">
                     <!-- Metric 1: Điểm số -->
-                    <div class="bg-white border-2 border-[#FBBF24] rounded-2xl p-4 shadow-sm relative text-left">
+                    <div class="bg-white rounded-2xl p-4 shadow-sm relative text-left" style="border: 2px solid #D97706 !important;">
                         <span class="bg-[#FBBF24] text-[#78350F] font-black px-3 py-1 rounded-bl-xl rounded-tr-xl absolute top-0 right-0 text-[10px]">ĐIỂM SỐ</span>
                         <div class="flex items-center space-x-3 pt-2">
                             <div class="w-12 h-12 rounded-2xl bg-amber-100 flex items-center justify-center text-2xl shadow-inner flex-shrink-0">
@@ -1516,7 +1544,7 @@
                     </div>
 
                     <!-- Metric 2: Thời gian -->
-                    <div class="bg-white border-2 border-[#38BDF8] rounded-2xl p-4 shadow-sm relative text-left">
+                    <div class="bg-white rounded-2xl p-4 shadow-sm relative text-left" style="border: 2px solid #0284C7 !important;">
                         <span class="bg-[#38BDF8] text-white font-black px-3 py-1 rounded-bl-xl rounded-tr-xl absolute top-0 right-0 text-[10px]">THỜI GIAN</span>
                         <div class="flex items-center space-x-3 pt-2">
                             <div class="w-12 h-12 rounded-2xl bg-sky-100 flex items-center justify-center text-2xl shadow-inner flex-shrink-0">
@@ -1531,7 +1559,7 @@
                     </div>
 
                     <!-- Metric 3: Cần ôn tập / Vinh danh -->
-                    <div class="bg-white border-2 border-[#FECDD3] rounded-2xl p-4 shadow-sm relative text-left">
+                    <div class="bg-white rounded-2xl p-4 shadow-sm relative text-left" style="border: 2px solid #E11D48 !important;">
                         <span class="bg-[#DC2626] text-white font-black px-3 py-1 rounded-bl-xl rounded-tr-xl absolute top-0 right-0 text-[10px]">CẦN ÔN TẬP</span>
                         <div class="flex items-center space-x-3 pt-2">
                             <div class="w-12 h-12 rounded-2xl bg-rose-100 flex items-center justify-center text-2xl shadow-inner flex-shrink-0">
@@ -1547,7 +1575,7 @@
                 </div>
 
                 <!-- Performance Evaluation Card matching Image 2 -->
-                <div class="bg-white border-2 border-[#FBBF24] rounded-2xl p-4 text-left space-y-3 shadow-sm">
+                <div class="bg-white rounded-2xl p-4 text-left space-y-3 shadow-sm" style="border: 2px solid #D97706 !important;">
                     <div class="flex items-center justify-between">
                         <div class="flex items-center space-x-2">
                             <span class="text-2xl">📋</span>
