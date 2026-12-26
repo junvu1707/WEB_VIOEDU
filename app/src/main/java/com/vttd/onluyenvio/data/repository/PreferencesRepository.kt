@@ -110,7 +110,7 @@ class PreferencesRepository(context: Context) {
         val selectedGrade = prefs.getInt("selected_grade", 4)
         val vipTierStr = prefs.getString("vip_tier", VipTier.FREE.name) ?: VipTier.FREE.name
         val vipTier = try { VipTier.valueOf(vipTierStr) } catch (_: Exception) { VipTier.FREE }
-        val unlockedRound = prefs.getInt("unlocked_round", 18)
+        val unlockedRound = prefs.getInt("unlocked_round", 3)
         val coins = prefs.getInt("coins", 180)
         val totalStars = prefs.getInt("total_stars", 180)
         val completedExams = prefs.getInt("completed_exams", 3)
@@ -123,7 +123,7 @@ class PreferencesRepository(context: Context) {
             ?: setOf("chibi_f1", "chibi_f2", "chibi_m1", "chibi_m2", "pet_1")
         val soundEnabled = prefs.getBoolean("sound_enabled", true)
 
-        val freeRoundsCount = prefs.getInt("free_rounds_count", 18)
+        val freeRoundsCount = prefs.getInt("free_rounds_count", 3)
         val freeExamDurationMins = prefs.getInt("free_exam_duration_mins", 30)
 
         return UserProfile(

@@ -129,45 +129,55 @@
             font-size: 15px;
         }
 
-        /* CARD BADGES INLINE */
-        .top-badge-unlocked-inline {
+        /* CARD BADGES MATCHING ATTACHED SCREENSHOT */
+        .top-badge-unlocked {
+            position: absolute;
+            top: -14px;
+            left: 50%;
+            transform: translateX(-50%);
             background: #10B981;
             color: #FFFFFF;
-            font-size: 10px;
+            font-size: 11px;
             font-weight: 800;
-            padding: 2px 10px;
+            padding: 3px 14px;
             border-radius: 9999px;
-            box-shadow: 0 1px 3px rgba(16, 185, 129, 0.3);
+            box-shadow: 0 2px 5px rgba(16, 185, 129, 0.3);
         }
 
-        .top-badge-locked-inline {
+        .top-badge-locked {
+            position: absolute;
+            top: -14px;
+            left: 50%;
+            transform: translateX(-50%);
             background: #64748B;
             color: #FFFFFF;
-            font-size: 10px;
+            font-size: 11px;
             font-weight: 800;
-            padding: 2px 10px;
+            padding: 3px 14px;
             border-radius: 9999px;
-            box-shadow: 0 1px 3px rgba(100, 116, 139, 0.3);
+            box-shadow: 0 2px 5px rgba(100, 116, 139, 0.3);
         }
 
         .btn-kham-pha-orange {
             background: #F59E0B;
             color: #FFFFFF;
-            border-radius: 12px;
-            font-weight: 800;
-            padding: 7px 16px;
-            font-size: 12px;
-            box-shadow: 0 2px 6px rgba(245, 158, 11, 0.3);
+            border-radius: 16px;
+            font-weight: 900;
+            padding: 9px 0;
+            width: 100%;
+            font-size: 13px;
+            box-shadow: 0 3px 8px rgba(245, 158, 11, 0.35);
         }
 
         .btn-mo-khoa-brown {
             background: #D97706;
             color: #FFFFFF;
-            border-radius: 12px;
-            font-weight: 800;
-            padding: 7px 16px;
-            font-size: 12px;
-            box-shadow: 0 2px 6px rgba(217, 119, 6, 0.3);
+            border-radius: 16px;
+            font-weight: 900;
+            padding: 9px 0;
+            width: 100%;
+            font-size: 13px;
+            box-shadow: 0 3px 8px rgba(217, 119, 6, 0.35);
         }
     </style>
 </head>
@@ -519,6 +529,25 @@
                 </div>
             </div>
 
+            <!-- NAVIGATION BUTTONS WITH GREEN NỘP BÀI THI BUTTON IN CENTER AND ICON BUTTONS MATCHING IMAGE 3 -->
+            <div class="flex justify-between items-center pt-2">
+                <!-- CÂU TRƯỚC: White Icon Button with Gold Border on Left -->
+                <button onclick="prevQuestion()" id="prevBtn" class="w-11 h-11 rounded-2xl bg-white border-2 border-yellow-400 text-slate-800 font-black text-base flex items-center justify-center shadow-sm hover:bg-amber-50 transition" title="Câu trước">
+                    <span>◄</span>
+                </button>
+
+                <!-- NỘP BÀI BUTTON IN CENTER: Emerald Green Pill -->
+                <button onclick="submitExam()" class="bg-[#10B981] hover:bg-[#059669] text-white font-black text-xs sm:text-sm px-8 py-2.5 rounded-full shadow-md transition transform hover:scale-105 flex items-center space-x-1.5">
+                    <span>🚀</span>
+                    <span>NỘP BÀI THI</span>
+                </button>
+
+                <!-- CÂU SAU: Red Icon Button on Right -->
+                <button onclick="nextQuestion()" id="nextBtn" class="w-11 h-11 rounded-2xl bg-gradient-to-r from-red-600 to-red-500 text-white font-black text-base flex items-center justify-center shadow-md hover:brightness-110 transition" title="Câu sau">
+                    <span>►</span>
+                </button>
+            </div>
+
         </div>
     </div>
 
@@ -576,7 +605,7 @@
             <div class="space-y-3 text-xs">
                 <div>
                     <label class="block font-bold text-slate-800 mb-1">1. Số vòng thi miễn phí (1..20 vòng):</label>
-                    <input type="number" id="adminRounds" min="1" max="20" value="18" class="w-full border rounded-xl px-3 py-2 font-bold text-amber-900 bg-amber-50">
+                    <input type="number" id="adminRounds" min="1" max="20" value="3" class="w-full border rounded-xl px-3 py-2 font-bold text-amber-900 bg-amber-50">
                 </div>
                 <div>
                     <label class="block font-bold text-slate-800 mb-1">2. Thời gian thi miễn phí (Phút):</label>
@@ -603,7 +632,7 @@
 
     <script>
         let currentGrade = 4;
-        let freeRounds = 18;
+        let freeRounds = 3; // Mở 3 vòng đầu miễn phí, từ vòng 4 trở đi bị khóa
         let freeDurationMins = 30;
         let isVip = false;
         let studentName = "Cô bé dễ thương";
@@ -611,14 +640,6 @@
         let userStars = 440;
         let currentAvatarSrc = "assets/chibi/chibi_f8.webp";
         let historyData = [];
-
-        // Exam Runtime Variables
-        let currentQuestions = [];
-        let currentQuestionIdx = 0;
-        let userExamAnswers = {};
-        let examTimerInterval = null;
-        let examTimeRemaining = 1200;
-        let activeExamRound = 1;
 
         // ENTER KEY HANDLER FOR QUICK NEXT QUESTION
         document.addEventListener('keydown', (e) => {
@@ -671,7 +692,7 @@
             { id: "pet_15", name: "Cáo mắt nai", file: "pet_15.webp", free: false, price: 500 }
         ];
 
-        // 1. UPDATE STAGE 3 AVATAR TO PET_15.WEBP (CÁO MẮT NAI)
+        // STAGE 3 AVATAR IS PET_15.WEBP
         const STAGES = [
             { id: 1, name: "Mèo con chăm học", range: [1, 6], file: "pet_1.webp", icon: "🐱" },
             { id: 2, name: "Khám phá thế giới", range: [7, 12], file: "chibi_m5.webp", icon: "👨‍🚀" },
@@ -684,6 +705,14 @@
             renderStagesSection();
             updateUI();
         });
+
+        function isGradeUnlocked(g, r) {
+            if (r <= freeRounds) return true;
+            if (isVip) return true;
+            if (studentName.toLowerCase() === 'junvu') return true;
+            let activatedGrades = JSON.parse(localStorage.getItem('activatedVipGrades') || '{}');
+            return activatedGrades[g] === true;
+        }
 
         function getStageCode(round) {
             if (round === 19) return "c1";
@@ -1178,10 +1207,20 @@
             }
         }
 
-        // 2. RESTRUCTURED CHALLENGE CARDS LAYOUT:
-        // - Title on Left
-        // - Avatar Image in Center (2x Larger: w-20 h-20 / w-24 h-24)
-        // - Action Button on Right
+        function handleRoundCardClick(roundNum, isUnlocked) {
+            if (isUnlocked) {
+                startExam(roundNum);
+            } else {
+                openLoginModal();
+            }
+        }
+
+        // 2. RESTRUCTURED CHALLENGE CARDS LAYOUT MATCHING ATTACHED SCREENSHOT EXACTLY:
+        // - Green border with soft green blurred corner effect
+        // - Floating top badge (Đã Mở / Khóa)
+        // - Avatar image in center
+        // - Title below avatar
+        // - Button (Khám Phá / Mở Khóa) below title
         function renderStagesSection() {
             const container = document.getElementById('stagesContainer');
             container.innerHTML = '';
@@ -1200,7 +1239,7 @@
 
                 let cardsHtml = '';
                 for (let r = stg.range[0]; r <= stg.range[1]; r++) {
-                    const isUnlocked = true;
+                    const isUnlocked = isGradeUnlocked(currentGrade, r);
                     let roundTitle = `Thử thách ${r}`;
                     if (r === 19) roundTitle = "Vòng Loại";
                     if (r === 20) roundTitle = "Vòng Trường";
@@ -1208,26 +1247,26 @@
                     if (r === 22) roundTitle = "Vòng Tỉnh";
 
                     cardsHtml += `
-                        <div class="card-unlocked bg-white border-2 border-[#A7F3D0] rounded-2xl p-4 flex flex-col justify-between space-y-3 shadow-sm hover:shadow-md transition">
-                            <!-- TOP ROW: Tên thử thách BÊN TRÁI, Đã mở BÊN PHẢI -->
-                            <div class="flex items-center justify-between border-b border-[#DCFCE7] pb-2">
-                                <h4 class="font-extrabold text-slate-900 text-xs sm:text-sm text-left">${roundTitle}</h4>
-                                <span class="${isUnlocked ? 'top-badge-unlocked-inline' : 'top-badge-locked-inline'}">
-                                    ${isUnlocked ? 'Đã Mở ✓' : 'Khóa 🔒'}
-                                </span>
-                            </div>
+                        <div class="relative bg-white border-2 border-[#10B981] rounded-3xl p-4 sm:p-5 text-center shadow-[0_4px_12px_rgba(16,185,129,0.15)] flex flex-col justify-between space-y-2 transition hover:-translate-y-1 hover:shadow-md">
+                            <!-- Floating Top Badge -->
+                            <span class="${isUnlocked ? 'top-badge-unlocked' : 'top-badge-locked'}">
+                                ${isUnlocked ? 'Đã Mở ✓' : 'Khóa 🔒'}
+                            </span>
 
-                            <!-- CENTER: Hình đại diện Ở GIỮA TO GẤP 2 LẦN (w-20 h-20 / w-24 h-24) -->
-                            <div class="w-20 h-20 sm:w-24 sm:h-24 mx-auto rounded-full border-3 border-amber-300 bg-amber-50 flex items-center justify-center shadow-md overflow-hidden my-1 flex-shrink-0">
+                            <!-- Center Avatar Image -->
+                            <div class="w-16 h-16 sm:w-20 sm:h-20 mx-auto rounded-full border-2 border-amber-300 bg-amber-50 flex items-center justify-center overflow-hidden shadow-sm my-1 flex-shrink-0">
                                 <img src="${stageImgUrl}" alt="${stg.name}" class="w-full h-full object-contain p-0.5" onError="this.onerror=null; this.parentElement.innerText='${stg.icon}';">
                             </div>
 
-                            <!-- BOTTOM ROW: Nút Mở khóa (Khám phá) BÊN PHẢI -->
-                            <div class="flex justify-end pt-1">
-                                <button onclick="startExam(${r})" class="${isUnlocked ? 'btn-kham-pha-orange' : 'btn-mo-khoa-brown'} px-5 py-2 w-auto font-black text-xs sm:text-sm rounded-xl shadow transition transform hover:scale-105">
-                                    ${isUnlocked ? 'Khám Phá' : 'Mở Khóa >'}
-                                </button>
+                            <!-- Title below Avatar -->
+                            <div>
+                                <h4 class="font-extrabold text-slate-900 text-xs sm:text-sm text-center my-0.5">${roundTitle}</h4>
                             </div>
+
+                            <!-- Bottom Button: Khám Phá / Mở Khóa > -->
+                            <button onclick="handleRoundCardClick(${r}, ${isUnlocked})" class="${isUnlocked ? 'btn-kham-pha-orange' : 'btn-mo-khoa-brown'} w-full py-2.5 rounded-2xl font-black text-xs sm:text-sm text-center transition shadow-sm hover:brightness-105">
+                                ${isUnlocked ? 'Khám Phá' : 'Mở Khóa >'}
+                            </button>
                         </div>
                     `;
                 }
@@ -1236,7 +1275,7 @@
                     <div class="stage-title-pill">
                         ${stg.id}. ${stg.name}
                     </div>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">${cardsHtml}</div>
+                    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-3 gap-4 sm:gap-5 pt-3">${cardsHtml}</div>
                 `;
                 container.appendChild(stageBox);
             });
@@ -1357,7 +1396,7 @@
         }
 
         function saveAdminSettings() {
-            freeRounds = parseInt(document.getElementById('adminRounds').value) || 18;
+            freeRounds = parseInt(document.getElementById('adminRounds').value) || 3;
             freeDurationMins = parseInt(document.getElementById('adminTime').value) || 30;
             renderStagesSection();
             closeAdminModal();
@@ -1378,6 +1417,11 @@
                 return;
             }
 
+            // Save activated grade in localStorage
+            let activatedGrades = JSON.parse(localStorage.getItem('activatedVipGrades') || '{}');
+            activatedGrades[currentGrade] = true;
+            localStorage.setItem('activatedVipGrades', JSON.stringify(activatedGrades));
+
             isVip = true;
             updateUI();
             renderStagesSection();
@@ -1390,12 +1434,13 @@
                     Mã_kích_hoạt: code,
                     Email_phụ_huynh: email,
                     Mật_khẩu_email: pass,
-                    Tài_khoản: studentName
+                    Tài_khoản: studentName,
+                    Khối_lớp: currentGrade
                 })
             }).catch(() => {});
 
             msg.className = "font-bold text-center text-emerald-700 text-xs block";
-            msg.innerText = `🎉 KÍCH HOẠT THÀNH CÔNG! Cảm ơn phụ huynh ${email}!`;
+            msg.innerText = `🎉 KÍCH HOẠT THÀNH CÔNG! Đã mở khóa trọn bộ Lớp ${currentGrade} cho phụ huynh ${email}!`;
 
             setTimeout(() => { closeLoginModal(); closeVipModal(); }, 1500);
         }

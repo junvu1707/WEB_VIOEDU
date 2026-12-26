@@ -222,8 +222,8 @@ data class UserProfile(
     val studentName: String = "",
     val selectedGrade: Int = 4, // 1..9
     val vipTier: VipTier = VipTier.FREE,
-    val unlockedRound: Int = 18, // 1..20 (Tự động mở toàn bộ 18 vòng)
-    val freeRoundsCount: Int = 18, // Cấu hình số vòng miễn phí (Mở toàn bộ 18 vòng)
+    val unlockedRound: Int = 3, // 1..20 (Mở khóa 3 vòng đầu, từ vòng 4 khóa cần kích hoạt)
+    val freeRoundsCount: Int = 3, // 3 vòng thi miễn phí (Admin junvu)
     val freeExamDurationMins: Int = 30, // Cấu hình thời gian thi miễn phí bằng phút (Admin junvu)
     val coins: Int = 180,
     val totalStars: Int = 180,
