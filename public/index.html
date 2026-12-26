@@ -547,6 +547,25 @@
                 </div>
             </div>
 
+            <!-- NAVIGATION BUTTONS WITH GREEN NỘP BÀI THI BUTTON IN CENTER AND ICON BUTTONS MATCHING IMAGE 3 -->
+            <div class="flex justify-between items-center pt-2">
+                <!-- CÂU TRƯỚC: White Icon Button with Gold Border on Left -->
+                <button onclick="prevQuestion()" id="prevBtn" class="w-11 h-11 rounded-2xl bg-white border-2 border-yellow-400 text-slate-800 font-black text-base flex items-center justify-center shadow-sm hover:bg-amber-50 transition" title="Câu trước">
+                    <span>◄</span>
+                </button>
+
+                <!-- NỘP BÀI BUTTON IN CENTER: Emerald Green Pill -->
+                <button onclick="submitExam()" class="bg-[#10B981] hover:bg-[#059669] text-white font-black text-xs sm:text-sm px-8 py-2.5 rounded-full shadow-md transition transform hover:scale-105 flex items-center space-x-1.5">
+                    <span>🚀</span>
+                    <span>NỘP BÀI THI</span>
+                </button>
+
+                <!-- CÂU SAU: Red Icon Button on Right -->
+                <button onclick="nextQuestion()" id="nextBtn" class="w-11 h-11 rounded-2xl bg-gradient-to-r from-red-600 to-red-500 text-white font-black text-base flex items-center justify-center shadow-md hover:brightness-110 transition" title="Câu sau">
+                    <span>►</span>
+                </button>
+            </div>
+
         </div>
     </div>
 
@@ -815,7 +834,7 @@
             examTimerInterval = setInterval(() => {
                 examTimeRemaining--;
                 const mins = Math.floor(examTimeRemaining / 60);
-                const secs = examTimeRemaining % 60;
+                const secs = Math.floor(examTimeRemaining % 60);
                 document.getElementById('examTimer').innerText = `${mins}:${secs < 10 ? '0' : ''}${secs}`;
 
                 if (examTimeRemaining <= 0) {
@@ -825,7 +844,7 @@
             }, 1000);
         }
 
-        // RENDER QUESTION MATCHING ATTACHED REFERENCE IMAGE EXACTLY
+        // RENDER QUESTION WITH SOFT GREEN BACKGROUND FOR SELECTED ANSWER AND PREV/NEXT ICON BUTTONS
         function renderQuestion() {
             if (!currentQuestions || currentQuestions.length === 0) return;
             const q = currentQuestions[currentQuestionIdx];
@@ -1009,7 +1028,7 @@
 
             const timeTakenSecs = (freeDurationMins * 60) - examTimeRemaining;
             const minsTaken = Math.floor(timeTakenSecs / 60);
-            const secsTaken = timeTakenSecs % 60;
+            const secsTaken = Math.floor(timeTakenSecs % 60);
             const timeTakenStr = `${minsTaken} phút ${secsTaken < 10 ? '0' : ''}${secsTaken} giây`;
 
             let honorTitle = "Mầm Xanh Tri Thức";
@@ -1296,26 +1315,29 @@
                 const rawGithubUrl = `https://raw.githubusercontent.com/junvu1707/chibi/main/${item.file}`;
 
                 const div = document.createElement('div');
-                div.className = `p-3 rounded-2xl border-2 flex items-center justify-between shadow-sm ${isCurrentlySelected ? 'border-red-500' : 'border-amber-200'}`;
-                div.style.backgroundColor = isCurrentlySelected ? '#FEF2F2' : '#FFFFFF';
+                div.className = `p-3.5 rounded-2xl border-2 flex items-center justify-between shadow-sm transition ${
+                    isCurrentlySelected
+                        ? 'border-[#16A34A] bg-[#DCFCE7] ring-2 ring-emerald-300'
+                        : 'border-[#A7F3D0] bg-[#F0FDF4] hover:border-[#86EFAC]'
+                }`;
 
                 let btnHtml = '';
                 if (isCurrentlySelected) {
-                    btnHtml = `<button class="bg-gradient-to-r from-red-600 to-red-500 text-white font-extrabold px-3.5 py-1.5 rounded-xl text-[11px] shadow-sm">Đang chọn ✓</button>`;
+                    btnHtml = `<button class="bg-gradient-to-r from-[#10B981] to-[#059669] text-white font-extrabold px-3.5 py-1.5 rounded-xl text-[11px] shadow-sm">Đang chọn ✓</button>`;
                 } else if (isItemUnlocked) {
-                    btnHtml = `<button onclick="equipChibi('${item.id}', '${item.name}', '${localUrl}', true, 0)" class="bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold px-3.5 py-1.5 rounded-xl text-[11px] shadow-sm">Chọn dùng</button>`;
+                    btnHtml = `<button onclick="equipChibi('${item.id}', '${item.name}', '${localUrl}', true, 0)" class="bg-[#10B981] hover:bg-[#059669] text-white font-extrabold px-3.5 py-1.5 rounded-xl text-[11px] shadow-sm">Chọn dùng</button>`;
                 } else {
-                    btnHtml = `<button onclick="equipChibi('${item.id}', '${item.name}', '${localUrl}', false, ${item.price})" class="bg-amber-500 hover:bg-amber-400 text-white font-extrabold px-3.5 py-1.5 rounded-xl text-[11px] shadow-sm">Mở khóa</button>`;
+                    btnHtml = `<button onclick="equipChibi('${item.id}', '${item.name}', '${localUrl}', false, ${item.price})" class="bg-[#F59E0B] hover:bg-[#D97706] text-white font-extrabold px-3.5 py-1.5 rounded-xl text-[11px] shadow-sm">Mở khóa</button>`;
                 }
 
                 div.innerHTML = `
-                    <div class="flex items-center space-x-2.5">
-                        <div class="w-12 h-12 rounded-full border-2 border-amber-400 bg-amber-50 flex items-center justify-center overflow-hidden flex-shrink-0 shadow-sm">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-full border-2 border-[#86EFAC] bg-white flex items-center justify-center overflow-hidden flex-shrink-0 shadow-sm">
                             <img src="${localUrl}" alt="${item.name}" class="w-full h-full object-contain p-0.5" onError="this.onerror=null; this.src='${rawGithubUrl}';">
                         </div>
                         <div>
-                            <div class="font-black text-amber-950 text-xs sm:text-sm">${item.name}</div>
-                            <span class="${isItemUnlocked ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'} text-[9.5px] sm:text-[10px] font-bold px-2 py-0.5 rounded-md inline-block mt-0.5">
+                            <div class="font-black text-slate-900 text-xs sm:text-sm">${item.name}</div>
+                            <span class="${isItemUnlocked ? 'bg-[#DCFCE7] text-[#166534] border border-[#86EFAC]' : 'bg-amber-100 text-amber-800 border border-amber-300'} text-[9.5px] sm:text-[10px] font-extrabold px-2 py-0.5 rounded-md inline-block mt-0.5">
                                 ${isItemUnlocked ? 'Đã mở ✓' : '🔒 Khóa'}
                             </span>
                         </div>
