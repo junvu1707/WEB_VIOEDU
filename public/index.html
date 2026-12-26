@@ -679,14 +679,14 @@
 
             <div class="flex items-center space-x-3 pt-2">
                 <button onclick="closeConfirmModal()" class="w-1/2 bg-[#F1F5F9] hover:bg-[#E2E8F0] border-2 border-slate-300 text-slate-800 font-black py-2.5 rounded-2xl text-xs sm:text-sm shadow-sm transition">Xem lại</button>
-                <button onclick="executeFinalSubmit()" class="w-1/2 bg-[#10B981] hover:bg-[#059669] text-white font-black py-2.5 rounded-2xl text-xs sm:text-sm shadow-md transition transform hover:scale-105">Nộp bài tính điểm ✓</button>
+                <button onclick="executeFinalSubmit()" class="w-1/2 font-black py-2.5 rounded-2xl text-xs sm:text-sm shadow-md transition transform hover:scale-105" style="background-color: #2563EB !important; color: #FFFFFF !important;">Nộp bài tính điểm ✓</button>
             </div>
         </div>
     </div>
 
     <!-- MODAL 5: EXAM DETAILED RESULT REPORT MODAL (MATCHING IMAGE 2 EXACTLY) -->
     <div id="resultModal" class="fixed inset-0 hidden overflow-y-auto p-3 sm:p-6 z-50" style="background-color: #FFFDF0 !important;">
-        <div class="max-w-3xl mx-auto w-full bg-[#FFFDF0] border-4 border-[#FBBF24] rounded-3xl p-4 sm:p-6 shadow-2xl space-y-5 my-4 text-center">
+        <div class="max-w-3xl mx-auto w-full border-4 border-[#FBBF24] rounded-3xl p-4 sm:p-6 shadow-2xl space-y-5 my-4 text-center" style="background-color: #FFFDF0 !important; color: #1E293B !important;">
             <div id="resultModalContent" class="space-y-4">
                 <!-- Detailed Result Report content generated via JS -->
             </div>
@@ -748,6 +748,30 @@
         let examTimeRemaining = 1800; // 30 phút = 1800 giây
         let examTimerInterval = null;
         let activeExamRound = 1;
+
+        // MULTI-CHOICE DETECTOR AND OPTION SELECTION HELPERS
+        function isMultiChoiceQuestion(q) {
+            if (!q) return false;
+            if (q.type === 'multi' || q.type === 'chon_nhieu' || q.isMultipleChoice === true) return true;
+            if (Array.isArray(q.answer) && q.answer.length > 1) return true;
+            if (q.question) {
+                const lowerQ = q.question.toLowerCase();
+                if (lowerQ.includes("select all") || lowerQ.includes("chọn tất cả") || lowerQ.includes("các đáp án đúng") || lowerQ.includes("những đáp án")) {
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        function isOptionSelected(qId, idx) {
+            const userAns = userExamAnswers[qId];
+            if (userAns === undefined || userAns === null) return false;
+
+            if (Array.isArray(userAns)) {
+                return userAns.includes(idx);
+            }
+            return userAns === idx;
+        }
 
         // INTERACTIVE CLICK-TO-SORT HELPER FUNCTIONS
         function selectSortItem(qId, itemIdx) {
@@ -1029,7 +1053,7 @@
             }, 1000);
         }
 
-        // RENDER QUESTION MATCHING ATTACHED REFERENCE IMAGE EXACTLY WITH INTERACTIVE CLICK-TO-SORT CARDS
+        // RENDER QUESTION MATCHING ATTACHED REFERENCE IMAGE EXACTLY WITH INTERACTIVE CLICK-TO-SORT CARDS & MULTI-CHOICE SELECTION
         function renderQuestion() {
             if (!currentQuestions || currentQuestions.length === 0) return;
             const q = currentQuestions[currentQuestionIdx];
@@ -1041,6 +1065,7 @@
 
             const showPrev = currentQuestionIdx > 0;
             const showNext = currentQuestionIdx < currentQuestions.length - 1;
+            const isMulti = isMultiChoiceQuestion(q);
 
             let questionContentHtml = `<div class="bg-[#F0FDF4] border-2 border-[#A7F3D0] rounded-2xl p-5 sm:p-6 text-slate-900 font-extrabold text-base sm:text-lg leading-relaxed text-center shadow-inner">${formatMathHtml(q.question)}</div>`;
 
@@ -1137,10 +1162,12 @@
             if (!optionsHtml) {
                 if (q.options && q.options.length > 0) {
                     optionsHtml = q.options.map((opt, idx) => {
-                        const isSelected = userExamAnswers[q.id] === idx;
+                        const isSelected = isOptionSelected(q.id, idx);
+                        const letterLabel = String.fromCharCode(65 + idx);
+
                         return `
-                            <div onclick="selectAnswer('${q.id}', ${idx})" class="p-4 rounded-2xl border-2 font-bold text-sm sm:text-base cursor-pointer transition flex items-center ${isSelected ? 'border-[#22C55E] bg-[#DCFCE7] text-slate-900 font-extrabold shadow-md' : 'border-[#A7F3D0] bg-white hover:bg-[#F0FDF4] hover:border-[#86EFAC] text-slate-800 shadow-sm'}">
-                                <span class="w-8 h-8 rounded-full ${isSelected ? 'bg-[#22C55E] text-white' : 'bg-[#FBBF24] text-[#78350F]'} font-black flex items-center justify-center mr-3 text-sm shadow-sm flex-shrink-0">${String.fromCharCode(65 + idx)}</span>
+                            <div onclick="selectAnswer('${q.id}', ${idx})" class="p-4 rounded-2xl border-2 font-bold text-sm sm:text-base cursor-pointer transition flex items-center ${isSelected ? 'border-[#16A34A] bg-[#DCFCE7] text-slate-900 font-extrabold shadow-md ring-2 ring-emerald-400' : 'border-[#A7F3D0] bg-white hover:bg-[#F0FDF4] hover:border-[#86EFAC] text-slate-800 shadow-sm'}">
+                                <span class="w-8 h-8 rounded-full ${isSelected ? 'bg-[#10B981] text-white' : 'bg-[#FBBF24] text-[#78350F]'} font-black flex items-center justify-center mr-3 text-sm shadow-sm flex-shrink-0">${letterLabel}</span>
                                 <span class="text-slate-900 font-extrabold">${formatMathHtml(opt)}</span>
                             </div>
                         `;
@@ -1159,10 +1186,12 @@
                 }
             }
 
+            const questionBadgeText = isMulti ? '☑️ Chọn TẤT CẢ đáp án đúng (+10 ⭐)' : 'Trắc nghiệm (+10 ⭐)';
+
             container.innerHTML = `
                 <div class="flex items-center justify-between border-b border-[#A7F3D0] pb-2">
                     <span class="bg-[#FEF08A] text-[#78350F] border border-[#FDE047] font-black px-4 py-1.5 rounded-full text-xs sm:text-sm shadow-sm inline-block">
-                        Câu ${currentQuestionIdx + 1} / ${currentQuestions.length} • Trắc nghiệm (+10 ⭐)
+                        Câu ${currentQuestionIdx + 1} / ${currentQuestions.length} • ${questionBadgeText}
                     </span>
                 </div>
 
@@ -1205,7 +1234,37 @@
         }
 
         function selectAnswer(qId, val) {
-            userExamAnswers[qId] = val;
+            const q = currentQuestions[currentQuestionIdx];
+            if (!q) return;
+
+            // If val is a number (option index for multiple choice / multi-choice)
+            if (typeof val === 'number') {
+                const isMulti = isMultiChoiceQuestion(q);
+                if (isMulti) {
+                    let currentAnswers = userExamAnswers[qId];
+                    if (!Array.isArray(currentAnswers)) {
+                        currentAnswers = (currentAnswers !== undefined && currentAnswers !== null) ? [currentAnswers] : [];
+                    }
+
+                    const existPos = currentAnswers.indexOf(val);
+                    if (existPos > -1) {
+                        currentAnswers.splice(existPos, 1);
+                    } else {
+                        currentAnswers.push(val);
+                    }
+
+                    if (currentAnswers.length > 0) {
+                        userExamAnswers[qId] = currentAnswers;
+                    } else {
+                        delete userExamAnswers[qId];
+                    }
+                } else {
+                    userExamAnswers[qId] = val;
+                }
+            } else {
+                userExamAnswers[qId] = val;
+            }
+
             renderQuestion();
             renderQuestionNavGrid();
         }
@@ -1264,25 +1323,37 @@
             const questionDetails = [];
 
             currentQuestions.forEach((q, idx) => {
-                const userAnsIdx = userExamAnswers[q.id];
+                const userAns = userExamAnswers[q.id];
+                const isMulti = isMultiChoiceQuestion(q);
                 let userAnsStr = "Chưa trả lời";
                 let isCorrect = false;
 
-                if (userAnsIdx !== undefined && userAnsIdx !== null) {
+                if (userAns !== undefined && userAns !== null) {
                     if (q.options && q.options.length > 0) {
-                        if (typeof userAnsIdx === 'number' && q.options[userAnsIdx] !== undefined) {
-                            userAnsStr = `${String.fromCharCode(65 + userAnsIdx)}. ${q.options[userAnsIdx]}`;
-                            if (userAnsIdx === q.answer) isCorrect = true;
+                        if (isMulti || Array.isArray(userAns)) {
+                            const userArray = Array.isArray(userAns) ? userAns : [userAns];
+                            userAnsStr = userArray.map(i => `${String.fromCharCode(65 + i)}. ${q.options[i]}`).join('; ');
+
+                            if (Array.isArray(q.answer)) {
+                                const sortedUser = [...userArray].sort().join(',');
+                                const sortedCorrect = [...q.answer].sort().join(',');
+                                if (sortedUser === sortedCorrect) isCorrect = true;
+                            } else if (typeof q.answer === 'number') {
+                                if (userArray.length === 1 && userArray[0] === q.answer) isCorrect = true;
+                            }
+                        } else if (typeof userAns === 'number' && q.options[userAns] !== undefined) {
+                            userAnsStr = `${String.fromCharCode(65 + userAns)}. ${q.options[userAns]}`;
+                            if (userAns === q.answer) isCorrect = true;
                         } else {
-                            userAnsStr = userAnsIdx.toString();
+                            userAnsStr = userAns.toString();
                         }
                     } else {
-                        userAnsStr = userAnsIdx.toString();
+                        userAnsStr = userAns.toString();
                         if (q.correctSequence && Array.isArray(q.correctSequence)) {
                             const userClean = userAnsStr.replace(/[\s,-]/g, '').toLowerCase();
                             const correctClean = q.correctSequence.join('').replace(/[\s,-]/g, '').toLowerCase();
                             if (userClean === correctClean) isCorrect = true;
-                        } else if (q.answer !== undefined && userAnsIdx.toString().trim().toLowerCase() === q.answer.toString().trim().toLowerCase()) {
+                        } else if (q.answer !== undefined && userAns.toString().trim().toLowerCase() === q.answer.toString().trim().toLowerCase()) {
                             isCorrect = true;
                         }
                     }
@@ -1291,8 +1362,14 @@
                 if (isCorrect) correctCount++;
 
                 let correctAnsStr = "";
-                if (q.options && q.options.length > 0 && q.answer !== undefined && q.options[q.answer] !== undefined) {
-                    correctAnsStr = `${String.fromCharCode(65 + q.answer)}. ${q.options[q.answer]}`;
+                if (q.options && q.options.length > 0) {
+                    if (Array.isArray(q.answer)) {
+                        correctAnsStr = q.answer.map(i => `${String.fromCharCode(65 + i)}. ${q.options[i]}`).join('; ');
+                    } else if (q.answer !== undefined && q.options[q.answer] !== undefined) {
+                        correctAnsStr = `${String.fromCharCode(65 + q.answer)}. ${q.options[q.answer]}`;
+                    } else {
+                        correctAnsStr = q.answer ? q.answer.toString() : "Xem lời giải chi tiết";
+                    }
                 } else if (q.correctSequence && Array.isArray(q.correctSequence)) {
                     correctAnsStr = q.correctSequence.join(", ");
                 } else if (q.answer !== undefined && q.answer !== null) {
@@ -1348,7 +1425,7 @@
             updateUI();
         }
 
-        // RENDER VIBRANT, CHILD-FRIENDLY DETAILED REPORT MATCHING IMAGE 2 EXACTLY
+        // RENDER VIBRANT, CHILD-FRIENDLY DETAILED REPORT MATCHING IMAGE 2 EXACTLY WITH EXPLICIT INLINE STYLES
         function renderResultDetailedReport(data) {
             const container = document.getElementById('resultModalContent');
             const accuracyPercent = Math.round((data.correctCount / data.totalQuestions) * 100);
@@ -1385,22 +1462,22 @@
             container.innerHTML = `
                 <!-- Top Nav Buttons Bar matching Image 2 -->
                 <div class="flex flex-wrap items-center justify-between gap-2 border-b-2 border-amber-200 pb-3">
-                    <button onclick="closeResultModal()" class="bg-gradient-to-r from-[#F97316] to-[#F59E0B] text-white font-extrabold px-4 py-2 rounded-2xl shadow-md text-xs sm:text-sm flex items-center space-x-1 transition hover:brightness-105">
+                    <button onclick="closeResultModal()" class="px-4 py-2 rounded-2xl shadow-md text-xs sm:text-sm flex items-center space-x-1 transition hover:brightness-105 cursor-pointer" style="background: linear-gradient(135deg, #EA580C 0%, #D97706 100%) !important; color: #FFFFFF !important; font-weight: 900;">
                         <span>🏠</span>
                         <span>Trang chủ</span>
                     </button>
 
-                    <button onclick="closeResultModal(); openHistoryModal();" class="bg-gradient-to-r from-[#10B981] to-[#059669] text-white font-extrabold px-4 py-2 rounded-2xl shadow-md text-xs sm:text-sm flex items-center space-x-1 transition hover:brightness-105">
+                    <button onclick="closeResultModal(); openHistoryModal();" class="px-4 py-2 rounded-2xl shadow-md text-xs sm:text-sm flex items-center space-x-1 transition hover:brightness-105 cursor-pointer" style="background: linear-gradient(135deg, #10B981 0%, #059669 100%) !important; color: #FFFFFF !important; font-weight: 900;">
                         <span>📗</span>
                         <span>Lịch sử thi</span>
                     </button>
 
-                    <button onclick="closeResultModal(); startExam(activeExamRound);" class="bg-gradient-to-r from-[#F59E0B] to-[#D97706] text-white font-extrabold px-4 py-2 rounded-2xl shadow-md text-xs sm:text-sm flex items-center space-x-1 transition hover:brightness-105">
+                    <button onclick="closeResultModal(); startExam(activeExamRound);" class="px-4 py-2 rounded-2xl shadow-md text-xs sm:text-sm flex items-center space-x-1 transition hover:brightness-105 cursor-pointer" style="background: linear-gradient(135deg, #F59E0B 0%, #D97706 100%) !important; color: #FFFFFF !important; font-weight: 900;">
                         <span>🎲</span>
                         <span>Thi đề khác</span>
                     </button>
 
-                    <button onclick="closeResultModal(); openWardrobeModal();" class="w-full sm:w-auto bg-gradient-to-r from-[#EF4444] to-[#DC2626] text-white font-extrabold px-5 py-2 rounded-2xl shadow-md text-xs sm:text-sm flex items-center justify-center space-x-1 transition hover:brightness-105">
+                    <button onclick="closeResultModal(); openWardrobeModal();" class="w-full sm:w-auto px-5 py-2 rounded-2xl shadow-md text-xs sm:text-sm flex items-center justify-center space-x-1 transition hover:brightness-105 cursor-pointer" style="background: linear-gradient(135deg, #DC2626 0%, #991B1B 100%) !important; color: #FFFFFF !important; font-weight: 900;">
                         <span>🖼️</span>
                         <span>Cửa Hàng Hình Mẫu (⭐ ${userStars})</span>
                     </button>
@@ -1413,12 +1490,12 @@
 
                 <!-- Honor Banner Badge matching Image 2 -->
                 <div class="text-center space-y-1.5 py-1">
-                    <div class="bg-gradient-to-r from-[#EF4444] to-[#DC2626] text-white font-black text-xs sm:text-sm uppercase px-8 py-2 rounded-full shadow-md tracking-wider inline-block">
+                    <div class="uppercase px-8 py-2 rounded-full shadow-md tracking-wider inline-block text-xs sm:text-sm" style="background-color: #DC2626 !important; color: #FFFFFF !important; font-weight: 900;">
                         BẢNG VÀNG SIÊU TRẠNG NHÍ
                     </div>
-                    <div class="text-xs font-bold text-amber-900">Khối Lớp ${currentGrade} • Mã Bộ Đề: Chặng ${activeExamRound}</div>
-                    <h2 class="text-2xl sm:text-3xl font-black text-[#92400E]">${data.honorTitle}</h2>
-                    <p class="text-xs text-slate-600 font-semibold">Thí sinh <b class="text-slate-900">${studentName}</b> vừa nộp bài Vòng ${activeExamRound}.</p>
+                    <div class="text-xs font-bold" style="color: #78350F !important;">Khối Lớp ${currentGrade} • Mã Bộ Đề: Chặng ${activeExamRound}</div>
+                    <h2 class="text-2xl sm:text-3xl font-black" style="color: #78350F !important;">${data.honorTitle}</h2>
+                    <p class="text-xs font-semibold" style="color: #475569 !important;">Thí sinh <b class="text-slate-900">${studentName}</b> vừa nộp bài Vòng ${activeExamRound}.</p>
                 </div>
 
                 <!-- 3 Bright Summary Cards matching Image 2 -->
@@ -1432,10 +1509,10 @@
                             </div>
                             <div>
                                 <div class="text-[11px] font-bold text-slate-500 uppercase">KẾT QUẢ THI</div>
-                                <div class="text-xl font-black text-red-600">${data.totalScore} <span class="text-xs text-slate-500 font-bold">/ 300 đ</span></div>
+                                <div class="text-xl font-black" style="color: #DC2626 !important;">${data.totalScore} <span class="text-xs text-slate-500 font-bold">/ 300 đ</span></div>
                             </div>
                         </div>
-                        <div class="text-amber-800 font-extrabold text-xs border-t border-amber-100 pt-2 mt-2">Sao thưởng: +${data.stars} ⭐</div>
+                        <div class="font-extrabold text-xs border-t border-amber-100 pt-2 mt-2" style="color: #78350F !important;">Sao thưởng: +${data.stars} ⭐</div>
                     </div>
 
                     <!-- Metric 2: Thời gian -->
@@ -1450,12 +1527,12 @@
                                 <div class="text-sm font-black text-slate-900">${data.timeTakenStr}</div>
                             </div>
                         </div>
-                        <div class="text-sky-900 font-extrabold text-xs border-t border-sky-100 pt-2 mt-2">Đúng / Tổng: <b>${data.correctCount} / ${data.totalQuestions} câu</b></div>
+                        <div class="font-extrabold text-xs border-t border-sky-100 pt-2 mt-2" style="color: #0369A1 !important;">Đúng / Tổng: <b>${data.correctCount} / ${data.totalQuestions} câu</b></div>
                     </div>
 
                     <!-- Metric 3: Cần ôn tập / Vinh danh -->
-                    <div class="bg-white border-2 border-[#F43F5E] rounded-2xl p-4 shadow-sm relative text-left">
-                        <span class="bg-[#F43F5E] text-white font-black px-3 py-1 rounded-bl-xl rounded-tr-xl absolute top-0 right-0 text-[10px]">CẦN ÔN TẬP</span>
+                    <div class="bg-white border-2 border-[#FECDD3] rounded-2xl p-4 shadow-sm relative text-left">
+                        <span class="bg-[#DC2626] text-white font-black px-3 py-1 rounded-bl-xl rounded-tr-xl absolute top-0 right-0 text-[10px]">CẦN ÔN TẬP</span>
                         <div class="flex items-center space-x-3 pt-2">
                             <div class="w-12 h-12 rounded-2xl bg-rose-100 flex items-center justify-center text-2xl shadow-inner flex-shrink-0">
                                 🎯
@@ -1465,7 +1542,7 @@
                                 <div class="text-xs font-black text-rose-600">${data.honorTitle}</div>
                             </div>
                         </div>
-                        <div class="text-rose-800 font-bold text-[11px] border-t border-rose-100 pt-2 mt-2">Hãy tự tin làm bài tích lũy điểm số!</div>
+                        <div class="font-bold text-[11px] border-t border-rose-100 pt-2 mt-2" style="color: #9F1239 !important;">Hãy tự tin làm bài tích lũy kiến thức và điểm số!</div>
                     </div>
                 </div>
 
