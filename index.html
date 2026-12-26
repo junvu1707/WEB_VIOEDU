@@ -129,51 +129,25 @@
             font-size: 15px;
         }
 
-        /* ALL STAGES 1, 2, 3, 4+ UNIFIED TO CLEAN WHITE BACKGROUND WITH SOFT GREEN BORDER */
-        .card-unlocked {
-            background: #FFFFFF;
-            border: 2px solid #A7F3D0;
-            border-radius: 18px;
-            position: relative;
-            padding: 16px 12px 12px 12px;
-            text-align: center;
-        }
-
-        .card-locked {
-            background: #FFFFFF;
-            border: 2px solid #A7F3D0;
-            border-radius: 18px;
-            position: relative;
-            padding: 16px 12px 12px 12px;
-            text-align: center;
-        }
-
-        .top-badge-unlocked {
-            position: absolute;
-            top: -12px;
-            left: 50%;
-            transform: translateX(-50%);
+        /* CARD BADGES INLINE */
+        .top-badge-unlocked-inline {
             background: #10B981;
             color: #FFFFFF;
-            font-size: 10.5px;
+            font-size: 10px;
             font-weight: 800;
-            padding: 2px 12px;
+            padding: 2px 10px;
             border-radius: 9999px;
-            box-shadow: 0 2px 4px rgba(16, 185, 129, 0.3);
+            box-shadow: 0 1px 3px rgba(16, 185, 129, 0.3);
         }
 
-        .top-badge-locked {
-            position: absolute;
-            top: -12px;
-            left: 50%;
-            transform: translateX(-50%);
+        .top-badge-locked-inline {
             background: #64748B;
             color: #FFFFFF;
-            font-size: 10.5px;
+            font-size: 10px;
             font-weight: 800;
-            padding: 2px 12px;
+            padding: 2px 10px;
             border-radius: 9999px;
-            box-shadow: 0 2px 4px rgba(100, 116, 139, 0.3);
+            box-shadow: 0 1px 3px rgba(100, 116, 139, 0.3);
         }
 
         .btn-kham-pha-orange {
@@ -181,8 +155,7 @@
             color: #FFFFFF;
             border-radius: 12px;
             font-weight: 800;
-            padding: 7px 0;
-            width: 100%;
+            padding: 7px 16px;
             font-size: 12px;
             box-shadow: 0 2px 6px rgba(245, 158, 11, 0.3);
         }
@@ -192,8 +165,7 @@
             color: #FFFFFF;
             border-radius: 12px;
             font-weight: 800;
-            padding: 7px 0;
-            width: 100%;
+            padding: 7px 16px;
             font-size: 12px;
             box-shadow: 0 2px 6px rgba(217, 119, 6, 0.3);
         }
@@ -243,9 +215,9 @@
                         </div>
                     </div>
 
-                    <!-- BLUE CAT LOGO EMBLEM ON FAR RIGHT MATCHING ATTACHED IMAGE EXACTLY -->
+                    <!-- BLUE CAT LOGO EMBLEM ON FAR RIGHT MATCHING LOGO.PNG EXACTLY -->
                     <div class="logo-frame cursor-pointer hover:scale-105 transition" onclick="openHistoryModal()" title="Ôn Luyện Vio">
-                        <img src="assets/app_logo.svg" alt="Logo Ôn Luyện Vio" class="w-full h-full object-contain p-0.5">
+                        <img src="assets/logo.png" alt="Logo Ôn Luyện Vio" class="w-full h-full object-contain p-0.5">
                     </div>
                 </div>
 
@@ -699,10 +671,11 @@
             { id: "pet_15", name: "Cáo mắt nai", file: "pet_15.webp", free: false, price: 500 }
         ];
 
+        // 1. UPDATE STAGE 3 AVATAR TO PET_15.WEBP (CÁO MẮT NAI)
         const STAGES = [
             { id: 1, name: "Mèo con chăm học", range: [1, 6], file: "pet_1.webp", icon: "🐱" },
             { id: 2, name: "Khám phá thế giới", range: [7, 12], file: "chibi_m5.webp", icon: "👨‍🚀" },
-            { id: 3, name: "Bay tới ngân hà", range: [13, 15], file: "chibi_m11.webp", icon: "🌌" },
+            { id: 3, name: "Bay tới ngân hà", range: [13, 15], file: "pet_15.webp", icon: "🌌" },
             { id: 4, name: "Chinh phục đỉnh cao", range: [16, 18], file: "chibi_m7.webp", icon: "🚩" }
         ];
 
@@ -815,7 +788,7 @@
             examTimerInterval = setInterval(() => {
                 examTimeRemaining--;
                 const mins = Math.floor(examTimeRemaining / 60);
-                const secs = examTimeRemaining % 60;
+                const secs = Math.floor(examTimeRemaining % 60);
                 document.getElementById('examTimer').innerText = `${mins}:${secs < 10 ? '0' : ''}${secs}`;
 
                 if (examTimeRemaining <= 0) {
@@ -1009,7 +982,7 @@
 
             const timeTakenSecs = (freeDurationMins * 60) - examTimeRemaining;
             const minsTaken = Math.floor(timeTakenSecs / 60);
-            const secsTaken = timeTakenSecs % 60;
+            const secsTaken = Math.floor(timeTakenSecs % 60);
             const timeTakenStr = `${minsTaken} phút ${secsTaken < 10 ? '0' : ''}${secsTaken} giây`;
 
             let honorTitle = "Mầm Xanh Tri Thức";
@@ -1205,6 +1178,10 @@
             }
         }
 
+        // 2. RESTRUCTURED CHALLENGE CARDS LAYOUT:
+        // - Title on Left
+        // - Avatar Image in Center (2x Larger: w-20 h-20 / w-24 h-24)
+        // - Action Button on Right
         function renderStagesSection() {
             const container = document.getElementById('stagesContainer');
             container.innerHTML = '';
@@ -1231,22 +1208,26 @@
                     if (r === 22) roundTitle = "Vòng Tỉnh";
 
                     cardsHtml += `
-                        <div class="${isUnlocked ? 'card-unlocked' : 'card-locked'} space-y-2">
-                            <span class="${isUnlocked ? 'top-badge-unlocked' : 'top-badge-locked'}">
-                                ${isUnlocked ? 'Đã Mở ✓' : 'Khóa 🔒'}
-                            </span>
+                        <div class="card-unlocked bg-white border-2 border-[#A7F3D0] rounded-2xl p-4 flex flex-col justify-between space-y-3 shadow-sm hover:shadow-md transition">
+                            <!-- TOP ROW: Tên thử thách BÊN TRÁI, Đã mở BÊN PHẢI -->
+                            <div class="flex items-center justify-between border-b border-[#DCFCE7] pb-2">
+                                <h4 class="font-extrabold text-slate-900 text-xs sm:text-sm text-left">${roundTitle}</h4>
+                                <span class="${isUnlocked ? 'top-badge-unlocked-inline' : 'top-badge-locked-inline'}">
+                                    ${isUnlocked ? 'Đã Mở ✓' : 'Khóa 🔒'}
+                                </span>
+                            </div>
 
-                            <div class="w-12 h-12 mx-auto rounded-full border border-amber-300 bg-amber-50 flex items-center justify-center text-2xl shadow-sm mt-1 overflow-hidden">
+                            <!-- CENTER: Hình đại diện Ở GIỮA TO GẤP 2 LẦN (w-20 h-20 / w-24 h-24) -->
+                            <div class="w-20 h-20 sm:w-24 sm:h-24 mx-auto rounded-full border-3 border-amber-300 bg-amber-50 flex items-center justify-center shadow-md overflow-hidden my-1 flex-shrink-0">
                                 <img src="${stageImgUrl}" alt="${stg.name}" class="w-full h-full object-contain p-0.5" onError="this.onerror=null; this.parentElement.innerText='${stg.icon}';">
                             </div>
 
-                            <div>
-                                <h4 class="font-extrabold text-slate-900 text-xs">${roundTitle}</h4>
+                            <!-- BOTTOM ROW: Nút Mở khóa (Khám phá) BÊN PHẢI -->
+                            <div class="flex justify-end pt-1">
+                                <button onclick="startExam(${r})" class="${isUnlocked ? 'btn-kham-pha-orange' : 'btn-mo-khoa-brown'} px-5 py-2 w-auto font-black text-xs sm:text-sm rounded-xl shadow transition transform hover:scale-105">
+                                    ${isUnlocked ? 'Khám Phá' : 'Mở Khóa >'}
+                                </button>
                             </div>
-
-                            <button onclick="startExam(${r})" class="${isUnlocked ? 'btn-kham-pha-orange' : 'btn-mo-khoa-brown'}">
-                                ${isUnlocked ? 'Khám Phá' : 'Mở Khóa >'}
-                            </button>
                         </div>
                     `;
                 }
@@ -1255,7 +1236,7 @@
                     <div class="stage-title-pill">
                         ${stg.id}. ${stg.name}
                     </div>
-                    <div class="grid grid-cols-3 sm:grid-cols-3 md:grid-cols-3 gap-3">${cardsHtml}</div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">${cardsHtml}</div>
                 `;
                 container.appendChild(stageBox);
             });

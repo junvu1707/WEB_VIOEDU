@@ -264,12 +264,10 @@ fun HomeScreen(
                         contentAlignment = Alignment.Center
                     ) {
                         androidx.compose.foundation.Image(
-                            painter = androidx.compose.ui.res.painterResource(id = com.vttd.onluyenvio.R.drawable.app_logo),
+                            painter = androidx.compose.ui.res.painterResource(id = com.vttd.onluyenvio.R.drawable.logo),
                             contentDescription = "Logo App Mèo Con",
-                            modifier = Modifier
-                                .fillMaxSize()
-                                .scale(1.35f),
-                            contentScale = ContentScale.Crop
+                            modifier = Modifier.fillMaxSize(),
+                            contentScale = ContentScale.Fit
                         )
                     }
                 }
