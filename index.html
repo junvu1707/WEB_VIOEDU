@@ -341,8 +341,8 @@
 
     </div>
 
-    <!-- MODAL 1: ĐĂNG KÝ MUA GÓI VIP -->
-    <div id="vipModal" class="fixed inset-0 bg-black bg-opacity-65 hidden flex items-center justify-center p-4 z-50 overflow-y-auto">
+    <!-- MODAL 1: ĐĂNG KÝ MUA GÓI VIP (HOMEPAGE BLURRED BACKDROP) -->
+    <div id="vipModal" class="fixed inset-0 hidden flex items-center justify-center p-4 z-50 overflow-y-auto backdrop-blur-md" style="background-color: rgba(0, 0, 0, 0.35) !important;">
         <div class="rounded-3xl max-w-lg w-full p-6 shadow-2xl border-4 border-[#FBBF24] space-y-4 relative text-center max-h-[92vh] overflow-y-auto" style="background-color: #FFFDF0 !important; color: #1E293B !important;">
 
             <!-- Close Button -->
@@ -364,17 +364,20 @@
                 <p class="text-xs font-bold text-slate-600 mt-0.5">Trải nghiệm học tập & rèn luyện Tiếng Việt/Toán đỉnh cao</p>
             </div>
 
-            <!-- Direct Zalo Link Banner -->
-            <div class="bg-gradient-to-r from-[#3B82F6] to-[#1D4ED8] rounded-2xl p-3.5 text-white flex items-center justify-between shadow-md text-left">
+            <!-- Direct Zalo Link Banner matching Header Top Banner Gradient (Orange-Red Gradient) -->
+            <div class="rounded-2xl p-3.5 text-white flex items-center justify-between shadow-md text-left border-2 border-[#FDE047] transition hover:brightness-105" style="background: linear-gradient(135deg, #F87171 0%, #FB923C 100%) !important; color: #FFFFFF !important;">
                 <div>
-                    <div class="font-black text-xs sm:text-sm flex items-center space-x-1">
+                    <div class="font-black text-xs sm:text-sm flex items-center space-x-1" style="color: #FFFFFF !important; text-shadow: 0 1px 2px rgba(0,0,0,0.2);">
                         <span>💬</span>
                         <span>NHẮN ZALO NHẬN MÃ KÍCH HOẠT NGAY</span>
                     </div>
-                    <div class="text-[11px] font-bold text-blue-100 mt-0.5">SĐT / Zalo Admin: <b>0972.170.786 (Junvu)</b></div>
+                    <div class="text-[11px] font-bold mt-0.5" style="color: #FEF08A !important;">
+                        SĐT / Zalo Admin: <b>0972.170.786 (Junvu)</b>
+                    </div>
                 </div>
-                <a href="https://zalo.me/0972170786" target="_blank" class="bg-white text-[#1D4ED8] font-black px-4 py-1.5 rounded-full text-xs shadow transition hover:bg-blue-50 flex-shrink-0">
-                    Mở Zalo ➔
+                <a href="https://zalo.me/0972170786" target="_blank" class="bg-white hover:bg-amber-50 text-[#EA580C] font-black px-4 py-2 rounded-xl text-xs shadow-md transition transform hover:scale-105 flex-shrink-0 flex items-center space-x-1">
+                    <span>Mở Zalo</span>
+                    <span>➔</span>
                 </a>
             </div>
 
@@ -438,8 +441,8 @@
 
                 <div id="regMsg" class="font-bold text-center hidden"></div>
 
-                <!-- Submit Button -->
-                <button type="submit" class="w-full bg-gradient-to-r from-[#10B981] to-[#059669] hover:from-[#059669] hover:to-[#047857] text-white font-black py-3 rounded-2xl shadow-md text-sm sm:text-base transition transform hover:scale-[1.02]">
+                <!-- Submit Button (Nền xanh lá, chữ đen) -->
+                <button type="submit" class="w-full font-black py-3.5 rounded-2xl shadow-md text-sm sm:text-base transition transform hover:scale-[1.02] border-2 border-[#059669]" style="background-color: #10B981 !important; color: #000000 !important;">
                     📩 GỬI YÊU CẦU ĐĂNG KÝ VỀ ADMIN
                 </button>
 
@@ -453,8 +456,8 @@
         </div>
     </div>
 
-    <!-- MODAL 2: ĐĂNG NHẬP MÃ KÍCH HOẠT VIP -->
-    <div id="loginModal" class="fixed inset-0 bg-black bg-opacity-65 hidden flex items-center justify-center p-4 z-50 overflow-y-auto">
+    <!-- MODAL 2: ĐĂNG NHẬP MÃ KÍCH HOẠT VIP (HOMEPAGE BLURRED BACKDROP) -->
+    <div id="loginModal" class="fixed inset-0 hidden flex items-center justify-center p-4 z-50 overflow-y-auto backdrop-blur-md" style="background-color: rgba(0, 0, 0, 0.35) !important;">
         <div class="rounded-3xl max-w-md w-full p-6 shadow-2xl border-4 border-[#FBBF24] space-y-4 relative text-center" style="background-color: #FFFDF0 !important; color: #1E293B !important;">
 
             <!-- Close Button -->
@@ -512,8 +515,8 @@
 
                 <div id="actMsg" class="font-bold text-center hidden"></div>
 
-                <!-- Submit Button -->
-                <button type="submit" class="w-full bg-gradient-to-r from-[#F59E0B] to-[#EA580C] hover:from-[#D97706] hover:to-[#C2410C] text-white font-black py-3 rounded-2xl shadow-md text-sm sm:text-base transition transform hover:scale-[1.02]">
+                <!-- Submit Button (Nền xanh lá, chữ đen) -->
+                <button type="submit" class="w-full font-black py-3.5 rounded-2xl shadow-md text-sm sm:text-base transition transform hover:scale-[1.02] border-2 border-[#059669]" style="background-color: #10B981 !important; color: #000000 !important;">
                     🚀 Đăng Nhập Ngay
                 </button>
 
@@ -648,7 +651,7 @@
     </div>
 
     <!-- SUBMIT CONFIRMATION MODAL MATCHING ATTACHED IMAGE 2 EXACTLY -->
-    <div id="submitConfirmModal" class="fixed inset-0 hidden overflow-y-auto p-4 flex items-center justify-center z-50 bg-black bg-opacity-60">
+    <div id="submitConfirmModal" class="fixed inset-0 hidden overflow-y-auto p-4 flex items-center justify-center z-50 backdrop-blur-md" style="background-color: rgba(0, 0, 0, 0.35) !important;">
         <div class="bg-[#FFFDF0] rounded-3xl max-w-md w-full p-6 shadow-2xl border-4 border-[#FBBF24] space-y-4 text-center">
 
             <!-- Chibi Avatar Badge -->
@@ -691,7 +694,7 @@
     </div>
 
     <!-- MODAL 6: ADMIN JUNVU SETTINGS -->
-    <div id="adminModal" class="fixed inset-0 bg-black bg-opacity-60 hidden flex items-center justify-center p-4 z-50">
+    <div id="adminModal" class="fixed inset-0 hidden flex items-center justify-center p-4 z-50 backdrop-blur-md" style="background-color: rgba(0, 0, 0, 0.35) !important;">
         <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border-2 border-blue-600 space-y-4">
             <div class="flex justify-between items-center border-b pb-3">
                 <h3 class="text-base font-black text-blue-900">⚙️ Bảng Cài Đặt Admin (Junvu)</h3>
@@ -716,7 +719,7 @@
     </div>
 
     <!-- MODAL 7: HISTORY MODAL -->
-    <div id="historyModal" class="fixed inset-0 bg-black bg-opacity-60 hidden flex items-center justify-center p-4 z-50">
+    <div id="historyModal" class="fixed inset-0 hidden flex items-center justify-center p-4 z-50 backdrop-blur-md" style="background-color: rgba(0, 0, 0, 0.35) !important;">
         <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl border-2 border-amber-400 space-y-4 max-h-[85vh] overflow-y-auto">
             <div class="flex justify-between items-center border-b pb-3">
                 <h3 class="text-base font-black text-amber-900">📜 Lịch Sử Bài Thi & Điểm Số</h3>
