@@ -179,6 +179,33 @@
             font-size: 13px;
             box-shadow: 0 3px 8px rgba(217, 119, 6, 0.35);
         }
+
+        /* BEAUTIFUL MATHEMATICAL SQUARE ROOT (CĂN BẬC 2) FORMATTING */
+        .sqrt-expr {
+            display: inline-flex;
+            align-items: baseline;
+            font-style: normal;
+            white-space: nowrap;
+            margin: 0 3px;
+            vertical-align: middle;
+        }
+        .sqrt-symbol {
+            font-size: 1.15em;
+            font-weight: 900;
+            line-height: 1;
+            transform: translateY(1px);
+            font-family: system-ui, -apple-system, sans-serif;
+            color: inherit;
+        }
+        .sqrt-content {
+            border-top: 2px solid currentColor;
+            padding-top: 1px;
+            padding-left: 3px;
+            padding-right: 4px;
+            margin-left: 0;
+            line-height: 1.2;
+            display: inline-block;
+        }
     </style>
 </head>
 <body class="p-0 sm:p-3 md:p-5">
@@ -532,9 +559,9 @@
         </div>
     </div>
 
-    <!-- SUBMIT CONFIRMATION MODAL MATCHING ATTACHED IMAGE EXACTLY -->
+    <!-- SUBMIT CONFIRMATION MODAL MATCHING ATTACHED IMAGE 2 EXACTLY -->
     <div id="submitConfirmModal" class="fixed inset-0 hidden overflow-y-auto p-4 flex items-center justify-center z-50 bg-black bg-opacity-60">
-        <div class="bg-[#FFFDF0] rounded-3xl max-w-md w-full p-6 shadow-2xl border-4 border-[#A7F3D0] space-y-4 text-center">
+        <div class="bg-[#FFFDF0] rounded-3xl max-w-md w-full p-6 shadow-2xl border-4 border-[#FBBF24] space-y-4 text-center">
 
             <!-- Chibi Avatar Badge -->
             <div class="relative w-20 h-20 mx-auto">
@@ -549,18 +576,18 @@
             <!-- Progress Badge -->
             <div>
                 <span id="confirmProgressPill" class="bg-[#FEF08A] text-[#78350F] border border-[#FDE047] font-black px-4 py-1.5 rounded-full text-xs inline-block shadow-sm">
-                    🎯 Tiến độ: 1/30 câu
+                    🎯 Tiến độ: 0/30 câu
                 </span>
             </div>
 
             <h3 class="text-xl font-black text-slate-900 drop-shadow-sm">Xác nhận nộp bài</h3>
 
             <p id="confirmMessageText" class="text-slate-700 font-semibold text-xs sm:text-sm leading-relaxed px-2">
-                Bé mới làm được 1/30 câu hỏi. Các câu chưa làm sẽ không có điểm. Bé có chắc chắn muốn nộp bài ngay để tính điểm không?
+                Bé mới làm được 0/30 câu hỏi. Các câu chưa làm sẽ không có điểm. Bé có chắc chắn muốn nộp bài ngay để tính điểm không?
             </p>
 
             <div class="flex items-center space-x-3 pt-2">
-                <button onclick="closeConfirmModal()" class="w-1/2 bg-[#F1F5F9] hover:bg-[#E2E8F0] border-2 border-slate-300 text-slate-800 font-bold py-2.5 rounded-2xl text-xs sm:text-sm shadow-sm transition">Xem Lại</button>
+                <button onclick="closeConfirmModal()" class="w-1/2 bg-[#F1F5F9] hover:bg-[#E2E8F0] border-2 border-slate-300 text-slate-800 font-extrabold py-2.5 rounded-2xl text-xs sm:text-sm shadow-sm transition">Xem lại</button>
                 <button onclick="executeFinalSubmit()" class="w-1/2 bg-[#10B981] hover:bg-[#059669] text-white font-black py-2.5 rounded-2xl text-xs sm:text-sm shadow-md transition transform hover:scale-105">Nộp bài tính điểm ✓</button>
             </div>
         </div>
@@ -621,6 +648,29 @@
         let userStars = 440;
         let currentAvatarSrc = "assets/chibi/chibi_f8.webp";
         let historyData = [];
+
+        // FORMAT MATHEMATICAL EXPRESSIONS INCLUDING SQUARE ROOT (CĂN BẬC 2)
+        function formatMathHtml(text) {
+            if (text === null || text === undefined) return '';
+            let str = text.toString();
+
+            // 1. Replace LaTeX \sqrt{expression}
+            str = str.replace(/\\sqrt\{([^}]+)\}/g, '<span class="sqrt-expr"><span class="sqrt-symbol">√</span><span class="sqrt-content">$1</span></span>');
+
+            // 2. Replace √(expression) or √ (expression) or √ ( expression )
+            str = str.replace(/√\s*\(\s*([^)]+?)\s*\)/g, '<span class="sqrt-expr"><span class="sqrt-symbol">√</span><span class="sqrt-content">$1</span></span>');
+
+            // 3. Replace √147 or √x or √7x-21
+            str = str.replace(/√\s*([0-9a-zA-Z_\-+*/^.]+)/g, '<span class="sqrt-expr"><span class="sqrt-symbol">√</span><span class="sqrt-content">$1</span></span>');
+
+            // 4. Replace LaTeX \frac{a}{b}
+            str = str.replace(/\\frac\{([^}]+)\}\{([^}]+)\}/g, '<span class="inline-flex flex-col text-center align-middle mx-1"><span class="border-b border-current px-1">$1</span><span class="px-1">$2</span></span>');
+
+            // 5. Replace \ge, >=, \le, <=
+            str = str.replace(/\\ge|>=/g, ' ≥ ').replace(/\\le|<=/g, ' ≤ ');
+
+            return str;
+        }
 
         // ENTER KEY HANDLER FOR QUICK NEXT QUESTION
         document.addEventListener('keydown', (e) => {
@@ -735,17 +785,28 @@
             return generateFallbackQuestions(grade, round);
         }
 
+        // ENSURE MATH QUESTIONS FOR ALL GRADES 1..9 (ESPECIALLY GRADES 6->9) ALWAYS GENERATE EXACTLY 30 QUESTIONS
         function generateFallbackQuestions(grade, round) {
             const list = [];
             for (let i = 1; i <= 30; i++) {
+                let qText = `Mẹ mua một chiếc máy giặt có giá 12 485 000 đồng. Trong số 12 485 000, chữ số ${i} có giá trị là bao nhiêu?`;
+                let opts = ["400 000", "40 000", "4 000 000", "4 000"];
+                let exp = "Chữ số 4 nằm ở hàng trăm nghìn nên có giá trị là 400 000.";
+
+                if (grade >= 6) {
+                    qText = `Tính giá trị biểu thức căn thức hoặc đại số cho câu ${i}: Căn thức bậc hai √(x - ${i}) có nghĩa khi và chỉ khi:`;
+                    opts = [`x ≥ ${i}`, `x ≤ ${i}`, `x > ${i}`, `x < ${i}`];
+                    exp = `Căn thức √(x - ${i}) xác định khi biểu thức dưới căn x - ${i} ≥ 0 ⇔ x ≥ ${i}.`;
+                }
+
                 list.push({
                     id: `q_fallback_${grade}_${round}_${i}`,
                     grade: grade,
-                    question: `Mẹ mua một chiếc máy giặt có giá 12 485 000 đồng. Trong số 12 485 000, chữ số ${i} có giá trị là bao nhiêu?`,
-                    options: ["400 000", "40 000", "4 000 000", "4 000"],
+                    question: qText,
+                    options: opts,
                     answer: 0,
                     type: "tn",
-                    explanation: "Chữ số 4 nằm ở hàng trăm nghìn nên có giá trị là 400 000."
+                    explanation: exp
                 });
             }
             return list;
@@ -767,11 +828,16 @@
 
             const rawQuestions = await fetchQuestionsPriority(currentGrade, roundNum);
 
-            // Apply Question Count Rule (uyptlp1310 special rounds 19..22 loads ALL questions, others load 30)
+            // ENSURE EXACTLY 30 QUESTIONS FOR EVERY ROUND (GRADES 6->9 AND 1->5)
             if (roundNum >= 19) {
                 currentQuestions = rawQuestions;
             } else {
-                currentQuestions = rawQuestions.slice(0, 30);
+                if (rawQuestions.length < 30) {
+                    const fallback = generateFallbackQuestions(currentGrade, roundNum);
+                    currentQuestions = [...rawQuestions, ...fallback.slice(rawQuestions.length, 30)];
+                } else {
+                    currentQuestions = rawQuestions.slice(0, 30);
+                }
             }
 
             currentQuestionIdx = 0;
@@ -808,7 +874,7 @@
             }, 1000);
         }
 
-        // RENDER QUESTION MATCHING ATTACHED REFERENCE IMAGE EXACTLY
+        // RENDER QUESTION MATCHING ATTACHED REFERENCE IMAGE EXACTLY WITH SQUARE ROOT (CĂN BẬC 2) FORMATTING
         function renderQuestion() {
             if (!currentQuestions || currentQuestions.length === 0) return;
             const q = currentQuestions[currentQuestionIdx];
@@ -828,7 +894,7 @@
                     return `
                         <div onclick="selectAnswer('${q.id}', ${idx})" class="p-4 rounded-2xl border-2 font-bold text-sm sm:text-base cursor-pointer transition flex items-center ${isSelected ? 'border-[#22C55E] bg-[#DCFCE7] text-slate-900 font-extrabold shadow-md' : 'border-[#A7F3D0] bg-white hover:bg-[#F0FDF4] hover:border-[#86EFAC] text-slate-800 shadow-sm'}">
                             <span class="w-8 h-8 rounded-full ${isSelected ? 'bg-[#22C55E] text-white' : 'bg-[#FBBF24] text-[#78350F]'} font-black flex items-center justify-center mr-3 text-sm shadow-sm flex-shrink-0">${String.fromCharCode(65 + idx)}</span>
-                            <span class="text-slate-900 font-extrabold">${opt}</span>
+                            <span class="text-slate-900 font-extrabold">${formatMathHtml(opt)}</span>
                         </div>
                     `;
                 }).join('');
@@ -853,7 +919,7 @@
                 </div>
 
                 <div class="bg-[#F0FDF4] border-2 border-[#A7F3D0] rounded-2xl p-5 sm:p-6 text-slate-900 font-extrabold text-base sm:text-lg leading-relaxed text-center shadow-inner">
-                    ${q.question}
+                    ${formatMathHtml(q.question)}
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">${optionsHtml}</div>
@@ -928,7 +994,7 @@
             }
         }
 
-        // TRIGGER SUBMIT CONFIRMATION MODAL WITH CHIBI AVATAR MATCHING ATTACHED IMAGE
+        // TRIGGER SUBMIT CONFIRMATION MODAL MATCHING ATTACHED REFERENCE IMAGE 2 EXACTLY
         function submitExam() {
             const answeredCount = Object.keys(userExamAnswers).length;
             const totalCount = currentQuestions.length;
@@ -1022,7 +1088,7 @@
             updateUI();
         }
 
-        // RENDER DETAILED REPORT MATCHING BOTH ATTACHED REFERENCE IMAGES
+        // RENDER DETAILED REPORT MATCHING BOTH ATTACHED REFERENCE IMAGES WITH SQUARE ROOT (CĂN BẬC 2) FORMATTING
         function renderResultDetailedReport(data) {
             const container = document.getElementById('resultModalContent');
             const accuracyPercent = Math.round((data.correctCount / data.totalQuestions) * 100);
@@ -1037,20 +1103,20 @@
                             </span>
                         </div>
 
-                        <div class="font-extrabold text-slate-900 text-xs sm:text-sm pt-1">${q.question}</div>
+                        <div class="font-extrabold text-slate-900 text-xs sm:text-sm pt-1">${formatMathHtml(q.question)}</div>
 
                         <div class="text-xs font-semibold ${q.isCorrect ? 'text-emerald-700' : 'text-red-600'}">
-                            <b>Bạn chọn:</b> ${q.userAnsStr}
+                            <b>Bạn chọn:</b> ${formatMathHtml(q.userAnsStr)}
                         </div>
 
-                        ${!q.isCorrect ? `<div class="text-xs font-extrabold text-emerald-700"><b>Đáp án đúng:</b> ${q.correctAnsStr}</div>` : ''}
+                        ${!q.isCorrect ? `<div class="text-xs font-extrabold text-emerald-700"><b>Đáp án đúng:</b> ${formatMathHtml(q.correctAnsStr)}</div>` : ''}
 
                         <div class="bg-[#FFFDF0] border border-amber-300 rounded-xl p-3 text-xs font-medium text-amber-950 space-y-1">
                             <div class="font-bold text-amber-900 flex items-center space-x-1">
                                 <span>💡</span>
                                 <span>Mẹo làm bài & Lời giải chi tiết:</span>
                             </div>
-                            <div>${q.explanation}</div>
+                            <div>${formatMathHtml(q.explanation)}</div>
                         </div>
                     </div>
                 `;
