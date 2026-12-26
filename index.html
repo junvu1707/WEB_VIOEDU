@@ -606,7 +606,7 @@
                     <!-- Timer Pill -->
                     <div class="bg-[#FEF3C7] border-2 border-[#F59E0B] text-[#78350F] font-black text-xs sm:text-sm px-3.5 py-1.5 rounded-xl shadow flex items-center space-x-1">
                         <span>⏱️</span>
-                        <span id="examTimer">22:13</span>
+                        <span id="examTimer">30:00</span>
                     </div>
 
                     <!-- Progress Pill -->
@@ -732,13 +732,21 @@
     <script>
         let currentGrade = 4;
         let freeRounds = 3; // Mở 3 vòng đầu miễn phí, từ vòng 4 trở đi bị khóa
-        let freeDurationMins = 30;
+        let freeDurationMins = 30; // Mặc định thời gian thi luôn là 30 phút
         let isVip = false;
         let studentName = "Cô bé dễ thương";
         let activeAvatarId = "chibi_f8";
         let userStars = 440;
         let currentAvatarSrc = "assets/chibi/chibi_f8.webp";
         let historyData = [];
+
+        // GLOBAL EXAM CONTROL VARIABLES
+        let currentQuestions = [];
+        let currentQuestionIdx = 0;
+        let userExamAnswers = {};
+        let examTimeRemaining = 1800; // 30 phút = 1800 giây
+        let examTimerInterval = null;
+        let activeExamRound = 1;
 
         // FORMAT MATHEMATICAL EXPRESSIONS INCLUDING SQUARE ROOT (CĂN BẬC 2)
         function formatMathHtml(text) {
@@ -916,19 +924,26 @@
             document.getElementById('examModal').classList.remove('hidden');
             document.getElementById('examTitle').innerText = `Lớp ${currentGrade} • ${getRoundName(roundNum)}`;
             document.getElementById('questionContainer').innerHTML = `<div class="text-center py-10 font-bold text-amber-900 text-sm">⏳ Đang tải ngân hàng câu hỏi...</div>`;
+            document.getElementById('questionNavGrid').innerHTML = '';
 
-            const rawQuestions = await fetchQuestionsPriority(currentGrade, roundNum);
+            try {
+                const rawQuestions = await fetchQuestionsPriority(currentGrade, roundNum);
 
-            // ENSURE EXACTLY 30 QUESTIONS FOR EVERY ROUND (GRADES 6->9 AND 1->5)
-            if (roundNum >= 19) {
-                currentQuestions = rawQuestions;
-            } else {
-                if (rawQuestions.length < 30) {
-                    const fallback = generateFallbackQuestions(currentGrade, roundNum);
-                    currentQuestions = [...rawQuestions, ...fallback.slice(rawQuestions.length, 30)];
+                if (roundNum >= 19) {
+                    currentQuestions = rawQuestions && rawQuestions.length > 0 ? rawQuestions : generateFallbackQuestions(currentGrade, roundNum);
                 } else {
-                    currentQuestions = rawQuestions.slice(0, 30);
+                    if (!rawQuestions || rawQuestions.length === 0) {
+                        currentQuestions = generateFallbackQuestions(currentGrade, roundNum);
+                    } else if (rawQuestions.length < 30) {
+                        const fallback = generateFallbackQuestions(currentGrade, roundNum);
+                        currentQuestions = [...rawQuestions, ...fallback.slice(rawQuestions.length, 30)];
+                    } else {
+                        currentQuestions = rawQuestions.slice(0, 30);
+                    }
                 }
+            } catch (err) {
+                console.error("Error loading questions, using fallback:", err);
+                currentQuestions = generateFallbackQuestions(currentGrade, roundNum);
             }
 
             currentQuestionIdx = 0;
@@ -936,6 +951,7 @@
             examTimeRemaining = freeDurationMins * 60;
 
             document.getElementById('examSubtitle').innerText = `${currentQuestions.length} câu / ${freeDurationMins} phút`;
+            document.getElementById('examTimer').innerText = `${freeDurationMins}:00`;
 
             startExamTimer();
             renderQuestion();
