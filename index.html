@@ -341,9 +341,9 @@
 
     </div>
 
-    <!-- MODAL 1: ĐĂNG KÝ MUA GÓI VIP (MATCHING IMAGE 3 EXACTLY) -->
+    <!-- MODAL 1: ĐĂNG KÝ MUA GÓI VIP -->
     <div id="vipModal" class="fixed inset-0 bg-black bg-opacity-65 hidden flex items-center justify-center p-4 z-50 overflow-y-auto">
-        <div class="bg-[#FFFDF0] rounded-3xl max-w-lg w-full p-6 shadow-2xl border-4 border-[#FBBF24] space-y-4 relative text-center max-h-[92vh] overflow-y-auto">
+        <div class="rounded-3xl max-w-lg w-full p-6 shadow-2xl border-4 border-[#FBBF24] space-y-4 relative text-center max-h-[92vh] overflow-y-auto" style="background-color: #FFFDF0 !important; color: #1E293B !important;">
 
             <!-- Close Button -->
             <button onclick="closeVipModal()" class="w-8 h-8 rounded-full border border-amber-300 bg-white text-slate-400 hover:text-slate-700 font-bold flex items-center justify-center text-lg absolute top-4 right-4 shadow-sm transition">&times;</button>
@@ -360,8 +360,8 @@
 
             <!-- Title & Subtitle -->
             <div>
-                <h3 class="text-xl font-black text-amber-950 uppercase tracking-wide">ĐĂNG KÝ MUA GÓI VIP</h3>
-                <p class="text-xs font-bold text-slate-500 mt-0.5">Trải nghiệm học tập & rèn luyện Tiếng Việt/Toán đỉnh cao</p>
+                <h3 class="text-xl font-black uppercase tracking-wide" style="color: #78350F !important;">ĐĂNG KÝ MUA GÓI VIP</h3>
+                <p class="text-xs font-bold text-slate-600 mt-0.5">Trải nghiệm học tập & rèn luyện Tiếng Việt/Toán đỉnh cao</p>
             </div>
 
             <!-- Direct Zalo Link Banner -->
@@ -386,19 +386,19 @@
             <!-- Registration Form -->
             <form onsubmit="handleVipRegistrationSubmit(event)" class="space-y-3 text-xs text-left">
                 <div>
-                    <label class="block font-extrabold text-amber-950 uppercase text-[11px] mb-1">EMAIL PHỤ HUYNH (*):</label>
-                    <input type="email" id="regEmailIn" placeholder="vttdung177@gmail.com" required
+                    <label class="block font-extrabold uppercase text-[11px] mb-1" style="color: #78350F !important;">EMAIL PHỤ HUYNH (*):</label>
+                    <input type="email" id="regEmailIn" placeholder="abc@gmail.com" required
                            class="w-full border-2 border-[#FBBF24] rounded-xl px-3.5 py-2.5 font-bold text-slate-900 bg-white placeholder-slate-400 focus:outline-none focus:border-amber-500 shadow-sm">
                 </div>
 
                 <div>
-                    <label class="block font-extrabold text-amber-950 uppercase text-[11px] mb-1">SỐ ĐIỆN THOẠI / ZALO LIÊN HỆ (*):</label>
+                    <label class="block font-extrabold uppercase text-[11px] mb-1" style="color: #78350F !important;">SỐ ĐIỆN THOẠI / ZALO LIÊN HỆ (*):</label>
                     <input type="tel" id="regPhoneIn" placeholder="Ví dụ: 0987654321..." required
                            class="w-full border-2 border-[#FBBF24] rounded-xl px-3.5 py-2.5 font-bold text-slate-900 bg-white placeholder-slate-400 focus:outline-none focus:border-amber-500 shadow-sm">
                 </div>
 
                 <div>
-                    <label class="block font-extrabold text-amber-950 uppercase text-[11px] mb-1">CHỌN KHỐI LỚP CỦA BÉ:</label>
+                    <label class="block font-extrabold uppercase text-[11px] mb-1" style="color: #78350F !important;">CHỌN KHỐI LỚP CỦA BÉ:</label>
                     <select id="regGradeSelect" class="w-full border-2 border-[#FBBF24] rounded-xl px-3.5 py-2.5 font-bold text-slate-900 bg-white focus:outline-none focus:border-amber-500 shadow-sm">
                         <option value="1">Lớp 1</option>
                         <option value="2">Lớp 2</option>
@@ -413,7 +413,7 @@
                 </div>
 
                 <div>
-                    <label class="block font-extrabold text-amber-950 uppercase text-[11px] mb-1">CHỌN GÓI VIP ĐĂNG KÝ:</label>
+                    <label class="block font-extrabold uppercase text-[11px] mb-1" style="color: #78350F !important;">CHỌN GÓI VIP ĐĂNG KÝ:</label>
                     <div class="space-y-2">
                         <label class="flex items-center space-x-2.5 p-3 rounded-xl border-2 border-[#FBBF24] bg-white cursor-pointer hover:bg-amber-50 transition">
                             <input type="radio" name="vipPackageOption" value="VIP1" checked class="w-4 h-4 text-amber-600 focus:ring-amber-500">
@@ -445,7 +445,7 @@
 
                 <!-- Switch to Login Link -->
                 <div class="text-center pt-2 border-t border-amber-200">
-                    <a href="javascript:void(0)" onclick="closeVipModal(); openLoginModal();" class="text-amber-900 font-extrabold underline text-xs hover:text-amber-700 transition">
+                    <a href="javascript:void(0)" onclick="closeVipModal(); openLoginModal();" class="font-extrabold underline text-xs hover:text-amber-700 transition" style="color: #78350F !important;">
                         Đã có Mã Kích Hoạt? Đăng nhập ngay ➔
                     </a>
                 </div>
@@ -453,9 +453,9 @@
         </div>
     </div>
 
-    <!-- MODAL 2: ĐĂNG NHẬP MÃ KÍCH HOẠT VIP (MATCHING IMAGE 2 EXACTLY) -->
+    <!-- MODAL 2: ĐĂNG NHẬP MÃ KÍCH HOẠT VIP -->
     <div id="loginModal" class="fixed inset-0 bg-black bg-opacity-65 hidden flex items-center justify-center p-4 z-50 overflow-y-auto">
-        <div class="bg-[#FFFDF0] rounded-3xl max-w-md w-full p-6 shadow-2xl border-4 border-[#FBBF24] space-y-4 relative text-center">
+        <div class="rounded-3xl max-w-md w-full p-6 shadow-2xl border-4 border-[#FBBF24] space-y-4 relative text-center" style="background-color: #FFFDF0 !important; color: #1E293B !important;">
 
             <!-- Close Button -->
             <button onclick="closeLoginModal()" class="w-8 h-8 rounded-full border border-amber-300 bg-white text-slate-400 hover:text-slate-700 font-bold flex items-center justify-center text-lg absolute top-4 right-4 shadow-sm transition">&times;</button>
@@ -472,8 +472,8 @@
 
             <!-- Title & Subtitle -->
             <div>
-                <h3 class="text-xl font-black text-amber-950 uppercase tracking-wide">ĐĂNG NHẬP MÃ KÍCH HOẠT VIP</h3>
-                <p class="text-xs font-bold text-slate-500 mt-0.5">Mở khóa 18 vòng thi • Tự động ghi nhớ lần sau</p>
+                <h3 class="text-xl font-black uppercase tracking-wide" style="color: #78350F !important;">ĐĂNG NHẬP MÃ KÍCH HOẠT VIP</h3>
+                <p class="text-xs font-bold text-slate-600 mt-0.5">Mở khóa 18 vòng thi • Tự động ghi nhớ lần sau</p>
             </div>
 
             <form onsubmit="handleActivationSubmit(event)" class="space-y-3.5 text-xs text-left">
@@ -489,15 +489,18 @@
 
                 <!-- Field 2: EMAIL PHỤ HUYNH -->
                 <div>
-                    <label class="block font-extrabold text-amber-950 uppercase text-[11px] mb-1">EMAIL PHỤ HUYNH:</label>
-                    <input type="email" id="emailIn" placeholder="vttdung177@gmail.com" required
+                    <label class="block font-extrabold uppercase text-[11px] mb-1" style="color: #78350F !important;">EMAIL PHỤ HUYNH:</label>
+                    <input type="email" id="emailIn" placeholder="abc@gmail.com" required
                            class="w-full border-2 border-[#FBBF24] rounded-xl px-3.5 py-2.5 font-bold text-slate-900 bg-white placeholder-slate-400 focus:outline-none focus:border-amber-500 shadow-sm">
                 </div>
 
                 <!-- Field 3: MẬT KHẨU EMAIL -->
                 <div>
-                    <label class="block font-extrabold text-amber-950 uppercase text-[11px] mb-1">MẬT KHẨU EMAIL:</label>
-                    <input type="password" id="passIn" placeholder="••••••••" required
+                    <div class="flex items-center justify-between mb-1">
+                        <label class="block font-extrabold uppercase text-[11px]" style="color: #78350F !important;">MẬT KHẨU EMAIL:</label>
+                        <span class="text-[10px] text-amber-800 font-bold">(Mật khẩu email phụ huynh)</span>
+                    </div>
+                    <input type="password" id="passIn" placeholder="Mật khẩu email phụ huynh..." required
                            class="w-full border-2 border-[#FBBF24] rounded-xl px-3.5 py-2.5 font-bold text-slate-900 bg-white placeholder-slate-400 focus:outline-none focus:border-amber-500 shadow-sm">
                 </div>
 
@@ -516,7 +519,7 @@
 
                 <!-- Switch to Register Link -->
                 <div class="text-center pt-1 border-t border-amber-200">
-                    <a href="javascript:void(0)" onclick="closeLoginModal(); openVipModal();" class="text-amber-900 font-extrabold underline text-xs hover:text-amber-700 transition">
+                    <a href="javascript:void(0)" onclick="closeLoginModal(); openVipModal();" class="font-extrabold underline text-xs hover:text-amber-700 transition" style="color: #78350F !important;">
                         Chưa có Mã Kích Hoạt? Đăng ký mua VIP tại đây ➔
                     </a>
                 </div>
