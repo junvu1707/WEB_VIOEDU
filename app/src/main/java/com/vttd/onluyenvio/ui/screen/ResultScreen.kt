@@ -61,35 +61,30 @@ fun ResultScreen(
     val secs = finishedState.timeTakenSeconds % 60
     val timeFormatted = String.format(java.util.Locale.ROOT, "%d phút %02d giây", mins, secs)
 
-    // Calculate accuracy percentage
-    val accuracyPct = if (finishedState.totalQuestions > 0) {
-        (finishedState.correctCount * 100) / finishedState.totalQuestions
-    } else 0
-
     // Dynamic Honor Milestone Title & Description (Thiết kế danh hiệu vinh danh độc quyền Vio)
     val (honorTitle, honorBadge, honorShortDesc, adviceMessage) = when {
-        finishedState.correctCount == finishedState.totalQuestions && finishedState.totalQuestions > 0 -> {
+        finishedState.totalScore >= 290 -> {
             Tuple4(
                 "Ngôi Sao Tri Thức Vio",
                 "🌟",
                 "Xuất sắc đạt điểm tuyệt đối!",
-                "Bé làm bài rất tuyệt vời và đạt điểm số tối đa! Mèo Con Vio vô cùng tự hào về thành tích học tập đỉnh cao của bé!"
+                "Thành tích học tập đỉnh cao, tư duy xuất sắc, nắm trọn vẹn kiến thức vòng thi."
             )
         }
-        accuracyPct >= 70 -> {
+        finishedState.totalScore >= 270 -> {
             Tuple4(
                 "Chiến Binh Thông Thái Vio",
                 "🥇",
                 "Thành tích rất tốt!",
-                "Bé có tư duy rất nhạy bén và hoàn thành bài thi rất tốt! Hãy tiếp tục rèn luyện để vươn tới mốc điểm tuyệt đối trong lần thi sau nha!"
+                "Tư duy nhanh nhạy, nắm vững kiến thức trọng tâm, chỉ cần cẩn thận thêm một chút là đạt điểm tuyệt đối."
             )
         }
-        accuracyPct >= 40 -> {
+        finishedState.totalScore >= 250 -> {
             Tuple4(
                 "Mèo Con Chăm Học",
                 "📘",
                 "Hoàn thành bài thi tích cực",
-                "Bé đã nỗ lực hoàn thành bài thi rất tích cực. Hãy tiếp tục ôn luyện các dạng bài chưa đạt điểm tối đa để đạt kết quả cao hơn nhé!"
+                "Bé đã nỗ lực hoàn thành tốt, cần ôn luyện thêm các dạng bài còn sai sót để nâng cao kết quả."
             )
         }
         else -> {
@@ -97,7 +92,7 @@ fun ResultScreen(
                 "Mầm Xanh Tri Thức",
                 "🌱",
                 "Nỗ lực trải nghiệm bài thi",
-                "Mỗi lần thử sức là một cơ hội rèn luyện kiến thức bổ ích. Bé đừng nản lòng, hãy bấm nút \"Thi Lại Đề Khác\" bên dưới để thử sức lại nha!"
+                "Khuyến khích bé không nản lòng, tiếp tục bấm \"Thi Lại Đề Khác\" để cọ sát và tích lũy thêm kiến thức."
             )
         }
     }

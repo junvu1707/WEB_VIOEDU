@@ -1426,8 +1426,15 @@
             const timeTakenStr = `${minsTaken} phút ${secsTaken < 10 ? '0' : ''}${secsTaken} giây`;
 
             let honorTitle = "Mầm Xanh Tri Thức";
-            if (correctCount >= totalQuestions * 0.9) honorTitle = "Trạng Nguyên Vio";
-            else if (correctCount >= totalQuestions * 0.7) honorTitle = "Siêu Trí Tuệ Vio";
+            if (totalScore >= 290) {
+                honorTitle = "Ngôi Sao Tri Thức Vio";
+            } else if (totalScore >= 270) {
+                honorTitle = "Chiến Binh Thông Thái Vio";
+            } else if (totalScore >= 250) {
+                honorTitle = "Mèo Con Chăm Học";
+            } else {
+                honorTitle = "Mầm Xanh Tri Thức";
+            }
 
             // Save History
             historyData.unshift({
