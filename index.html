@@ -732,6 +732,51 @@
         </div>
     </div>
 
+    <!-- CONTEST ENTRY PASSWORD MODAL -->
+    <div id="contestEntryModal" class="fixed inset-0 hidden flex items-center justify-center p-4 z-50 backdrop-blur-sm bg-black/50 overflow-y-auto">
+        <div class="relative bg-white border-4 border-amber-400 rounded-3xl p-6 sm:p-8 w-full max-w-md shadow-2xl space-y-5" style="background-image: radial-gradient(#FDE047 1px, transparent 1px); background-size: 16px 16px;">
+            <button onclick="closeContestEntryModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full border border-amber-300 bg-white text-slate-500 hover:text-slate-800 font-bold flex items-center justify-center shadow">
+                &times;
+            </button>
+            <div class="w-16 h-16 mx-auto rounded-2xl bg-amber-100 border-2 border-amber-400 flex items-center justify-center shadow-inner text-3xl">
+                👑
+            </div>
+            <div class="text-center space-y-1">
+                <h3 id="contestModalTitle" class="text-xl sm:text-2xl font-black text-rose-950 uppercase tracking-wide">VÒNG HƯƠNG</h3>
+                <p class="text-xs font-bold text-emerald-700">Thời gian làm bài: 30 Phút • Đề thi đồng nhất theo ngày</p>
+            </div>
+            <div class="space-y-3.5 text-xs">
+                <div>
+                    <label class="block font-black text-slate-800 mb-1">👤 HỌ VÀ TÊN CỦA BÉ (*):</label>
+                    <input type="text" id="contestInputName" class="w-full bg-amber-50/50 border-2 border-amber-300 rounded-xl px-3.5 py-2.5 font-bold text-slate-900 focus:outline-none focus:border-amber-500 shadow-sm" placeholder="Nhập họ và tên bé...">
+                </div>
+                <div>
+                    <label class="block font-black text-slate-800 mb-1">🏫 LỚP (*):</label>
+                    <input type="text" id="contestInputClass" class="w-full bg-amber-50/50 border-2 border-amber-300 rounded-xl px-3.5 py-2.5 font-bold text-slate-900 focus:outline-none focus:border-amber-500 shadow-sm" placeholder="Ví dụ: 4A1...">
+                </div>
+                <div>
+                    <label class="block font-black text-slate-800 mb-1">🎓 TRƯỜNG (*):</label>
+                    <input type="text" id="contestInputSchool" class="w-full bg-amber-50/50 border-2 border-amber-300 rounded-xl px-3.5 py-2.5 font-bold text-slate-900 focus:outline-none focus:border-amber-500 shadow-sm" placeholder="Ví dụ: TH Võ Cường...">
+                </div>
+                <div class="relative bg-rose-50 border-2 border-rose-300 rounded-2xl p-3.5 space-y-1.5 shadow-sm">
+                    <div class="flex items-center justify-between">
+                        <label class="font-black text-rose-900">🔑 MẬT KHẨU THI (*):</label>
+                        <span class="bg-rose-200 text-rose-800 font-black text-[9px] px-2 py-0.5 rounded uppercase">ADMIN</span>
+                    </div>
+                    <input type="password" id="contestInputPass" class="w-full bg-white border-2 border-rose-400 rounded-xl px-3.5 py-2.5 font-bold text-slate-900 focus:outline-none focus:border-rose-600 shadow-inner" placeholder="HÃY NHẬP MẬT KHẨU CA THI ĐƯỢC CUNG...">
+                    <p class="text-[10px] text-rose-700 font-bold flex items-center space-x-1">
+                        <span>💡</span>
+                        <span>Hãy nhập mật khẩu ca thi được cung cấp bởi admin.</span>
+                    </p>
+                </div>
+            </div>
+            <button onclick="submitContestEntry()" class="w-full bg-gradient-to-r from-red-600 to-rose-600 hover:brightness-105 text-white font-black py-3.5 rounded-2xl shadow-md text-sm sm:text-base flex items-center justify-center space-x-2 transition transform active:scale-95">
+                <span>🚀</span>
+                <span>XÁC NHẬN & BẮT ĐẦU THI</span>
+            </button>
+        </div>
+    </div>
+
     <script>
         let currentGrade = 4;
         let freeRounds = 3; // Mở 3 vòng đầu miễn phí, từ vòng 4 trở đi bị khóa
@@ -1645,8 +1690,44 @@
             }
         }
 
+        let selectedContestRound = 19;
+
+        function openContestEntryModal(roundNum) {
+            selectedContestRound = roundNum;
+            const roundNames = {
+                19: "VÒNG LOẠI",
+                20: "VÒNG TRƯỜNG",
+                21: "VÒNG PHƯỜNG",
+                22: "VÒNG TỈNH"
+            };
+            document.getElementById('contestModalTitle').innerText = roundNames[roundNum] || `VÒNG HƯƠNG`;
+            document.getElementById('contestInputName').value = studentName;
+            document.getElementById('contestInputClass').value = `Lớp ${currentGrade}`;
+            document.getElementById('contestInputSchool').value = "TH Tiểu Học";
+            document.getElementById('contestInputPass').value = "";
+            document.getElementById('contestEntryModal').classList.remove('hidden');
+        }
+
+        function closeContestEntryModal() {
+            document.getElementById('contestEntryModal').classList.add('hidden');
+        }
+
+        function submitContestEntry() {
+            const enteredName = document.getElementById('contestInputName').value.trim();
+            if (!enteredName) {
+                alert("Vui lòng nhập họ và tên của bé!");
+                return;
+            }
+            studentName = enteredName;
+            updateUI();
+            closeContestEntryModal();
+            startExam(selectedContestRound);
+        }
+
         function handleRoundCardClick(roundNum, isUnlocked) {
-            if (isUnlocked) {
+            if (roundNum >= 19) {
+                openContestEntryModal(roundNum);
+            } else if (isUnlocked) {
                 startExam(roundNum);
             } else {
                 openLoginModal();
