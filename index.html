@@ -215,36 +215,31 @@
         <header class="header-top-banner rounded-none sm:rounded-2xl shadow-sm text-white">
             <div class="flex items-center justify-between">
 
-                <!-- LEFT SIDE: CHIBI AVATAR & NAME & TAGS & HISTORY BUTTON -->
-                <div class="flex items-center space-x-2.5">
-                    <div class="flex items-center space-x-3 cursor-pointer" onclick="openWardrobeModal()">
-                        <div class="avatar-frame">
-                            <img id="avatarImageDisplay" src="assets/chibi/chibi_f8.webp" alt="Chibi Avatar" class="w-full h-full object-contain p-0.5" onError="this.onerror=null; this.src='https://raw.githubusercontent.com/junvu1707/chibi/main/chibi_f8.webp';">
+                <!-- LEFT SIDE: CHIBI AVATAR & NAME & TAGS -->
+                <div class="flex items-center space-x-3 cursor-pointer" onclick="openWardrobeModal()">
+                    <div class="avatar-frame">
+                        <img id="avatarImageDisplay" src="assets/chibi/chibi_f8.webp" alt="Chibi Avatar" class="w-full h-full object-contain p-0.5" onError="this.onerror=null; this.src='https://raw.githubusercontent.com/junvu1707/chibi/main/chibi_f8.webp';">
+                    </div>
+                    <div>
+                        <div class="flex items-center space-x-1.5">
+                            <span id="headerStudentName" class="text-base font-extrabold text-white">Cô bé dễ thương</span>
+                            <span class="text-amber-200 text-xs">✏️</span>
                         </div>
-                        <div>
-                            <div class="flex items-center space-x-1.5">
-                                <span id="headerStudentName" class="text-base font-extrabold text-white">Cô bé dễ thương</span>
-                                <span class="text-amber-200 text-xs">✏️</span>
-                            </div>
-                            <div class="flex items-center space-x-1.5 mt-1">
-                                <span id="headerGradeTag" class="pill-gold text-[10px] px-2 py-0.5 rounded-md">Lớp 4</span>
-                                <span id="headerVipTag" class="pill-green text-[10px] px-2 py-0.5 rounded-md">Thường</span>
-                            </div>
+                        <div class="flex items-center space-x-1.5 mt-1">
+                            <span id="headerGradeTag" class="pill-gold text-[10px] px-2 py-0.5 rounded-md">Lớp 4</span>
+                            <span id="headerVipTag" class="pill-green text-[10px] px-2 py-0.5 rounded-md">Thường</span>
                         </div>
                     </div>
-
-                    <!-- LỊCH SỬ THI BUTTON MOVED TO THE LEFT -->
-                    <button onclick="openHistoryModal()" class="square-control-btn shadow-sm hover:brightness-95 flex items-center justify-center space-x-1 px-2.5 py-1.5 h-auto bg-amber-100 border border-amber-300 rounded-xl" title="Lịch Sử Bài Thi">
-                        <span class="text-sm">📜</span>
-                        <span class="text-xs font-black text-amber-950">Lịch Sử</span>
-                    </button>
                 </div>
 
                 <!-- RIGHT SIDE: CONTROL BUTTONS, STARS, LOGO EMBLEM -->
                 <div class="flex items-center space-x-3">
                     <div class="flex flex-col items-end space-y-1">
-                        <!-- TOP ROW: Vương Miện VIP (👑) & Admin -->
+                        <!-- TOP ROW: Lịch Sử (📜), Vương Miện VIP (👑) & Admin -->
                         <div class="flex items-center space-x-1.5">
+                            <button onclick="openHistoryModal()" class="square-control-btn shadow-sm hover:brightness-95 flex items-center justify-center" title="Lịch Sử Bài Thi">
+                                <span class="text-sm">📜</span>
+                            </button>
                             <button onclick="openVipModal()" class="square-control-btn shadow-sm hover:brightness-95" title="Nâng Cấp VIP">
                                 <span class="text-sm">👑</span>
                             </button>
