@@ -90,44 +90,44 @@ data class ChallengeStage(
         val ALL_STAGES = listOf(
             ChallengeStage(
                 id = 1,
-                name = "Mèo con chăm học",
+                name = "Thi Hương (Mèo con chăm học)",
                 roundsRange = 1..6,
                 basicRatio = 70,
                 advancedRatio = 30,
-                description = "70% Cơ bản SGK + 30% Nâng cao nhẹ",
+                description = "Phân loại độ khó: 70% Cơ bản SGK + 30% Nâng cao nhẹ",
                 badgeIconName = "pets",
                 emojiIcon = "🐱",
                 imageRes = R.drawable.stage_meo_con
             ),
             ChallengeStage(
                 id = 2,
-                name = "Khám phá thế giới",
+                name = "Thi Hội (Khám phá thế giới)",
                 roundsRange = 7..12,
                 basicRatio = 70,
                 advancedRatio = 30,
-                description = "70% Cơ bản SGK + 30% Nâng cao",
+                description = "Phân loại độ khó: 70% Cơ bản SGK + 30% Nâng cao",
                 badgeIconName = "explore",
                 emojiIcon = "🌍",
                 imageRes = R.drawable.stage_kham_pha
             ),
             ChallengeStage(
                 id = 3,
-                name = "Bay tới ngân hà",
+                name = "Thi Đình (Bay tới ngân hà)",
                 roundsRange = 13..15,
                 basicRatio = 50,
                 advancedRatio = 50,
-                description = "50% Cơ bản + 50% Nâng cao tư duy logic",
+                description = "Phân loại độ khó: 50% Cơ bản + 50% Nâng cao tư duy logic",
                 badgeIconName = "rocket_launch",
                 emojiIcon = "🚀",
                 imageRes = R.drawable.stage_bay_ngan_ha
             ),
             ChallengeStage(
                 id = 4,
-                name = "Chinh phục đỉnh cao",
+                name = "Hội thi đấu (Chinh phục đỉnh cao)",
                 roundsRange = 16..18,
                 basicRatio = 30,
                 advancedRatio = 70,
-                description = "30% Cơ bản + 70% Nâng cao tư duy chuyên sâu",
+                description = "Phân loại độ khó: 30% Cơ bản + 70% Nâng cao tư duy chuyên sâu",
                 badgeIconName = "emoji_events",
                 emojiIcon = "🏆",
                 imageRes = R.drawable.stage_chinh_phuc
@@ -138,11 +138,11 @@ data class ChallengeStage(
             return ALL_STAGES.find { round in it.roundsRange }
                 ?: if (round >= 19) ChallengeStage(
                     id = 5,
-                    name = "Vòng Thi Đấu Đặc Biệt (Loại, Trường, Phường, Tỉnh)",
+                    name = "Vòng Thi Đấu Đặc Biệt",
                     roundsRange = 19..22,
                     basicRatio = 10,
                     advancedRatio = 90,
-                    description = "Vòng thi đấu chính thức cấp Loại, Trường, Phường, Tỉnh",
+                    description = "Phân loại độ khó: Vòng thi đấu chính thức cấp Loại, Trường, Phường, Tỉnh",
                     badgeIconName = "emoji_events",
                     emojiIcon = "🏆",
                     imageRes = R.drawable.stage_chinh_phuc
