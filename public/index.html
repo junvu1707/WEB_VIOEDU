@@ -1663,14 +1663,53 @@
             const container = document.getElementById('stagesContainer');
             container.innerHTML = '';
 
-            const isUyenLp = studentName.trim().toLowerCase() === "uyenlp1310" && (currentGrade === 4 || currentGrade === 5);
+            // 1. TOP OFFICIAL CONTEST SECTION (4 rounds: Vòng Loại, Vòng Trường, Vòng Phường, Vòng Tỉnh/Quốc Gia)
+            const officialBox = document.createElement('div');
+            officialBox.className = "space-y-3 mb-6";
 
-            const activeStages = isUyenLp ? [
-                ...STAGES,
-                { id: 5, name: "Vòng Thi Đấu Đặc Biệt (Loại, Trường, Phường, Tỉnh)", range: [19, 22], file: "chibi_m7.webp", icon: "🏆" }
-            ] : STAGES;
+            let officialCardsHtml = '';
+            const officialRounds = [
+                { r: 19, name: "Vòng Loại", file: "chibi_m7.webp", icon: "🏆" },
+                { r: 20, name: "Vòng Trường", file: "chibi_m7.webp", icon: "🏆" },
+                { r: 21, name: "Vòng Phường", file: "chibi_m7.webp", icon: "🏆" },
+                { r: 22, name: "Vòng Tỉnh", file: "chibi_m7.webp", icon: "🏆" }
+            ];
 
-            activeStages.forEach(stg => {
+            officialRounds.forEach(item => {
+                const isUnlocked = isGradeUnlocked(currentGrade, item.r);
+                officialCardsHtml += `
+                    <div class="relative bg-white border-2 border-[#F59E0B] rounded-3xl p-4 sm:p-5 text-center shadow-[0_4px_12px_rgba(245,158,11,0.15)] flex flex-col justify-between space-y-2 transition hover:-translate-y-1 hover:shadow-md">
+                        <span class="${isUnlocked ? 'top-badge-unlocked' : 'top-badge-locked'}">
+                            ${isUnlocked ? 'Đã Mở ✓' : 'Khóa 🔒'}
+                        </span>
+                        <div class="w-16 h-16 sm:w-20 sm:h-20 mx-auto rounded-full border-2 border-amber-400 bg-amber-50 flex items-center justify-center overflow-hidden shadow-sm my-1 flex-shrink-0">
+                            <img src="assets/chibi/${item.file}" alt="${item.name}" class="w-full h-full object-contain p-0.5" onError="this.onerror=null; this.parentElement.innerText='${item.icon}';">
+                        </div>
+                        <div>
+                            <h4 class="font-extrabold text-slate-900 text-xs sm:text-sm text-center my-0.5">${item.name}</h4>
+                            <p class="text-[10px] text-slate-500 font-bold">Thi Online • 30 phút</p>
+                        </div>
+                        <button onclick="handleRoundCardClick(${item.r}, ${isUnlocked})" class="bg-gradient-to-r from-amber-500 to-orange-500 hover:brightness-105 text-white w-full py-2.5 rounded-2xl font-black text-xs sm:text-sm text-center transition shadow-sm">
+                            Vào Thi >
+                        </button>
+                    </div>
+                `;
+            });
+
+            officialBox.innerHTML = `
+                <div class="bg-gradient-to-r from-emerald-600 to-teal-700 text-white px-4 py-3 rounded-2xl shadow-sm space-y-1">
+                    <div class="font-black text-sm sm:text-base flex items-center space-x-2">
+                        <span>🛡️</span>
+                        <span>Đấu Trường Thi Chính Thức Các Cấp (Lớp ${currentGrade})</span>
+                    </div>
+                    <div class="text-[11px] text-emerald-100 font-medium">Mở tự do cả ngày • 30 phút • Đề theo ngày • Nhập Pass để vào thi</div>
+                </div>
+                <div class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-4 gap-4 sm:gap-5 pt-2">${officialCardsHtml}</div>
+            `;
+            container.appendChild(officialBox);
+
+            // 2. NORMAL STAGES (1..4)
+            STAGES.forEach(stg => {
                 const stageBox = document.createElement('div');
                 stageBox.className = "space-y-3";
                 const stageImgUrl = `assets/chibi/${stg.file}`;
@@ -1678,30 +1717,17 @@
                 let cardsHtml = '';
                 for (let r = stg.range[0]; r <= stg.range[1]; r++) {
                     const isUnlocked = isGradeUnlocked(currentGrade, r);
-                    let roundTitle = `Thử thách ${r}`;
-                    if (r === 19) roundTitle = "Vòng Loại";
-                    if (r === 20) roundTitle = "Vòng Trường";
-                    if (r === 21) roundTitle = "Vòng Phường";
-                    if (r === 22) roundTitle = "Vòng Tỉnh";
-
                     cardsHtml += `
                         <div class="relative bg-white border-2 border-[#10B981] rounded-3xl p-4 sm:p-5 text-center shadow-[0_4px_12px_rgba(16,185,129,0.15)] flex flex-col justify-between space-y-2 transition hover:-translate-y-1 hover:shadow-md">
-                            <!-- Floating Top Badge -->
                             <span class="${isUnlocked ? 'top-badge-unlocked' : 'top-badge-locked'}">
                                 ${isUnlocked ? 'Đã Mở ✓' : 'Khóa 🔒'}
                             </span>
-
-                            <!-- Center Avatar Image -->
                             <div class="w-16 h-16 sm:w-20 sm:h-20 mx-auto rounded-full border-2 border-amber-300 bg-amber-50 flex items-center justify-center overflow-hidden shadow-sm my-1 flex-shrink-0">
                                 <img src="${stageImgUrl}" alt="${stg.name}" class="w-full h-full object-contain p-0.5" onError="this.onerror=null; this.parentElement.innerText='${stg.icon}';">
                             </div>
-
-                            <!-- Title below Avatar -->
                             <div>
-                                <h4 class="font-extrabold text-slate-900 text-xs sm:text-sm text-center my-0.5">${roundTitle}</h4>
+                                <h4 class="font-extrabold text-slate-900 text-xs sm:text-sm text-center my-0.5">Thử thách ${r}</h4>
                             </div>
-
-                            <!-- Bottom Button: Khám Phá / Mở Khóa > -->
                             <button onclick="handleRoundCardClick(${r}, ${isUnlocked})" class="${isUnlocked ? 'btn-kham-pha-orange' : 'btn-mo-khoa-brown'} w-full py-2.5 rounded-2xl font-black text-xs sm:text-sm text-center transition shadow-sm hover:brightness-105">
                                 ${isUnlocked ? 'Khám Phá' : 'Mở Khóa >'}
                             </button>
