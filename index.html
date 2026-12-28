@@ -1008,25 +1008,15 @@
             }
         }
 
-        // FETCH QUESTIONS PRIORITY: 1. GitHub CDN => 2. Local File Assets => 3. Fallback Question Bank
+        // FETCH QUESTIONS PRIORITY: 1. Local File Assets => 2. Fallback Question Bank (Instant & Reliable)
         async function fetchQuestionsPriority(grade, round) {
             const stageCode = getStageCode(round);
             const fileName = `l${grade}${stageCode}.json`;
 
-            // Priority 1: GitHub Raw CDN (with 3s timeout)
-            const githubUrl = `https://raw.githubusercontent.com/junvu1707/Vioedu_de/main/${fileName}`;
-            try {
-                const res = await fetchWithTimeout(githubUrl, {}, 3000);
-                if (res.ok) {
-                    const data = await res.json();
-                    if (Array.isArray(data) && data.length > 0) return data;
-                }
-            } catch (e) { console.warn("GitHub fetch error or timeout:", e); }
-
-            // Priority 2: Local File in Assets (with 3s timeout)
+            // Priority 1: Local File in Assets (with 2s timeout)
             const localUrl = `assets/${fileName}`;
             try {
-                const res = await fetchWithTimeout(localUrl, {}, 3000);
+                const res = await fetchWithTimeout(localUrl, {}, 2000);
                 if (res.ok) {
                     const contentType = res.headers.get("content-type");
                     if (!contentType || !contentType.includes("text/html")) {
@@ -1036,7 +1026,7 @@
                 }
             } catch (e) { console.warn("Local assets fetch error or timeout:", e); }
 
-            // Priority 3: Fallback Sample Questions (guaranteed instant load)
+            // Priority 2: Fallback Sample Questions (guaranteed instant load)
             return generateFallbackQuestions(grade, round);
         }
 
@@ -1378,7 +1368,11 @@
 
         function renderExamNavModalGrid() {
             const grid = document.getElementById('examNavModalGrid');
-            if (!grid || !currentQuestions) return;
+            if (!grid) return;
+            if (!currentQuestions || currentQuestions.length === 0) {
+                grid.innerHTML = '<div class="col-span-5 text-xs text-slate-500 py-4 font-bold">Đang tải danh sách câu hỏi...</div>';
+                return;
+            }
             grid.innerHTML = currentQuestions.map((q, idx) => {
                 const isAnswered = userExamAnswers[q.id] !== undefined && userExamAnswers[q.id] !== "" && userExamAnswers[q.id] !== null;
                 const isCurrent = idx === currentQuestionIdx;
