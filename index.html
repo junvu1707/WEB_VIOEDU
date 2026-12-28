@@ -610,7 +610,7 @@
                     </div>
 
                     <!-- Progress Pill -->
-                    <div class="bg-[#FEF3C7] border-2 border-[#F59E0B] text-[#78350F] font-black text-xs px-3 py-1.5 rounded-xl shadow flex items-center space-x-1 cursor-pointer">
+                    <div onclick="openExamNavModal()" class="bg-[#FEF3C7] border-2 border-[#F59E0B] text-[#78350F] font-black text-xs sm:text-sm px-3.5 py-1.5 rounded-xl shadow flex items-center space-x-1 cursor-pointer hover:brightness-95">
                         <span>📝</span>
                         <span id="examProgressCount">0/30 câu</span>
                         <span class="text-[10px]">▼</span>
@@ -627,26 +627,36 @@
                 <!-- Question content & options rendered dynamically -->
             </div>
 
-            <!-- 1. QUESTION NUMBERS QUICK JUMP BOX WITH SOFT LIGHT GREEN BORDER -->
-            <div class="bg-white border-2 border-[#A7F3D0] rounded-3xl p-4 shadow-sm space-y-3">
-                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#A7F3D0] pb-2">
-                    <div class="text-xs sm:text-sm font-black text-amber-950 flex items-center space-x-1">
-                        <span>📝</span>
-                        <span>DANH SÁCH CÂU HỎI:</span>
-                    </div>
+        </div>
+    </div>
 
-                    <div class="flex items-center space-x-2 text-[10.5px] font-bold">
-                        <span class="bg-[#FFEDD5] text-[#C2410C] border border-[#F97316] px-2.5 py-0.5 rounded-full shadow-sm">🟧 Đang làm</span>
-                        <span class="bg-[#DCFCE7] text-[#15803D] border border-[#22C55E] px-2.5 py-0.5 rounded-full shadow-sm">🟩 Đã làm</span>
-                        <span class="bg-[#F8FAFC] text-[#475569] border border-[#E2E8F0] px-2.5 py-0.5 rounded-full">⬜ Chưa làm</span>
-                    </div>
-                </div>
+    <!-- EXAM QUESTION NAV MODAL (MATCHING IMAGE 2) -->
+    <div id="examNavModal" class="fixed inset-0 hidden flex items-center justify-center p-4 z-50 backdrop-blur-sm bg-black/50 overflow-y-auto">
+        <div class="relative bg-white border-4 border-amber-400 rounded-3xl p-6 sm:p-7 w-full max-w-md shadow-2xl space-y-4 text-center" style="background-image: radial-gradient(#FDE047 1px, transparent 1px); background-size: 16px 16px;">
+            <button onclick="closeExamNavModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full border border-amber-300 bg-white text-slate-500 hover:text-slate-800 font-bold flex items-center justify-center shadow">
+                &times;
+            </button>
 
-                <div id="questionNavGrid" class="flex flex-wrap gap-2 text-xs font-black pt-1">
-                    <!-- Question number pills generated via JS -->
-                </div>
+            <div class="text-base sm:text-lg font-black text-amber-950 flex items-center justify-center space-x-2">
+                <span>📋</span>
+                <span>DANH SÁCH 30 CÂU HỎI</span>
             </div>
 
+            <div class="flex items-center justify-center space-x-3 text-xs font-bold py-1 bg-amber-50/80 border border-amber-200 rounded-xl p-2">
+                <span class="flex items-center space-x-1"><span class="w-3 h-3 rounded bg-amber-500 inline-block"></span><span>Đang làm</span></span>
+                <span class="flex items-center space-x-1"><span class="w-3 h-3 rounded bg-emerald-600 inline-block"></span><span>Đã làm</span></span>
+                <span class="flex items-center space-x-1"><span class="w-3 h-3 rounded bg-white border border-slate-300 inline-block"></span><span>Chưa làm</span></span>
+            </div>
+
+            <p class="text-xs font-bold text-slate-600">Bấm số câu để di chuyển nhanh:</p>
+
+            <div id="examNavModalGrid" class="grid grid-cols-5 gap-2.5 pt-2 max-h-[50vh] overflow-y-auto p-1">
+                <!-- Generated via JS -->
+            </div>
+
+            <button onclick="closeExamNavModal()" class="w-full sm:w-auto px-8 py-2.5 rounded-2xl bg-amber-100 hover:bg-amber-200 border border-amber-300 font-black text-amber-950 text-xs shadow-sm transition">
+                Đóng
+            </button>
         </div>
     </div>
 
@@ -1097,6 +1107,8 @@
             // Show Exam Modal in Loading State
             document.getElementById('examModal').classList.remove('hidden');
             document.getElementById('examTitle').innerText = `Lớp ${currentGrade} • ${getRoundName(roundNum)}`;
+            const subjName = (selectedExamOption === 'ta') ? 'Môn: Tiếng Anh' : 'Môn: Kết hợp';
+            document.getElementById('examSubjectBadge').innerText = subjName;
             document.getElementById('questionContainer').innerHTML = `<div class="text-center py-10 font-bold text-amber-900 text-sm">⏳ Đang tải ngân hàng câu hỏi...</div>`;
             document.getElementById('questionNavGrid').innerHTML = '';
 
@@ -1332,25 +1344,44 @@
             `;
         }
 
-        function renderQuestionNavGrid() {
-            const grid = document.getElementById('questionNavGrid');
+        function openExamNavModal() {
+            renderExamNavModalGrid();
+            document.getElementById('examNavModal').classList.remove('hidden');
+        }
+
+        function closeExamNavModal() {
+            document.getElementById('examNavModal').classList.add('hidden');
+        }
+
+        function renderExamNavModalGrid() {
+            const grid = document.getElementById('examNavModalGrid');
+            if (!grid || !currentQuestions) return;
             grid.innerHTML = currentQuestions.map((q, idx) => {
                 const isAnswered = userExamAnswers[q.id] !== undefined && userExamAnswers[q.id] !== "" && userExamAnswers[q.id] !== null;
                 const isCurrent = idx === currentQuestionIdx;
 
-                let stateClass = "bg-white border-2 border-slate-200 text-slate-700 hover:bg-slate-50";
+                let stateClass = "bg-white border-2 border-slate-300 text-slate-700 hover:border-amber-400";
                 if (isCurrent) {
-                    stateClass = "bg-[#FEE2E2] text-[#DC2626] border-2 border-[#EF4444] font-black shadow-md transform scale-105 ring-2 ring-red-300";
+                    stateClass = "bg-amber-500 text-white border-2 border-amber-600 font-black shadow-md scale-105 ring-2 ring-amber-300";
                 } else if (isAnswered) {
-                    stateClass = "bg-[#DCFCE7] text-[#16A34A] border-2 border-[#22C55E] font-black shadow-sm";
+                    stateClass = "bg-emerald-600 text-white border-2 border-emerald-700 font-black shadow-sm";
                 }
 
                 return `
-                    <button onclick="jumpToQuestion(${idx})" class="w-9 h-9 rounded-2xl font-extrabold flex items-center justify-center text-xs transition shadow-sm ${stateClass}">
+                    <button onclick="jumpToQuestionModal(${idx})" class="w-11 h-11 rounded-2xl font-black text-sm flex items-center justify-center transition shadow-sm ${stateClass}">
                         ${idx + 1}
                     </button>
                 `;
             }).join('');
+        }
+
+        function jumpToQuestionModal(idx) {
+            closeExamNavModal();
+            jumpToQuestion(idx);
+        }
+
+        function renderQuestionNavGrid() {
+            renderExamNavModalGrid();
         }
 
         function selectAnswer(qId, val) {
