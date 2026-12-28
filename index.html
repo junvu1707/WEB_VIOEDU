@@ -1041,6 +1041,50 @@
             return list;
         }
 
+        let selectedExamOption = 'kethop';
+
+        function selectExamOption(opt) {
+            selectedExamOption = opt;
+            const boxKe = document.getElementById('optBoxKethop');
+            const boxTa = document.getElementById('optBoxTa');
+            if (opt === 'kethop') {
+                boxKe.className = "opt-card-active";
+                boxTa.className = "opt-card-inactive";
+            } else {
+                boxKe.className = "opt-card-inactive";
+                boxTa.className = "opt-card-active";
+            }
+        }
+
+        function generateEnglishQuestions(grade, round) {
+            const list = [];
+            const vocabList = [
+                { q: "Choose the correct word: My mother is a ... She works in a hospital.", opts: ["doctor", "teacher", "driver", "farmer"], ans: 0, exp: "Doctor (bác sĩ) works in a hospital." },
+                { q: "What color is the sky on a clear day?", opts: ["Blue", "Red", "Green", "Yellow"], ans: 0, exp: "The sky is blue." },
+                { q: "Fill in the blank: There ... three cats in the garden.", opts: ["are", "is", "am", "be"], ans: 0, exp: "Plural subject 'three cats' takes 'are'." },
+                { q: "Which animal can fly?", opts: ["Bird", "Dog", "Cat", "Fish"], ans: 0, exp: "Birds have wings and can fly." },
+                { q: "Choose the correct spelling:", opts: ["Beautiful", "Beatifull", "Beautifull", "Btifull"], ans: 0, exp: "Beautiful is the correct spelling." },
+                { q: "What time do you go to school? I go to school ... 7 o'clock.", opts: ["at", "in", "on", "to"], ans: 0, exp: "Use 'at' with specific clock times." },
+                { q: "How many days are there in a week?", opts: ["7 days", "5 days", "6 days", "30 days"], ans: 0, exp: "There are 7 days in a week." },
+                { q: "Choose the odd one out:", opts: ["Apple", "Banana", "Dog", "Orange"], ans: 2, exp: "Dog is an animal, others are fruits." }
+            ];
+
+            for (let i = 1; i <= 30; i++) {
+                const sample = vocabList[(i - 1) % vocabList.length];
+                list.push({
+                    id: `q_eng_${grade}_${round}_${i}`,
+                    grade: grade,
+                    subject: "a",
+                    question: `[English Question ${i}] ${sample.q}`,
+                    options: sample.opts,
+                    answer: sample.ans,
+                    type: "tn",
+                    explanation: sample.exp
+                });
+            }
+            return list;
+        }
+
         async function startExam(roundNum) {
             activeExamRound = roundNum;
             document.body.style.overflow = 'hidden';
@@ -1057,20 +1101,24 @@
             document.getElementById('questionNavGrid').innerHTML = '';
 
             try {
-                const rawQuestions = await fetchQuestionsPriority(currentGrade, roundNum);
-
-                if (!rawQuestions || rawQuestions.length === 0) {
-                    currentQuestions = generateFallbackQuestions(currentGrade, roundNum);
+                let rawQuestions = [];
+                if (selectedExamOption === 'ta') {
+                    currentQuestions = generateEnglishQuestions(currentGrade, roundNum);
                 } else {
-                    // SHUFFLE QUESTIONS NGẪU NHIÊN ĐỂ MỖI LẦN THI LÀ MỘT ĐỀ KHÁC NHAU TƯƠI MỚI!
-                    const shuffledAll = shuffleArray(rawQuestions);
-
-                    if (shuffledAll.length < 30) {
-                        const fallback = generateFallbackQuestions(currentGrade, roundNum);
-                        const combined = [...shuffledAll, ...shuffleArray(fallback)];
-                        currentQuestions = combined.slice(0, 30);
+                    rawQuestions = await fetchQuestionsPriority(currentGrade, roundNum);
+                    if (!rawQuestions || rawQuestions.length === 0) {
+                        currentQuestions = generateFallbackQuestions(currentGrade, roundNum);
                     } else {
-                        currentQuestions = shuffledAll.slice(0, 30);
+                        // SHUFFLE QUESTIONS NGẪU NHIÊN ĐỂ MỖI LẦN THI LÀ MỘT ĐỀ KHÁC NHAU TƯƠI MỚI!
+                        const shuffledAll = shuffleArray(rawQuestions);
+
+                        if (shuffledAll.length < 30) {
+                            const fallback = generateFallbackQuestions(currentGrade, roundNum);
+                            const combined = [...shuffledAll, ...shuffleArray(fallback)];
+                            currentQuestions = combined.slice(0, 30);
+                        } else {
+                            currentQuestions = shuffledAll.slice(0, 30);
+                        }
                     }
                 }
 
@@ -1238,8 +1286,8 @@
                         const letterLabel = String.fromCharCode(65 + idx);
 
                         return `
-                            <div onclick="selectAnswer('${q.id}', ${idx})" class="p-4 rounded-2xl border-2 font-bold text-sm sm:text-base cursor-pointer transition flex items-center ${isSelected ? 'border-[#16A34A] bg-[#DCFCE7] text-slate-900 font-extrabold shadow-md ring-2 ring-emerald-400' : 'border-[#A7F3D0] bg-white hover:bg-[#F0FDF4] hover:border-[#86EFAC] text-slate-800 shadow-sm'}">
-                                <span class="w-8 h-8 rounded-full ${isSelected ? 'bg-[#10B981] text-white' : 'bg-[#FBBF24] text-[#78350F]'} font-black flex items-center justify-center mr-3 text-sm shadow-sm flex-shrink-0">${letterLabel}</span>
+                            <div onclick="selectAnswer('${q.id}', ${idx})" class="p-4 rounded-2xl border-2 font-bold text-sm sm:text-base cursor-pointer transition flex items-center ${isSelected ? 'border-[#EF4444] bg-[#FEF2F2] text-slate-900 font-extrabold shadow-md ring-2 ring-red-300' : 'border-[#A7F3D0] bg-white hover:bg-[#F0FDF4] hover:border-[#86EFAC] text-slate-800 shadow-sm'}">
+                                <span class="w-8 h-8 rounded-full ${isSelected ? 'bg-[#EF4444] text-white' : 'bg-[#FBBF24] text-[#78350F]'} font-black flex items-center justify-center mr-3 text-sm shadow-sm flex-shrink-0">${letterLabel}</span>
                                 <span class="text-slate-900 font-extrabold">${formatMathHtml(opt)}</span>
                             </div>
                         `;
@@ -1287,14 +1335,14 @@
         function renderQuestionNavGrid() {
             const grid = document.getElementById('questionNavGrid');
             grid.innerHTML = currentQuestions.map((q, idx) => {
-                const isAnswered = userExamAnswers[q.id] !== undefined;
+                const isAnswered = userExamAnswers[q.id] !== undefined && userExamAnswers[q.id] !== "" && userExamAnswers[q.id] !== null;
                 const isCurrent = idx === currentQuestionIdx;
 
-                let stateClass = "bg-[#F8FAFC] border-2 border-slate-200 text-slate-700 hover:bg-amber-100 hover:border-amber-300";
+                let stateClass = "bg-white border-2 border-slate-200 text-slate-700 hover:bg-slate-50";
                 if (isCurrent) {
-                    stateClass = "bg-[#FFEDD5] text-[#C2410C] border-2 border-[#F97316] ring-2 ring-orange-300 font-black shadow-md transform scale-105";
+                    stateClass = "bg-[#FEE2E2] text-[#DC2626] border-2 border-[#EF4444] font-black shadow-md transform scale-105 ring-2 ring-red-300";
                 } else if (isAnswered) {
-                    stateClass = "bg-[#DCFCE7] text-[#15803D] border-2 border-[#22C55E] font-black shadow-sm";
+                    stateClass = "bg-[#DCFCE7] text-[#16A34A] border-2 border-[#22C55E] font-black shadow-sm";
                 }
 
                 return `
