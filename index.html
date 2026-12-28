@@ -995,25 +995,38 @@
             return "c4";
         }
 
+        async function fetchWithTimeout(url, options = {}, timeoutMs = 3000) {
+            const controller = new AbortController();
+            const timer = setTimeout(() => controller.abort(), timeoutMs);
+            try {
+                const response = await fetch(url, { ...options, signal: controller.signal });
+                clearTimeout(timer);
+                return response;
+            } catch (error) {
+                clearTimeout(timer);
+                throw error;
+            }
+        }
+
         // FETCH QUESTIONS PRIORITY: 1. GitHub CDN => 2. Local File Assets => 3. Fallback Question Bank
         async function fetchQuestionsPriority(grade, round) {
             const stageCode = getStageCode(round);
             const fileName = `l${grade}${stageCode}.json`;
 
-            // Priority 1: GitHub Raw CDN
+            // Priority 1: GitHub Raw CDN (with 3s timeout)
             const githubUrl = `https://raw.githubusercontent.com/junvu1707/Vioedu_de/main/${fileName}`;
             try {
-                const res = await fetch(githubUrl);
+                const res = await fetchWithTimeout(githubUrl, {}, 3000);
                 if (res.ok) {
                     const data = await res.json();
                     if (Array.isArray(data) && data.length > 0) return data;
                 }
-            } catch (e) { console.warn("GitHub fetch error:", e); }
+            } catch (e) { console.warn("GitHub fetch error or timeout:", e); }
 
-            // Priority 2: Local File in Assets
+            // Priority 2: Local File in Assets (with 3s timeout)
             const localUrl = `assets/${fileName}`;
             try {
-                const res = await fetch(localUrl);
+                const res = await fetchWithTimeout(localUrl, {}, 3000);
                 if (res.ok) {
                     const contentType = res.headers.get("content-type");
                     if (!contentType || !contentType.includes("text/html")) {
@@ -1021,9 +1034,9 @@
                         if (Array.isArray(data) && data.length > 0) return data;
                     }
                 }
-            } catch (e) { console.warn("Local assets fetch error:", e); }
+            } catch (e) { console.warn("Local assets fetch error or timeout:", e); }
 
-            // Priority 3: Fallback Sample Questions
+            // Priority 3: Fallback Sample Questions (guaranteed instant load)
             return generateFallbackQuestions(grade, round);
         }
 
