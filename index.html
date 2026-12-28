@@ -1391,7 +1391,29 @@
         }
 
         function renderQuestionNavGrid() {
-            renderExamNavModalGrid();
+            const grid = document.getElementById('questionNavGrid');
+            if (grid && currentQuestions) {
+                grid.innerHTML = currentQuestions.map((q, idx) => {
+                    const isAnswered = userExamAnswers[q.id] !== undefined && userExamAnswers[q.id] !== "" && userExamAnswers[q.id] !== null;
+                    const isCurrent = idx === currentQuestionIdx;
+
+                    let stateClass = "bg-white border-2 border-slate-200 text-slate-700 hover:bg-slate-50";
+                    if (isCurrent) {
+                        stateClass = "bg-[#FEE2E2] text-[#DC2626] border-2 border-[#EF4444] font-black shadow-md transform scale-105 ring-2 ring-red-300";
+                    } else if (isAnswered) {
+                        stateClass = "bg-[#DCFCE7] text-[#16A34A] border-2 border-[#22C55E] font-black shadow-sm";
+                    }
+
+                    return `
+                        <button onclick="jumpToQuestion(${idx})" class="w-9 h-9 rounded-2xl font-extrabold flex items-center justify-center text-xs transition shadow-sm ${stateClass}">
+                            ${idx + 1}
+                        </button>
+                    `;
+                }).join('');
+            }
+            if (typeof renderExamNavModalGrid === 'function') {
+                renderExamNavModalGrid();
+            }
         }
 
         function selectAnswer(qId, val) {
