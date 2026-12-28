@@ -1015,8 +1015,11 @@
             try {
                 const res = await fetch(localUrl);
                 if (res.ok) {
-                    const data = await res.json();
-                    if (Array.isArray(data) && data.length > 0) return data;
+                    const contentType = res.headers.get("content-type");
+                    if (!contentType || !contentType.includes("text/html")) {
+                        const data = await res.json();
+                        if (Array.isArray(data) && data.length > 0) return data;
+                    }
                 }
             } catch (e) { console.warn("Local assets fetch error:", e); }
 
@@ -1146,11 +1149,18 @@
 
                 // Shuffling option choices inside each multiple choice question for maximum variety!
                 currentQuestions = currentQuestions.map(q => {
-                    if (q.options && Array.isArray(q.options) && q.options.length > 1 && typeof q.answer === 'number') {
-                        const correctVal = q.options[q.answer];
+                    if (q.options && Array.isArray(q.options) && q.options.length > 1) {
+                        let correctIdx = 0;
+                        if (typeof q.answer === 'number' && q.options[q.answer] !== undefined) {
+                            correctIdx = q.answer;
+                        } else if (typeof q.answer === 'string') {
+                            correctIdx = q.options.indexOf(q.answer);
+                            if (correctIdx === -1) correctIdx = 0;
+                        }
+                        const correctVal = q.options[correctIdx];
                         const shuffledOpts = shuffleArray(q.options);
                         const newCorrectIdx = shuffledOpts.indexOf(correctVal);
-                        return { ...q, options: shuffledOpts, answer: newCorrectIdx };
+                        return { ...q, options: shuffledOpts, answer: newCorrectIdx >= 0 ? newCorrectIdx : 0 };
                     }
                     return q;
                 });
@@ -1859,7 +1869,7 @@
                             <h4 class="font-extrabold text-slate-900 text-xs sm:text-sm text-center my-0.5">${item.name}</h4>
                             <p class="text-[10px] text-slate-500 font-bold">Thi Online • 30 phút</p>
                         </div>
-                        <button onclick="handleRoundCardClick(${item.r}, ${isUnlocked})" class="btn-kham-pha-orange w-full py-2.5 rounded-2xl font-black text-xs sm:text-sm text-center transition shadow-sm hover:brightness-105">
+                        <button onclick="handleRoundCardClick(${item.r}, ${isUnlocked})" class="bg-[#D1FAE5] hover:bg-[#A7F3D0] border-2 border-[#10B981] text-[#065F46] w-full py-2.5 rounded-2xl font-black text-xs sm:text-sm text-center transition shadow-sm hover:brightness-105">
                             Thi Thử >
                         </button>
                     </div>
