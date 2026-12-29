@@ -112,7 +112,8 @@ class QuestionRepository(private val context: Context? = null) {
         grade: Int,
         selectedSubjects: List<String>,
         round: Int,
-        questionCount: Int = 30
+        questionCount: Int = 30,
+        isAdmin: Boolean = false
     ): List<Question> = withContext(Dispatchers.IO) {
         val stageCode = QuestionBank.getStageCode(round)
 
@@ -130,9 +131,14 @@ class QuestionRepository(private val context: Context? = null) {
 
         // 3. Ưu tiên 3: Dự phòng Test trong mã nguồn (QuestionBank)
         if (questions.isNotEmpty()) {
-            if (round >= 19) {
-                // Đề thi đặc biệt tài khoản uyenlp1310 (Vòng 19..22): Load 100% tất cả các câu trong file JSON
+            if (isAdmin) {
+                // Admin: Load 100% tất cả các câu trong file tương ứng, có bao nhiêu câu hiển thị bấy nhiêu
                 questions
+            } else if (round >= 16) {
+                // Vòng onl (16-18): 30 câu lấy từ bộ đề tương ứng (chọn câu có độ khó cao)
+                val highDiffQuestions = questions.filter { it.difficulty >= 3 }
+                val pool = if (highDiffQuestions.size >= questionCount) highDiffQuestions else questions
+                pool.shuffled().take(questionCount)
             } else {
                 filterAndBalanceQuestions(questions, grade, selectedSubjects, questionCount)
             }

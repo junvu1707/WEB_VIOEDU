@@ -450,23 +450,17 @@ fun HomeScreen(
                 color = Color(0xFF991B1B)
             )
 
-            val isUyenLpAdmin = userProfile.studentName.trim().equals("uyenlp1310", ignoreCase = true) && (selectedGrade == 4 || selectedGrade == 5)
-
-            val displayStages = if (isUyenLpAdmin) {
-                ChallengeStage.ALL_STAGES + ChallengeStage(
-                    id = 5,
-                    name = "Vòng Thi Đấu Đặc Biệt (Loại, Trường, Phường, Tỉnh)",
-                    roundsRange = 19..22,
-                    basicRatio = 10,
-                    advancedRatio = 90,
-                    description = "Vòng thi đấu chính thức cấp Loại, Trường, Phường, Tỉnh",
-                    badgeIconName = "emoji_events",
-                    emojiIcon = "🏆",
-                    imageRes = com.vttd.onluyenvio.R.drawable.stage_chinh_phuc
-                )
-            } else {
-                ChallengeStage.ALL_STAGES
-            }
+            val displayStages = ChallengeStage.ALL_STAGES + ChallengeStage(
+                id = 5,
+                name = "4 Vòng Thi Đấu Online (Loại, Trường, Phường, Tỉnh)",
+                roundsRange = 19..22,
+                basicRatio = 10,
+                advancedRatio = 90,
+                description = "Vòng thi đấu online chính thức: Nhập mã ca thi khi còn hiệu lực",
+                badgeIconName = "emoji_events",
+                emojiIcon = "🏆",
+                imageRes = com.vttd.onluyenvio.R.drawable.stage_chinh_phuc
+            )
 
             displayStages.forEach { stage ->
                 val stageBg = Color(0xFFE0F2FE) // Unify to light sky blue
@@ -509,8 +503,8 @@ fun HomeScreen(
                                 if (idx < roundsList.size) {
                                     val r = roundsList[idx]
                                     val freeRounds = userProfile.freeRoundsCount
-                                    val isUnlocked = userProfile.isAdmin || r <= userProfile.unlockedRound || r <= freeRounds
-                                    val isFree = r <= freeRounds || userProfile.isAdmin || userProfile.vipTier != VipTier.FREE
+                                    val isUnlocked = userProfile.isAdmin || r >= 19 || r <= userProfile.unlockedRound || r <= freeRounds
+                                    val isFree = true
 
                                     RoundCardItem(
                                         round = r,
@@ -518,11 +512,11 @@ fun HomeScreen(
                                         isFree = isFree,
                                         modifier = Modifier.weight(1f),
                                         onClick = {
-                                            if (r >= 16 && !userProfile.isAdmin) {
-                                                if (r <= freeRounds || userProfile.vipTier != VipTier.FREE || userProfile.isAdmin || r <= userProfile.unlockedRound) {
-                                                    showContestPassModalForRound = r
+                                            if (r >= 19) {
+                                                if (userProfile.isAdmin) {
+                                                    onStartExamClick(selectedGrade, listOf(selectedOptionId), r)
                                                 } else {
-                                                    showAdDialogForRound = r
+                                                    showContestPassModalForRound = r
                                                 }
                                             } else {
                                                 if (r <= freeRounds || userProfile.vipTier != VipTier.FREE || userProfile.isAdmin || r <= userProfile.unlockedRound) {
