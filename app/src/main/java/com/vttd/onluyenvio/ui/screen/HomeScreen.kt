@@ -972,9 +972,9 @@ fun ContestPasscodeDialog(
             border = BorderStroke(3.dp, Color(0xFFFDE047)), // Giống giao diện đăng nhập VIP
             modifier = Modifier
                 .fillMaxWidth(0.95f)
-                .fillMaxHeight(0.92f)
+                .wrapContentHeight()
         ) {
-            Box(modifier = Modifier.fillMaxSize()) {
+            Box(modifier = Modifier.fillMaxWidth()) {
                 // Top Right Close Button
                 IconButton(
                     onClick = onDismiss,
@@ -992,9 +992,9 @@ fun ContestPasscodeDialog(
 
                 Column(
                     modifier = Modifier
-                        .fillMaxSize()
-                        .padding(20.dp)
-                        .verticalScroll(rememberScrollState()),
+                        .fillMaxWidth()
+                        .verticalScroll(rememberScrollState())
+                        .padding(20.dp),
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
                     // Crown Icon Box
