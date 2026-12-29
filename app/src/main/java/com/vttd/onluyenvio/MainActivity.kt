@@ -10,9 +10,7 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
+import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -181,9 +179,42 @@ fun AppNavigation(
                         onRouteChange(ScreenRoute.RESULT)
                     }
                 }
+                is ExamState.Loading -> {
+                    Box(
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .background(Color(0xFFFFFBEB)),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                            CircularProgressIndicator(color = Color(0xFFDC2626))
+                            Spacer(modifier = Modifier.height(12.dp))
+                            Text(
+                                text = "Đang tải đề thi & chuẩn bị phòng thi...",
+                                fontWeight = androidx.compose.ui.text.font.FontWeight.Bold,
+                                color = Color(0xFF78350F),
+                                fontSize = 14.sp
+                            )
+                        }
+                    }
+                }
                 else -> {
-                    LaunchedEffect(Unit) {
-                        onRouteChange(ScreenRoute.HOME)
+                    Box(
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .background(Color(0xFFFFFBEB)),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                            Text("Đang chuẩn bị vào phòng thi...", color = Color(0xFF78350F), fontWeight = androidx.compose.ui.text.font.FontWeight.Bold)
+                            Spacer(modifier = Modifier.height(12.dp))
+                            Button(
+                                onClick = { onRouteChange(ScreenRoute.HOME) },
+                                colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFDC2626))
+                            ) {
+                                Text("Quay về Trang Chủ", color = Color.White, fontWeight = androidx.compose.ui.text.font.FontWeight.Bold)
+                            }
+                        }
                     }
                 }
             }
