@@ -1817,7 +1817,10 @@
             }
             studentName = enteredName;
             updateUI();
-            closeContestEntryModal();
+
+            const modal = document.getElementById('contestEntryModal');
+            if (modal) modal.classList.add('hidden');
+
             startExam(selectedContestRound);
         }
 
