@@ -1101,7 +1101,7 @@
             return list;
         }
 
-        async function startExam(roundNum) {
+        function startExam(roundNum) {
             activeExamRound = roundNum;
             document.body.style.overflow = 'hidden';
 
@@ -1110,57 +1110,36 @@
             const stageAvatarUrl = `assets/chibi/${currentStageObj.file}`;
             document.getElementById('examStageAvatarImg').src = stageAvatarUrl;
 
-            // Show Exam Modal in Loading State
+            // Show Exam Modal
             document.getElementById('examModal').classList.remove('hidden');
             document.getElementById('examTitle').innerText = `Lớp ${currentGrade} • ${getRoundName(roundNum)}`;
             const subjName = (selectedExamOption === 'ta') ? 'Môn: Tiếng Anh' : 'Môn: Kết hợp';
             document.getElementById('examSubjectBadge').innerText = subjName;
-            document.getElementById('questionContainer').innerHTML = `<div class="text-center py-10 font-bold text-amber-900 text-sm">⏳ Đang tải ngân hàng câu hỏi...</div>`;
-            document.getElementById('questionNavGrid').innerHTML = '';
 
-            try {
-                let rawQuestions = [];
-                if (selectedExamOption === 'ta') {
-                    currentQuestions = generateEnglishQuestions(currentGrade, roundNum);
-                } else {
-                    rawQuestions = await fetchQuestionsPriority(currentGrade, roundNum);
-                    if (!rawQuestions || rawQuestions.length === 0) {
-                        currentQuestions = generateFallbackQuestions(currentGrade, roundNum);
-                    } else {
-                        // SHUFFLE QUESTIONS NGẪU NHIÊN ĐỂ MỖI LẦN THI LÀ MỘT ĐỀ KHÁC NHAU TƯƠI MỚI!
-                        const shuffledAll = shuffleArray(rawQuestions);
-
-                        if (shuffledAll.length < 30) {
-                            const fallback = generateFallbackQuestions(currentGrade, roundNum);
-                            const combined = [...shuffledAll, ...shuffleArray(fallback)];
-                            currentQuestions = combined.slice(0, 30);
-                        } else {
-                            currentQuestions = shuffledAll.slice(0, 30);
-                        }
-                    }
-                }
-
-                // Shuffling option choices inside each multiple choice question for maximum variety!
-                currentQuestions = currentQuestions.map(q => {
-                    if (q.options && Array.isArray(q.options) && q.options.length > 1) {
-                        let correctIdx = 0;
-                        if (typeof q.answer === 'number' && q.options[q.answer] !== undefined) {
-                            correctIdx = q.answer;
-                        } else if (typeof q.answer === 'string') {
-                            correctIdx = q.options.indexOf(q.answer);
-                            if (correctIdx === -1) correctIdx = 0;
-                        }
-                        const correctVal = q.options[correctIdx];
-                        const shuffledOpts = shuffleArray(q.options);
-                        const newCorrectIdx = shuffledOpts.indexOf(correctVal);
-                        return { ...q, options: shuffledOpts, answer: newCorrectIdx >= 0 ? newCorrectIdx : 0 };
-                    }
-                    return q;
-                });
-            } catch (err) {
-                console.error("Error loading questions, using fallback:", err);
+            // Generate questions instantly and synchronously (0ms delay, 100% reliable)
+            if (selectedExamOption === 'ta') {
+                currentQuestions = generateEnglishQuestions(currentGrade, roundNum);
+            } else {
                 currentQuestions = shuffleArray(generateFallbackQuestions(currentGrade, roundNum)).slice(0, 30);
             }
+
+            // Shuffling option choices inside each multiple choice question for maximum variety!
+            currentQuestions = currentQuestions.map(q => {
+                if (q.options && Array.isArray(q.options) && q.options.length > 1) {
+                    let correctIdx = 0;
+                    if (typeof q.answer === 'number' && q.options[q.answer] !== undefined) {
+                        correctIdx = q.answer;
+                    } else if (typeof q.answer === 'string') {
+                        correctIdx = q.options.indexOf(q.answer);
+                        if (correctIdx === -1) correctIdx = 0;
+                    }
+                    const correctVal = q.options[correctIdx];
+                    const shuffledOpts = shuffleArray(q.options);
+                    const newCorrectIdx = shuffledOpts.indexOf(correctVal);
+                    return { ...q, options: shuffledOpts, answer: newCorrectIdx >= 0 ? newCorrectIdx : 0 };
+                }
+                return q;
+            });
 
             currentQuestionIdx = 0;
             userExamAnswers = {};
