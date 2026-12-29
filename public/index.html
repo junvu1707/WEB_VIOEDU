@@ -1818,8 +1818,11 @@
             studentName = enteredName;
             updateUI();
 
-            const modal = document.getElementById('contestEntryModal');
-            if (modal) modal.classList.add('hidden');
+            const contestModal = document.getElementById('contestEntryModal');
+            if (contestModal) {
+                contestModal.classList.add('hidden');
+                contestModal.style.display = 'none';
+            }
 
             startExam(selectedContestRound);
 
