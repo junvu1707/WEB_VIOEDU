@@ -1290,8 +1290,8 @@
                         const letterLabel = String.fromCharCode(65 + idx);
 
                         return `
-                            <div onclick="selectAnswer('${q.id}', ${idx})" class="p-4 rounded-2xl border-2 font-bold text-sm sm:text-base cursor-pointer transition flex items-center ${isSelected ? 'border-[#EF4444] bg-[#FEF2F2] text-slate-900 font-extrabold shadow-md ring-2 ring-red-300' : 'border-[#A7F3D0] bg-white hover:bg-[#F0FDF4] hover:border-[#86EFAC] text-slate-800 shadow-sm'}">
-                                <span class="w-8 h-8 rounded-full ${isSelected ? 'bg-[#EF4444] text-white' : 'bg-[#FBBF24] text-[#78350F]'} font-black flex items-center justify-center mr-3 text-sm shadow-sm flex-shrink-0">${letterLabel}</span>
+                            <div onclick="selectAnswer('${q.id}', ${idx})" class="p-4 rounded-2xl border-2 font-bold text-sm sm:text-base cursor-pointer transition flex items-center ${isSelected ? 'border-[#16A34A] bg-[#DCFCE7] text-slate-900 font-extrabold shadow-md ring-2 ring-emerald-300' : 'border-[#A7F3D0] bg-white hover:bg-[#F0FDF4] hover:border-[#86EFAC] text-slate-800 shadow-sm'}">
+                                <span class="w-8 h-8 rounded-full ${isSelected ? 'bg-[#22C55E] text-slate-900' : 'bg-[#FBBF24] text-[#78350F]'} font-black flex items-center justify-center mr-3 text-sm shadow-sm flex-shrink-0">${letterLabel}</span>
                                 <span class="text-slate-900 font-extrabold">${formatMathHtml(opt)}</span>
                             </div>
                         `;
@@ -1356,11 +1356,11 @@
                 const isAnswered = userExamAnswers[q.id] !== undefined && userExamAnswers[q.id] !== "" && userExamAnswers[q.id] !== null;
                 const isCurrent = idx === currentQuestionIdx;
 
-                let stateClass = "bg-white border-2 border-slate-300 text-slate-700 hover:border-amber-400";
+                let stateClass = "bg-white text-slate-900 border-2 border-slate-300 font-bold hover:border-amber-400";
                 if (isCurrent) {
-                    stateClass = "bg-amber-500 text-white border-2 border-amber-600 font-black shadow-md scale-105 ring-2 ring-amber-300";
+                    stateClass = "bg-amber-500 text-slate-900 border-2 border-amber-600 font-black shadow-md scale-105 ring-2 ring-amber-300";
                 } else if (isAnswered) {
-                    stateClass = "bg-emerald-600 text-white border-2 border-emerald-700 font-black shadow-sm";
+                    stateClass = "bg-emerald-500 text-slate-900 border-2 border-emerald-600 font-black shadow-sm";
                 }
 
                 return `
