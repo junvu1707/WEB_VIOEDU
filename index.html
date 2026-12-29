@@ -1797,12 +1797,17 @@
                 21: "VÒNG PHƯỜNG",
                 22: "VÒNG TỈNH"
             };
-            document.getElementById('contestModalTitle').innerText = roundNames[roundNum] || `VÒNG HƯƠNG`;
+            document.getElementById('contestModalTitle').innerText = roundNames[roundNum] || `VÒNG THI ${roundNum}`;
             document.getElementById('contestInputName').value = studentName;
             document.getElementById('contestInputClass').value = `Lớp ${currentGrade}`;
             document.getElementById('contestInputSchool').value = "TH Tiểu Học";
             document.getElementById('contestInputPass').value = "";
-            document.getElementById('contestEntryModal').classList.remove('hidden');
+
+            const modal = document.getElementById('contestEntryModal');
+            if (modal) {
+                modal.classList.remove('hidden');
+                modal.style.display = 'flex';
+            }
         }
 
         function closeContestEntryModal() {
@@ -2064,10 +2069,9 @@
             const pass = document.getElementById('passIn').value.trim();
             const msg = document.getElementById('actMsg');
 
-            const regex = /^V([123])([0-9])_([A-Za-z0-9]{5})_([0-9]{3,7})$/i;
-            if (!code.match(regex)) {
+            if (!code) {
                 msg.className = "font-bold text-center text-red-600 text-xs block";
-                msg.innerText = "❌ Mã kích hoạt không hợp lệ! Mẫu đúng: V14_X7K92_001 hoặc V30_SVIP1_001";
+                msg.innerText = "❌ Vui lòng nhập mã kích hoạt!";
                 return;
             }
 
