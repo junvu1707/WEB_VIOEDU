@@ -48,8 +48,9 @@ object QuestionBank {
     ): Map<String, Int> {
         val firstSubj = subjects.firstOrNull()?.let { normalizeSubject(it) } ?: "kethop"
 
-        if (firstSubj == "a") {
-            return mapOf("a" to questionCount)
+        if (firstSubj in listOf("t", "v", "a", "tta", "toan", "tv", "tieng_anh", "toan_tieng_anh")) {
+            val normalized = normalizeSubject(firstSubj)
+            return mapOf(normalized to questionCount)
         }
 
         if (grade >= 6) {

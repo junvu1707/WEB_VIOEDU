@@ -117,7 +117,7 @@ class QuestionRepository(private val context: Context? = null) {
     ): List<Question> = withContext(Dispatchers.IO) {
         val stageCode = QuestionBank.getStageCode(round)
 
-        // 1. Ưu tiên 1: Tải đề trực tiếp từ GitHub CDN
+        // 1. Ưu tiên 1: Tải đề trực tiếp từ GitHub CDN (https://github.com/junvu1707/Vioedu_de)
         var questions = tryFetchFromGitHub(grade, stageCode)
 
         // 2. Ưu tiên 2: Nếu mất mạng / GitHub lỗi => Lấy file đề trong máy (filesDir hoặc assets)
@@ -129,22 +129,24 @@ class QuestionRepository(private val context: Context? = null) {
             questions = tryFetchFromAssets(context, grade, stageCode)
         }
 
-        // 3. Ưu tiên 3: Dự phòng Test trong mã nguồn (QuestionBank)
-        if (questions.isNotEmpty()) {
+        // 3. Ưu tiên 3: Dự phòng Test trong mã nguồn (QuestionBank) nếu chưa có đề
+        val rawPool = if (questions.isNotEmpty()) {
             if (isAdmin) {
-                // Admin: Load 100% tất cả các câu trong file tương ứng, có bao nhiêu câu hiển thị bấy nhiêu
-                questions
+                questions.shuffled()
             } else if (round >= 16) {
-                // Vòng onl (16-18): 30 câu lấy từ bộ đề tương ứng (chọn câu có độ khó cao)
+                // Vòng onl (16-18 hoặc 19+): lấy câu có độ khó cao, sau đó xáo trộn ngẫu nhiên
                 val highDiffQuestions = questions.filter { it.difficulty >= 3 }
                 val pool = if (highDiffQuestions.size >= questionCount) highDiffQuestions else questions
-                pool.shuffled().take(questionCount)
+                pool.shuffled()
             } else {
                 filterAndBalanceQuestions(questions, grade, selectedSubjects, questionCount)
             }
         } else {
-            QuestionBank.getQuestionsForGradeAndSubjects(grade, selectedSubjects, round, questionCount)
+            QuestionBank.getQuestionsForGradeAndSubjects(grade, selectedSubjects, round, questionCount).shuffled()
         }
+
+        // Lấy ngẫu nhiên đúng số lượng câu hỏi (questionCount) và xáo trộn vị trí
+        return@withContext rawPool.shuffled().take(questionCount)
     }
 
     private fun extractJsonQuestionsArray(jsonStr: String): JSONArray? {
