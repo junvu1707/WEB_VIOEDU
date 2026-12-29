@@ -330,18 +330,73 @@
         </div>
     </div>
 
-    <!-- EXAM QUESTION NAV MODAL -->
-    <div id="examNavModal" class="fixed inset-0 hidden flex items-center justify-center p-4 z-[9999999] backdrop-blur-sm bg-black/50 overflow-y-auto">
-        <div class="relative bg-white border-4 border-amber-400 rounded-3xl p-6 w-full max-w-md shadow-2xl space-y-4 text-center">
-            <button onclick="closeExamNavModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full border border-amber-300 bg-white text-slate-500 font-bold flex items-center justify-center shadow">&times;</button>
-            <div class="text-base font-black text-amber-950">📋 DANH SÁCH 30 CÂU HỎI</div>
-            <div class="flex items-center justify-center space-x-3 text-xs font-bold py-1 bg-amber-50 border border-amber-200 rounded-xl p-2">
-                <span class="flex items-center space-x-1"><span class="w-3 h-3 rounded bg-amber-500 inline-block"></span><span>Đang làm</span></span>
-                <span class="flex items-center space-x-1"><span class="w-3 h-3 rounded bg-emerald-600 inline-block"></span><span>Đã làm</span></span>
-                <span class="flex items-center space-x-1"><span class="w-3 h-3 rounded bg-white border border-slate-300 inline-block"></span><span>Chưa làm</span></span>
+    <!-- EXAM QUESTION NAV MODAL SOLID OPAQUE LIGHT YELLOW -->
+    <div id="examNavModal" class="fixed inset-0 hidden flex items-center justify-center p-4 z-[9999999]" style="background-color: rgba(0, 0, 0, 0.75) !important;">
+        <div class="relative rounded-3xl p-6 sm:p-7 w-full max-w-md shadow-2xl space-y-4 text-center border-4 border-amber-400" style="background-color: #FFFDF0 !important; opacity: 1 !important;">
+            <button onclick="closeExamNavModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full border border-amber-300 bg-white text-slate-500 font-bold flex items-center justify-center shadow hover:bg-slate-100">&times;</button>
+            
+            <div class="text-base sm:text-lg font-black text-amber-950 flex items-center justify-center space-x-2">
+                <span>📝</span>
+                <span>DANH SÁCH 30 CÂU HỎI</span>
             </div>
-            <div id="examNavModalGrid" class="grid grid-cols-5 gap-2.5 pt-2 max-h-[50vh] overflow-y-auto p-1"></div>
-            <button onclick="closeExamNavModal()" class="px-8 py-2 rounded-2xl bg-amber-100 font-black text-amber-950 text-xs">Đóng</button>
+
+            <!-- Legend Bar -->
+            <div class="flex items-center justify-center space-x-3 text-xs font-bold py-1.5 bg-amber-50 border border-amber-200 rounded-xl px-2 shadow-inner">
+                <span class="flex items-center space-x-1"><span class="w-3.5 h-3.5 rounded bg-amber-500 inline-block shadow-sm"></span><span>Đang làm</span></span>
+                <span class="flex items-center space-x-1"><span class="w-3.5 h-3.5 rounded bg-emerald-500 inline-block shadow-sm"></span><span>Đã làm</span></span>
+                <span class="flex items-center space-x-1"><span class="w-3.5 h-3.5 rounded bg-white border border-slate-300 inline-block shadow-sm"></span><span>Chưa làm</span></span>
+            </div>
+
+            <p class="text-xs font-bold text-slate-600">Bấm số câu để di chuyển nhanh:</p>
+
+            <!-- 6 Columns Grid for 30 questions -->
+            <div id="examNavModalGrid" class="grid grid-cols-6 gap-2.5 pt-2 max-h-[50vh] overflow-y-auto p-1"></div>
+
+            <button onclick="closeExamNavModal()" class="w-full sm:w-auto px-10 py-2.5 rounded-2xl bg-amber-200 hover:bg-amber-300 border border-amber-300 font-black text-amber-950 text-xs shadow-sm transition">
+                Đóng
+            </button>
+        </div>
+    </div>
+
+    <!-- OFFICIAL EXAM PRE-MODAL -->
+    <div id="officialExamModal" class="fixed inset-0 hidden flex items-center justify-center p-4 z-[999999]" style="background-color: rgba(0, 0, 0, 0.75) !important;">
+        <div class="relative rounded-3xl p-6 sm:p-7 w-full max-w-lg shadow-2xl space-y-4 text-center border-4 border-amber-400 bg-[#FFFDF0]">
+            <button onclick="closeOfficialExamModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full border border-amber-300 bg-white text-slate-500 font-bold flex items-center justify-center shadow hover:bg-slate-100">&times;</button>
+            
+            <div class="w-16 h-16 mx-auto rounded-2xl bg-amber-100 border-2 border-amber-300 flex items-center justify-center text-3xl shadow-sm">
+                👑
+            </div>
+
+            <div>
+                <h3 id="officialModalTitle" class="text-xl font-black uppercase text-red-700 tracking-wide">VÒNG TỈNH</h3>
+                <p class="text-xs font-bold text-emerald-700 mt-1">Thời gian làm bài: 30 Phút • Đề thi đồng nhất theo ngày</p>
+            </div>
+
+            <form onsubmit="handleOfficialExamSubmit(event)" class="space-y-3.5 text-left text-xs font-bold">
+                <div>
+                    <label class="block text-slate-900 mb-1">👤 HỌ VÀ TÊN CỦA BÉ (*):</label>
+                    <input type="text" id="officialStudentName" required class="w-full border-2 border-amber-300 bg-white rounded-xl px-3 py-2.5 font-bold text-slate-800">
+                </div>
+                <div>
+                    <label class="block text-slate-900 mb-1">🏫 LỚP (*):</label>
+                    <input type="text" id="officialClassIn" placeholder="Ví dụ: 4A1, 5B..." required class="w-full border-2 border-amber-300 bg-white rounded-xl px-3 py-2.5 font-bold text-slate-800">
+                </div>
+                <div>
+                    <label class="block text-slate-900 mb-1">🎓 TRƯỜNG (*):</label>
+                    <input type="text" id="officialSchoolIn" placeholder="Nhập tên Trường Tiểu học..." required class="w-full border-2 border-amber-300 bg-white rounded-xl px-3 py-2.5 font-bold text-slate-800">
+                </div>
+                <div class="border-2 border-red-300 bg-red-50/50 rounded-2xl p-3.5 space-y-2">
+                    <div class="flex items-center justify-between">
+                        <label class="block text-red-900 font-black">🔑 MẬT KHẨU THI (*):</label>
+                        <button type="button" onclick="autofillAdminPassword()" class="bg-red-600 hover:bg-red-700 text-white font-black text-[10px] px-2.5 py-1 rounded-md shadow">ADMIN</button>
+                    </div>
+                    <input type="text" id="officialPasswordIn" placeholder="HÃY NHẬP MẬT KHẨU CA THI ĐƯỢC CUNG CẤP BỞI..." required class="w-full border-2 border-red-400 bg-white rounded-xl px-3 py-2.5 uppercase font-bold text-slate-800 tracking-wider">
+                    <p class="text-[10px] text-slate-500 font-semibold italic">💡 Mật khẩu mã ca thi: Chữ cái bất kì - giờ - ngày - tháng - năm - chữ cái bất kì (Ví dụ: C10291226B)</p>
+                </div>
+                <button type="submit" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-red-500 to-orange-500 hover:from-red-600 hover:to-orange-600 text-white font-black text-sm shadow-lg uppercase tracking-wide">
+                    🚀 XÁC NHẬN &amp; BẮT ĐẦU THI
+                </button>
+            </form>
         </div>
     </div>
 
@@ -407,17 +462,51 @@
             const container = document.getElementById('stagesContainer');
             if (!container) return;
 
-            container.innerHTML = STAGES.map(stg => {
+            const officialRounds = [
+                { name: "Vòng Loại", file: "chibi_f1.webp" },
+                { name: "Vòng Trường", file: "chibi_f1.webp" },
+                { name: "Vòng Phường", file: "chibi_f1.webp" },
+                { name: "Vòng Tỉnh", file: "chibi_f1.webp" }
+            ];
+
+            let officialHtml = `
+                <div class="bg-white border-2 border-amber-300 rounded-2xl p-4 shadow-sm space-y-3" style="background: #FFFDF0;">
+                    <div class="flex items-center space-x-2 text-amber-950 font-black text-sm">
+                        <span>🛡️</span>
+                        <span>Đấu Trường Thi Chính Thức Các Cấp (Lớp ${currentGrade})</span>
+                    </div>
+                    <p class="text-xs font-bold text-slate-600">Ấn thi thử, nhập thông tin và mã ca thi để vào thi</p>
+                    <div class="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                        ${officialRounds.map((off, idx) => {
+                            const isOffUnlocked = idx === 0 || isVip;
+                            return `
+                                <div class="bg-white border-2 ${isOffUnlocked ? 'border-emerald-300' : 'border-slate-300 opacity-90'} rounded-2xl p-3 text-center relative shadow-sm space-y-2">
+                                    <span class="absolute top-[-14px] left-1/2 -translate-x-1/2 ${isOffUnlocked ? 'bg-emerald-500 text-white' : 'bg-slate-500 text-white'} text-[11px] font-extrabold px-3.5 py-0.5 rounded-full shadow">${isOffUnlocked ? 'Đã Mở ✓' : 'Khóa 🔒'}</span>
+                                    <div class="w-12 h-12 mx-auto rounded-full bg-amber-50 border border-amber-300 flex items-center justify-center text-xl mt-1">
+                                        <img src="assets/chibi/${off.file}" class="w-full h-full object-contain p-0.5" onError="this.src='https://api.iconify.design/emojione-v1:cat-face.svg'">
+                                    </div>
+                                    <div class="font-extrabold text-xs text-slate-900">${off.name}</div>
+                                    <div class="text-[11px] font-bold text-slate-500">Thi Online • 30 phút</div>
+                                    ${isOffUnlocked ? `<button onclick="openOfficialExamModal('${off.name}', ${200 + idx})" class="btn-kham-pha-orange">Thi Thử &gt;</button>` : `<button onclick="openVipModal()" class="w-full bg-slate-300 text-slate-700 font-extrabold py-2 rounded-2xl text-xs hover:bg-slate-400">Khóa 🔒</button>`}
+                                </div>
+                            `;
+                        }).join('')}
+                    </div>
+                </div>
+            `;
+
+            let stagesHtml = STAGES.map(stg => {
                 let roundsHtml = '';
                 for (let r = stg.range[0]; r <= stg.range[1]; r++) {
+                    const isUnlocked = r <= 3 || isVip;
                     roundsHtml += `
-                        <div class="bg-white border-2 border-emerald-300 rounded-2xl p-3 text-center relative shadow-sm space-y-2">
-                            <span class="top-badge-unlocked">Đã Mở ✓</span>
+                        <div class="bg-white border-2 ${isUnlocked ? 'border-emerald-300' : 'border-slate-300 opacity-90'} rounded-2xl p-3 text-center relative shadow-sm space-y-2">
+                            <span class="absolute top-[-14px] left-1/2 -translate-x-1/2 ${isUnlocked ? 'bg-emerald-500 text-white' : 'bg-slate-500 text-white'} text-[11px] font-extrabold px-3.5 py-0.5 rounded-full shadow">${isUnlocked ? 'Đã Mở ✓' : 'Khóa 🔒'}</span>
                             <div class="w-12 h-12 mx-auto rounded-full bg-amber-50 border border-amber-300 flex items-center justify-center text-xl mt-1">
                                 <img src="assets/chibi/${stg.file}" class="w-full h-full object-contain p-0.5" onError="this.src='https://api.iconify.design/emojione-v1:cat-face.svg'">
                             </div>
                             <div class="font-extrabold text-xs text-slate-900">Thử thách ${r}</div>
-                            <button onclick="startExam(${r})" class="btn-kham-pha-orange">Khám Phá</button>
+                            ${isUnlocked ? `<button onclick="startExam(${r})" class="btn-kham-pha-orange">Khám Phá</button>` : `<button onclick="openVipModal()" class="w-full bg-slate-300 text-slate-700 font-extrabold py-2 rounded-2xl text-xs hover:bg-slate-400">Khóa 🔒</button>`}
                         </div>
                     `;
                 }
@@ -428,6 +517,8 @@
                     </div>
                 `;
             }).join('');
+
+            container.innerHTML = officialHtml + stagesHtml;
         }
 
         function updateUI() {
@@ -603,15 +694,15 @@
                 const isAnswered = userExamAnswers[idx] !== undefined && userExamAnswers[idx] !== null;
                 const isCurrent = idx === currentQuestionIdx;
 
-                let stateClass = "bg-white border-2 border-slate-300 text-slate-700 hover:border-amber-400";
+                let stateClass = "bg-white text-slate-900 border-2 border-slate-300 hover:border-amber-400";
                 if (isCurrent) {
-                    stateClass = "bg-amber-500 text-white border-2 border-amber-600 font-black shadow-md ring-2 ring-amber-300";
+                    stateClass = "bg-[#F97316] text-white border-2 border-[#C2410C] font-black shadow-md ring-2 ring-orange-300";
                 } else if (isAnswered) {
-                    stateClass = "bg-emerald-600 text-white border-2 border-emerald-700 font-black shadow-sm";
+                    stateClass = "bg-[#10B981] text-white border-2 border-[#047857] font-black shadow-sm";
                 }
 
                 return `
-                    <button onclick="jumpToQuestion(${idx})" class="w-11 h-11 rounded-2xl font-black text-sm flex items-center justify-center transition shadow-sm ${stateClass}">
+                    <button onclick="jumpToQuestion(${idx})" class="w-11 h-11 rounded-xl font-black text-sm flex items-center justify-center transition shadow-sm ${stateClass}">
                         ${idx + 1}
                     </button>
                 `;
@@ -641,6 +732,44 @@
             updateUI();
             document.body.style.overflow = 'auto';
             document.getElementById('examModal').classList.add('hidden');
+        }
+
+        let currentOfficialRoundNum = 200;
+
+        function openOfficialExamModal(roundName, roundNum) {
+            currentOfficialRoundNum = roundNum;
+            document.getElementById('officialModalTitle').innerText = roundName.toUpperCase();
+            document.getElementById('officialStudentName').value = studentName;
+            document.getElementById('officialClassIn').value = `Lớp ${currentGrade}`;
+            document.getElementById('officialSchoolIn').value = "";
+            document.getElementById('officialPasswordIn').value = "";
+            document.getElementById('officialExamModal').classList.remove('hidden');
+        }
+
+        function closeOfficialExamModal() {
+            document.getElementById('officialExamModal').classList.add('hidden');
+        }
+
+        function autofillAdminPassword() {
+            const now = new Date();
+            const h = String(now.getHours()).padStart(2, '0');
+            const d = String(now.getDate()).padStart(2, '0');
+            const m = String(now.getMonth() + 1).padStart(2, '0');
+            const y = String(now.getFullYear()).slice(-2);
+            const code = `C${h}${d}${m}${y}B`;
+            document.getElementById('officialPasswordIn').value = code;
+        }
+
+        function handleOfficialExamSubmit(e) {
+            e.preventDefault();
+            const pwd = document.getElementById('officialPasswordIn').value.trim();
+            const regex = /^[A-Za-z]\d{6,10}[A-Za-z]$/;
+            if (!regex.test(pwd)) {
+                alert("Mật khẩu ca thi không đúng định dạng! (Ví dụ: C10291226B). Bạn có thể bấm nút ADMIN để lấy mã mẫu.");
+                return;
+            }
+            closeOfficialExamModal();
+            startExam(currentOfficialRoundNum);
         }
 
         function handleActivationSubmit(e) {
