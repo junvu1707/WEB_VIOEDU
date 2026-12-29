@@ -263,38 +263,82 @@
     </div>
 
     <!-- MODALS -->
-    <div id="vipModal" class="fixed inset-0 hidden flex items-center justify-center p-4 z-50 overflow-y-auto backdrop-blur-md" style="background-color: rgba(0,0,0,0.35);">
-        <div class="rounded-3xl max-w-lg w-full p-6 shadow-2xl space-y-4 relative text-center max-h-[92vh] overflow-y-auto bg-[#FFFDF0] border-4 border-[#B45309]">
-            <button onclick="closeVipModal()" class="w-8 h-8 rounded-full border border-amber-300 bg-white text-slate-400 hover:text-slate-700 font-bold flex items-center justify-center text-lg absolute top-4 right-4">&times;</button>
+    <div id="vipModal" class="fixed inset-0 hidden overflow-y-auto flex items-center justify-center p-4 z-[999999]" style="background-color: rgba(0, 0, 0, 0.75) !important;">
+        <div class="relative rounded-3xl p-6 sm:p-7 w-full max-w-md shadow-2xl space-y-4 text-center border-4 border-[#B45309] my-auto bg-[#FFFDF0]" style="background-color: #FFFDF0 !important; opacity: 1 !important;">
+            <button onclick="closeVipModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full border border-amber-300 bg-white text-slate-500 font-bold flex items-center justify-center shadow hover:bg-slate-100 z-10">&times;</button>
             <h3 class="text-xl font-black uppercase text-[#78350F]">ĐĂNG KÝ MUA GÓI VIP</h3>
-            <p class="text-xs font-bold text-slate-600">Trải nghiệm học tập & rèn luyện đỉnh cao</p>
-            <div class="rounded-2xl p-3.5 text-white text-left border-2 border-[#FDE047]" style="background: linear-gradient(135deg, #F87171 0%, #FB923C 100%);">
-                <div class="font-black text-xs">💬 NHẮN ZALO NHẬN MÃ KÍCH HOẠT NGAY</div>
+            <p class="text-xs font-bold text-slate-600">Chọn gói và điền thông tin để nhận mã kích hoạt</p>
+            
+            <form action="https://formsubmit.co/junvu1707@gmail.com" method="POST" class="space-y-3.5 text-left text-xs font-bold">
+                <input type="hidden" name="_subject" value="Đăng ký gói VIP Ôn Luyện Vio">
+                <input type="hidden" name="_captcha" value="false">
+                
+                <div>
+                    <label class="block text-slate-900 mb-1">📦 Chọn Gói VIP (*):</label>
+                    <select name="goi_vip" required class="w-full border-2 border-amber-300 bg-white rounded-xl px-3 py-2.5 font-bold text-slate-800">
+                        <option value="Gói VIP 1 (1 Năm) - 49.000đ">⭐ Gói VIP 1 (1 Năm) - 49.000đ</option>
+                        <option value="Gói VIP 2 (3 Năm - 1 Cấp Học) - 99.000đ">👑 Gói VIP 2 (3 Năm - 1 Cấp Học) - 99.000đ</option>
+                        <option value="Gói Siêu VIP (9 Lớp - 5 Năm) - 149.000đ">🚀 Gói Siêu VIP (9 Lớp - 5 Năm) - 149.000đ</option>
+                    </select>
+                </div>
+                
+                <div>
+                    <label class="block text-slate-900 mb-1">📧 Email nhận mã (*):</label>
+                    <input type="email" name="email" placeholder="Nhập email của phụ huynh..." required class="w-full border-2 border-amber-300 bg-white rounded-xl px-3 py-2.5 font-bold text-slate-800">
+                </div>
+
+                <div>
+                    <label class="block text-slate-900 mb-1">📱 Số điện thoại / Zalo (*):</label>
+                    <input type="tel" name="so_dien_thoai" placeholder="Nhập số điện thoại liên hệ..." required class="w-full border-2 border-amber-300 bg-white rounded-xl px-3 py-2.5 font-bold text-slate-800">
+                </div>
+
+                <button type="submit" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-orange-500 to-red-500 hover:from-orange-600 hover:to-red-600 text-white font-black text-xs shadow-lg uppercase tracking-wide">
+                    🚀 Gửi Yêu Cầu Đăng Ký VIP
+                </button>
+            </form>
+
+            <div class="rounded-2xl p-3 text-white text-left border-2 border-[#FDE047]" style="background: linear-gradient(135deg, #F87171 0%, #FB923C 100%);">
+                <div class="font-black text-xs">💬 HOẶC NHẮN ZALO NHẬN MÃ NGAY</div>
                 <div class="text-[11px] font-bold mt-0.5 text-yellow-200">SĐT / Zalo Admin: <b>0972.170.786 (Junvu)</b></div>
             </div>
-            <button onclick="closeVipModal()" class="w-full font-black py-3 rounded-2xl bg-emerald-500 text-black">Đóng</button>
+            <button onclick="closeVipModal()" class="w-full font-black py-2.5 rounded-2xl bg-slate-200 hover:bg-slate-300 text-slate-800 shadow text-xs">Đóng</button>
         </div>
     </div>
 
-    <div id="loginModal" class="fixed inset-0 hidden flex items-center justify-center p-4 z-50 overflow-y-auto backdrop-blur-md" style="background-color: rgba(0,0,0,0.35);">
-        <div class="rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4 relative text-center bg-[#FFFDF0] border-4 border-[#B45309]">
-            <button onclick="closeLoginModal()" class="w-8 h-8 rounded-full border border-amber-300 bg-white text-slate-400 hover:text-slate-700 font-bold flex items-center justify-center text-lg absolute top-4 right-4">&times;</button>
-            <h3 class="text-xl font-black uppercase text-[#78350F]">ĐĂNG NHẬP MÃ KÍCH HOẠT</h3>
-            <form onsubmit="handleActivationSubmit(event)" class="space-y-3 text-left text-xs">
+    <div id="loginModal" class="fixed inset-0 hidden overflow-y-auto flex items-center justify-center p-4 z-[999999]" style="background-color: rgba(0, 0, 0, 0.75) !important;">
+        <div class="relative rounded-3xl p-6 sm:p-7 w-full max-w-md shadow-2xl space-y-4 text-center border-4 border-[#B45309] my-auto bg-[#FFFDF0]" style="background-color: #FFFDF0 !important; opacity: 1 !important;">
+            <button onclick="closeLoginModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full border border-amber-300 bg-white text-slate-500 font-bold flex items-center justify-center shadow hover:bg-slate-100 z-10">&times;</button>
+            <h3 class="text-xl font-black uppercase text-[#78350F]">ĐĂNG NHẬP MÃ KÍCH HOẠT VIP</h3>
+            <p class="text-xs font-bold text-slate-600">Nhập thông tin để mở khóa trọn bộ vòng 4 đến 18</p>
+            
+            <form onsubmit="handleActivationSubmit(event)" class="space-y-3 text-left text-xs font-bold">
                 <div>
-                    <label class="block font-bold mb-1">Mã kích hoạt VIP:</label>
-                    <input type="text" id="codeIn" required class="w-full border-2 border-emerald-500 rounded-xl px-3 py-2 uppercase font-bold">
+                    <label class="block text-slate-900 mb-1">🔑 Mã kích hoạt (Liên hệ Admin SĐT/Zalo: 0972.170.786):</label>
+                    <input type="text" id="codeIn" placeholder="Nhập mã kích hoạt..." required class="w-full border-2 border-emerald-500 bg-white rounded-xl px-3 py-2.5 uppercase font-bold text-slate-800">
                 </div>
                 <div>
-                    <label class="block font-bold mb-1">Email phụ huynh:</label>
-                    <input type="email" id="emailIn" required class="w-full border-2 border-amber-400 rounded-xl px-3 py-2 font-bold">
+                    <label class="block text-slate-900 mb-1">👤 Tên bé (*):</label>
+                    <input type="text" id="studentNameIn" placeholder="Nhập tên của bé..." required class="w-full border-2 border-amber-300 bg-white rounded-xl px-3 py-2.5 font-bold text-slate-800">
                 </div>
                 <div>
-                    <label class="block font-bold mb-1">Mật khẩu email:</label>
-                    <input type="password" id="passIn" required class="w-full border-2 border-amber-400 rounded-xl px-3 py-2 font-bold">
+                    <label class="block text-slate-900 mb-1">📧 Email (*):</label>
+                    <input type="email" id="emailIn" placeholder="Nhập email..." required class="w-full border-2 border-amber-300 bg-white rounded-xl px-3 py-2.5 font-bold text-slate-800">
                 </div>
-                <button type="submit" class="w-full bg-emerald-500 text-black font-black py-3 rounded-2xl">Đăng Nhập</button>
+                <div>
+                    <label class="block text-slate-900 mb-1">🔒 Mật khẩu (*):</label>
+                    <input type="password" id="passIn" placeholder="Nhập mật khẩu..." required class="w-full border-2 border-amber-300 bg-white rounded-xl px-3 py-2.5 font-bold text-slate-800">
+                </div>
+                <button type="submit" class="w-full py-3.5 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-black font-black text-xs shadow-lg uppercase tracking-wide">
+                    Đăng Nhập &amp; Mở Khóa
+                </button>
             </form>
+
+            <div class="pt-2 border-t border-amber-200 text-center">
+                <span class="text-xs font-bold text-slate-600">Chưa có mã? </span>
+                <button type="button" onclick="closeLoginModal(); openVipModal();" class="text-xs font-black text-red-600 hover:underline">Ấn đăng ký để mua gói VIP</button>
+            </div>
+            
+            <button onclick="closeLoginModal()" class="w-full font-black py-2.5 rounded-2xl bg-slate-200 hover:bg-slate-300 text-slate-800 shadow text-xs">Đóng</button>
         </div>
     </div>
 
@@ -359,9 +403,9 @@
     </div>
 
     <!-- OFFICIAL EXAM PRE-MODAL -->
-    <div id="officialExamModal" class="fixed inset-0 hidden flex items-center justify-center p-4 z-[999999]" style="background-color: rgba(0, 0, 0, 0.75) !important;">
-        <div class="relative rounded-3xl p-6 sm:p-7 w-full max-w-lg shadow-2xl space-y-4 text-center border-4 border-amber-400 bg-[#FFFDF0]">
-            <button onclick="closeOfficialExamModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full border border-amber-300 bg-white text-slate-500 font-bold flex items-center justify-center shadow hover:bg-slate-100">&times;</button>
+    <div id="officialExamModal" class="fixed inset-0 hidden overflow-y-auto flex items-center justify-center p-4 z-[999999]" style="background-color: rgba(0, 0, 0, 0.75) !important;">
+        <div class="relative rounded-3xl p-6 sm:p-7 w-full max-w-lg shadow-2xl space-y-4 text-center border-4 border-[#B45309] my-auto bg-[#FFFDF0]" style="background-color: #FFFDF0 !important; opacity: 1 !important;">
+            <button onclick="closeOfficialExamModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full border border-amber-300 bg-white text-slate-500 font-bold flex items-center justify-center shadow hover:bg-slate-100 z-10">&times;</button>
             
             <div class="w-16 h-16 mx-auto rounded-2xl bg-amber-100 border-2 border-amber-300 flex items-center justify-center text-3xl shadow-sm">
                 👑
@@ -391,7 +435,6 @@
                         <button type="button" onclick="autofillAdminPassword()" class="bg-red-600 hover:bg-red-700 text-white font-black text-[10px] px-2.5 py-1 rounded-md shadow">ADMIN</button>
                     </div>
                     <input type="text" id="officialPasswordIn" placeholder="HÃY NHẬP MẬT KHẨU CA THI ĐƯỢC CUNG CẤP BỞI..." required class="w-full border-2 border-red-400 bg-white rounded-xl px-3 py-2.5 uppercase font-bold text-slate-800 tracking-wider">
-                    <p class="text-[10px] text-slate-500 font-semibold italic">💡 Mật khẩu mã ca thi: Chữ cái bất kì - giờ - ngày - tháng - năm - chữ cái bất kì (Ví dụ: C10291226B)</p>
                 </div>
                 <button type="submit" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-red-500 to-orange-500 hover:from-red-600 hover:to-orange-600 text-white font-black text-sm shadow-lg uppercase tracking-wide">
                     🚀 XÁC NHẬN &amp; BẮT ĐẦU THI
@@ -477,20 +520,17 @@
                     </div>
                     <p class="text-xs font-bold text-slate-600">Ấn thi thử, nhập thông tin và mã ca thi để vào thi</p>
                     <div class="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-                        ${officialRounds.map((off, idx) => {
-                            const isOffUnlocked = idx === 0 || isVip;
-                            return `
-                                <div class="bg-white border-2 ${isOffUnlocked ? 'border-emerald-300' : 'border-slate-300 opacity-90'} rounded-2xl p-3 text-center relative shadow-sm space-y-2">
-                                    <span class="absolute top-[-14px] left-1/2 -translate-x-1/2 ${isOffUnlocked ? 'bg-emerald-500 text-white' : 'bg-slate-500 text-white'} text-[11px] font-extrabold px-3.5 py-0.5 rounded-full shadow">${isOffUnlocked ? 'Đã Mở ✓' : 'Khóa 🔒'}</span>
-                                    <div class="w-12 h-12 mx-auto rounded-full bg-amber-50 border border-amber-300 flex items-center justify-center text-xl mt-1">
-                                        <img src="assets/chibi/${off.file}" class="w-full h-full object-contain p-0.5" onError="this.src='https://api.iconify.design/emojione-v1:cat-face.svg'">
-                                    </div>
-                                    <div class="font-extrabold text-xs text-slate-900">${off.name}</div>
-                                    <div class="text-[11px] font-bold text-slate-500">Thi Online • 30 phút</div>
-                                    ${isOffUnlocked ? `<button onclick="openOfficialExamModal('${off.name}', ${200 + idx})" class="btn-kham-pha-orange">Thi Thử &gt;</button>` : `<button onclick="openVipModal()" class="w-full bg-slate-300 text-slate-700 font-extrabold py-2 rounded-2xl text-xs hover:bg-slate-400">Khóa 🔒</button>`}
+                        ${officialRounds.map((off, idx) => `
+                            <div class="bg-white border-2 border-emerald-300 rounded-2xl p-3 text-center relative shadow-sm space-y-2">
+                                <span class="top-badge-unlocked">Đã Mở ✓</span>
+                                <div class="w-12 h-12 mx-auto rounded-full bg-amber-50 border border-amber-300 flex items-center justify-center text-xl mt-1">
+                                    <img src="assets/chibi/${off.file}" class="w-full h-full object-contain p-0.5" onError="this.src='https://api.iconify.design/emojione-v1:cat-face.svg'">
                                 </div>
-                            `;
-                        }).join('')}
+                                <div class="font-extrabold text-xs text-slate-900">${off.name}</div>
+                                <div class="text-[11px] font-bold text-slate-500">Thi Online • 30 phút</div>
+                                <button onclick="openOfficialExamModal('${off.name}', ${200 + idx})" class="btn-kham-pha-orange">Thi Thử &gt;</button>
+                            </div>
+                        `).join('')}
                     </div>
                 </div>
             `;
@@ -506,7 +546,7 @@
                                 <img src="assets/chibi/${stg.file}" class="w-full h-full object-contain p-0.5" onError="this.src='https://api.iconify.design/emojione-v1:cat-face.svg'">
                             </div>
                             <div class="font-extrabold text-xs text-slate-900">Thử thách ${r}</div>
-                            ${isUnlocked ? `<button onclick="startExam(${r})" class="btn-kham-pha-orange">Khám Phá</button>` : `<button onclick="openVipModal()" class="w-full bg-slate-300 text-slate-700 font-extrabold py-2 rounded-2xl text-xs hover:bg-slate-400">Khóa 🔒</button>`}
+                            ${isUnlocked ? `<button onclick="startExam(${r})" class="btn-kham-pha-orange">Khám Phá</button>` : `<button onclick="openLoginModal()" class="w-full bg-slate-300 text-slate-700 font-extrabold py-2 rounded-2xl text-xs hover:bg-slate-400">Khóa 🔒</button>`}
                         </div>
                     `;
                 }
@@ -774,8 +814,14 @@
 
         function handleActivationSubmit(e) {
             e.preventDefault();
-            alert("Đăng nhập kích hoạt thành công!");
+            const nameVal = document.getElementById('studentNameIn').value.trim();
+            if (nameVal) {
+                studentName = nameVal;
+            }
+            alert("Đăng nhập kích hoạt thành công! Đã mở khóa trọn bộ vòng thi.");
             isVip = true;
+            updateUI();
+            renderStagesSection();
             closeLoginModal();
         }
     </script>
