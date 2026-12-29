@@ -38,11 +38,11 @@ fun MultipleChoiceQuestionItem(
                     .clickable { onAnswerSelected(option) },
                 shape = RoundedCornerShape(16.dp),
                 colors = CardDefaults.cardColors(
-                    containerColor = if (isSelected) Color(0xFFDCFCE7) else Color.White
+                    containerColor = if (isSelected) Color(0xFFFEF3C7) else Color.White
                 ),
                 border = BorderStroke(
                     width = if (isSelected) 2.5.dp else 1.5.dp,
-                    color = Color(0xFFB45309) // Brownish-yellow (vàng nâu) border
+                    color = if (isSelected) Color(0xFFF59E0B) else Color(0xFFFDE047)
                 )
             ) {
                 Row(
@@ -55,7 +55,7 @@ fun MultipleChoiceQuestionItem(
                         modifier = Modifier
                             .size(32.dp)
                             .clip(CircleShape)
-                            .background(if (isSelected) Color(0xFF10B981) else Color(0xFFFEF08A)),
+                            .background(if (isSelected) Color(0xFFF59E0B) else Color(0xFFFEF08A)),
                         contentAlignment = Alignment.Center
                     ) {
                         Text(
@@ -612,11 +612,11 @@ fun MultiSelectQuestionItem(
                     },
                 shape = RoundedCornerShape(12.dp),
                 colors = CardDefaults.cardColors(
-                    containerColor = if (isChecked) Color(0xFFDCFCE7) else Color.White
+                    containerColor = if (isChecked) Color(0xFFFEF3C7) else Color.White
                 ),
                 border = BorderStroke(
-                    width = if (isChecked) 2.5.dp else 1.5.dp,
-                    color = Color(0xFFB45309) // Brownish-yellow (vàng nâu) border
+                    width = if (isChecked) 2.dp else 1.dp,
+                    color = if (isChecked) Color(0xFFF59E0B) else Color(0xFFFDE047)
                 )
             ) {
                 Row(
@@ -631,7 +631,7 @@ fun MultiSelectQuestionItem(
                             if (checked) currentSelected.add(option) else currentSelected.remove(option)
                             onSelectionChanged(currentSelected.toList())
                         },
-                        colors = CheckboxDefaults.colors(checkedColor = Color(0xFF10B981))
+                        colors = CheckboxDefaults.colors(checkedColor = Color(0xFFF59E0B))
                     )
 
                     Spacer(modifier = Modifier.width(8.dp))
@@ -639,8 +639,7 @@ fun MultiSelectQuestionItem(
                     Text(
                         text = option,
                         style = MaterialTheme.typography.bodyMedium,
-                        fontWeight = if (isChecked) FontWeight.Bold else FontWeight.Normal,
-                        color = Color(0xFF0F172A)
+                        fontWeight = if (isChecked) FontWeight.Bold else FontWeight.Normal
                     )
                 }
             }

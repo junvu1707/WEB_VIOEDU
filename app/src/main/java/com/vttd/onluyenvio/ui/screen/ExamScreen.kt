@@ -226,7 +226,7 @@ fun ExamScreen(
                     modifier = Modifier.fillMaxWidth(),
                     shape = RoundedCornerShape(16.dp),
                     colors = CardDefaults.cardColors(containerColor = Color.White),
-                    border = BorderStroke(2.dp, Color(0xFFB45309))
+                    border = BorderStroke(1.5.dp, Color(0xFFFDE047))
                 ) {
                     Column(modifier = Modifier.padding(12.dp)) {
                         Row(
@@ -305,7 +305,7 @@ fun ExamScreen(
                 modifier = Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(20.dp),
                 colors = CardDefaults.cardColors(containerColor = Color.White),
-                border = BorderStroke(2.dp, Color(0xFFB45309))
+                border = BorderStroke(1.5.dp, Color(0xFFFDE047))
             ) {
                 Column(modifier = Modifier.padding(16.dp)) {
                     // Question Header Tag

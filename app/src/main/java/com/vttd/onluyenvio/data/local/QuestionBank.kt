@@ -199,73 +199,81 @@ object QuestionBank {
     private fun generateMathQuestion(
         id: String, grade: Int, stage: String, type: String, difficulty: Int, index: Int
     ): Question {
-        val baseVal = grade * 20 + index * 11
-        val num1 = baseVal + (index * 3) % 40
-        val num2 = (index * 7) % 25 + 5
+        // Special sample questions for Grade 4 Stage 1
+        if (grade == 4 && stage == "c1") {
+            if (index == 1 && type == "tn") {
+                return Question(
+                    id = id, grade = 4, subject = "t", difficulty = 1, type = "tn",
+                    question = "Mẹ mua một chiếc máy giặt có giá 12 485 000 đồng. Trong số 12 485 000, chữ số 4 có giá trị là bao nhiêu?",
+                    options = listOf("400 000", "40 000", "4 000 000", "4 000"),
+                    answer = "400 000",
+                    explanation = "Chữ số 4 nằm ở hàng trăm nghìn (lớp nghìn gồm 485) nên có giá trị là 400 000."
+                )
+            }
+            if (index == 2 && type == "tn") {
+                return Question(
+                    id = id, grade = 4, subject = "t", difficulty = 1, type = "tn",
+                    question = "Một tấm thảm hình chữ nhật có diện tích là 3 m² 5 dm². Khi đổi sang đơn vị đề-xi-mét vuông, diện tích tấm thảm đó là bao nhiêu?",
+                    options = listOf("35 dm²", "305 dm²", "350 dm²", "3 005 dm²"),
+                    answer = "305 dm²",
+                    explanation = "Vì 1 m² = 100 dm² nên 3 m² 5 dm² = 300 dm² + 5 dm² = 305 dm²."
+                )
+            }
+            if (index == 3 && type == "tn") {
+                return Question(
+                    id = id, grade = 4, subject = "t", difficulty = 1, type = "tn",
+                    question = "Vào đúng 4 giờ chiều, kim giờ và kim phút của một chiếc đồng hồ tạo với nhau thành góc gì?",
+                    options = listOf("Góc nhọn", "Góc vuông", "Góc tù", "Góc bẹt"),
+                    answer = "Góc tù",
+                    explanation = "Lúc 4 giờ đúng, kim phút chỉ số 12 và kim giờ chỉ số 4, tạo thành góc lớn hơn góc vuông và nhỏ hơn góc bẹt (góc tù)."
+                )
+            }
+        }
+
+        val num1 = grade * 10 + index * 2
+        val num2 = index * 5 + 3
         val sum = num1 + num2
-        val prod = (num1 % 12) + 2
-        val prod2 = (num2 % 9) + 2
-        val product = prod * prod2
 
         return when (type) {
-            "tn" -> {
-                val qTypeVariant = index % 3
-                when (qTypeVariant) {
-                    0 -> Question(
-                        id = id, grade = grade, subject = "t", difficulty = difficulty, type = "tn",
-                        question = "[$stage Lớp $grade] Câu $index: Kết quả của phép tính $num1 + $num2 là bao nhiêu?",
-                        options = listOf("$sum", "${sum + 3}", "${sum - 2}", "${sum + 5}"),
-                        answer = "$sum",
-                        explanation = "Thực hiện phép cộng: $num1 + $num2 = $sum."
-                    )
-                    1 -> Question(
-                        id = id, grade = grade, subject = "t", difficulty = difficulty, type = "tn",
-                        question = "[$stage Lớp $grade] Câu $index: Tính giá trị biểu thức: $product : $prod = ?",
-                        options = listOf("$prod2", "${prod2 + 1}", "${prod2 - 1}", "${prod2 + 2}"),
-                        answer = "$prod2",
-                        explanation = "Thực hiện phép chia: $product : $prod = $prod2."
-                    )
-                    else -> Question(
-                        id = id, grade = grade, subject = "t", difficulty = difficulty, type = "tn",
-                        question = "[$stage Lớp $grade] Câu $index: Tìm x, biết x - $num2 = $num1?",
-                        options = listOf("${num1 + num2}", "$num1", "$num2", "${num1 - num2}"),
-                        answer = "${num1 + num2}",
-                        explanation = "x = $num1 + $num2 = ${num1 + num2}."
-                    )
-                }
-            }
+            "tn" -> Question(
+                id = id, grade = grade, subject = "t", difficulty = difficulty, type = "tn",
+                question = "[$stage Lớp $grade] Tính giá trị biểu thức: $num1 + $num2 = ?",
+                options = listOf("$sum", "${sum + 2}", "${sum - 1}", "${sum + 5}"),
+                answer = "$sum",
+                explanation = "Thực hiện phép cộng đơn giản: $num1 + $num2 = $sum."
+            )
             "dt" -> Question(
                 id = id, grade = grade, subject = "t", difficulty = difficulty, type = "dt",
-                question = "[$stage Lớp $grade] Câu $index: Điền số thích hợp vào chỗ trống: $sum - $num1 = ...",
+                question = "[$stage Lớp $grade] Điền số thích hợp vào chỗ trống: $sum - $num1 = ...",
                 answer = "$num2",
                 explanation = "Ta có: $sum - $num1 = $num2."
             )
             "chon" -> Question(
                 id = id, grade = grade, subject = "t", difficulty = difficulty, type = "chon",
-                question = "[$stage Lớp $grade] Câu $index: Chọn TẤT CẢ các số chẵn trong các số dưới đây:",
+                question = "[$stage Lớp $grade] Chọn TẤT CẢ các số chia hết cho 2 trong các số dưới đây:",
                 options = listOf("${num1 * 2}", "${num1 * 2 + 1}", "${num2 * 2}", "${num2 * 2 + 3}"),
                 correctAnswersList = listOf("${num1 * 2}", "${num2 * 2}"),
-                explanation = "Các số có chữ số tận cùng là 0, 2, 4, 6, 8 là số chẵn chia hết cho 2."
+                explanation = "Các số chẵn (có tận cùng 0, 2, 4, 6, 8) chia hết cho 2."
             )
             "sx" -> Question(
                 id = id, grade = grade, subject = "t", difficulty = difficulty, type = "sx",
-                question = "[$stage Lớp $grade] Câu $index: Sắp xếp các số sau theo thứ tự từ bé đến lớn:",
-                sequenceItems = listOf("${num1 + 15}", "$num1", "${num1 + 8}", "${num1 + 3}"),
-                correctSequence = listOf("$num1", "${num1 + 3}", "${num1 + 8}", "${num1 + 15}"),
-                explanation = "Sắp xếp các số tự nhiên theo thứ tự tăng dần."
+                question = "[$stage Lớp $grade] Sắp xếp các số sau theo thứ tự từ bé đến lớn:",
+                sequenceItems = listOf("${num1 + 10}", "$num1", "${num1 + 5}", "${num1 + 2}"),
+                correctSequence = listOf("$num1", "${num1 + 2}", "${num1 + 5}", "${num1 + 10}"),
+                explanation = "So sánh giá trị các số tự nhiên."
             )
-            else -> {
-                val left = listOf("$num1 + $num2", "$prod x $prod2", "$sum - $num1")
-                val right = listOf("$sum", "$product", "$num2")
-                Question(
-                    id = id, grade = grade, subject = "t", difficulty = difficulty, type = "noi",
-                    question = "[$stage Lớp $grade] Câu $index: Nối phép tính ở cột trái với kết quả đúng ở cột phải:",
-                    matchingLeft = left,
-                    matchingRight = right,
-                    correctMatches = left.zip(right).toMap(),
-                    explanation = "Nối các phép tính toán học cơ bản với kết quả chính xác."
-                )
-            }
+            else -> Question(
+                id = id, grade = grade, subject = "t", difficulty = difficulty, type = "noi",
+                question = "[$stage Lớp $grade] Nối phép tính ở cột trái với kết quả tương ứng ở cột phải:",
+                matchingLeft = listOf("$num1 + $num2", "$num1 x 2", "$sum - $num1"),
+                matchingRight = listOf("$sum", "${num1 * 2}", "$num2"),
+                correctMatches = mapOf(
+                    "$num1 + $num2" to "$sum",
+                    "$num1 x 2" to "${num1 * 2}",
+                    "$sum - $num1" to "$num2"
+                ),
+                explanation = "Nối phép tính với kết quả đúng."
+            )
         }
     }
 
@@ -273,69 +281,52 @@ object QuestionBank {
         id: String, grade: Int, stage: String, type: String, difficulty: Int, index: Int
     ): Question {
         return when (type) {
-            "tn" -> {
-                val tnList = listOf(
-                    Triple("Từ nào dưới đây viết ĐÚNG chính tả?", listOf("chăm chỉ", "trăm chỉ", "chăm trỉ", "trăm trỉ"), "chăm chỉ"),
-                    Triple("Từ nào là từ chỉ hoạt động?", listOf("chạy nhảy", "quyển vở", "thước kẻ", "bàn học"), "chạy nhảy"),
-                    Triple("Bộ phận nào trả lời cho câu hỏi 'Ai?' trong câu 'Em chăm chú nghe giảng'?", listOf("Em", "chăm chú", "nghe giảng", "cô giáo"), "Em"),
-                    Triple("Dấu câu nào thích hợp điền vào cuối câu cảm thán?", listOf("Dấu chấm than (!)", "Dấu chấm (.)", "Dấu hỏi (?)", "Dấu phẩy (,)"), "Dấu chấm than (!)")
-                )
-                val item = tnList[(index - 1) % tnList.size]
-                Question(
-                    id = id, grade = grade, subject = "v", difficulty = difficulty, type = "tn",
-                    question = "[$stage Lớp $grade] Câu $index: ${item.first}",
-                    options = item.second,
-                    answer = item.third,
-                    explanation = "Đáp án chính xác theo quy tắc ngữ pháp Tiếng Việt."
-                )
-            }
-            "dt" -> {
-                val dtList = listOf(
-                    Pair("Điền từ còn thiếu vào câu thành ngữ: 'Ăn quả nhớ kẻ trồng ...'", "cây"),
-                    Pair("Điền từ còn thiếu: 'Uống nước nhớ ...'", "nguồn"),
-                    Pair("Điền từ còn thiếu: 'Lá lành đùm lá ...'", "rách"),
-                    Pair("Điền từ còn thiếu: 'Một con ngựa đau cả tàu bỏ ...'", "cỏ")
-                )
-                val item = dtList[(index - 1) % dtList.size]
-                Question(
-                    id = id, grade = grade, subject = "v", difficulty = difficulty, type = "dt",
-                    question = "[$stage Lớp $grade] Câu $index: ${item.first}",
-                    answer = item.second,
-                    explanation = "Thành ngữ, tục ngữ truyền thống Việt Nam."
-                )
-            }
+            "tn" -> Question(
+                id = id, grade = grade, subject = "v", difficulty = difficulty, type = "tn",
+                question = "[$stage Lớp $grade] Từ nào dưới đây viết ĐÚNG chính tả (Bài $index)?",
+                options = listOf("chăm chỉ", "trăm chỉ", "chăm trỉ", "trăm trỉ"),
+                answer = "chăm chỉ",
+                explanation = "Từ 'chăm chỉ' viết đúng chính tả âm đầu ch."
+            )
+            "dt" -> Question(
+                id = id, grade = grade, subject = "v", difficulty = difficulty, type = "dt",
+                question = "[$stage Lớp $grade] Điền từ còn thiếu vào câu thành ngữ (Bài $index): 'Ăn quả nhớ kẻ trồng ...'",
+                answer = "cây",
+                explanation = "Câu thành ngữ đầy đủ là: 'Ăn quả nhớ kẻ trồng cây'."
+            )
             "chon" -> Question(
                 id = id, grade = grade, subject = "v", difficulty = difficulty, type = "chon",
-                question = "[$stage Lớp $grade] Câu $index: Chọn TẤT CẢ các danh từ chỉ người trong các từ dưới đây:",
+                question = "[$stage Lớp $grade] Chọn TẤT CẢ các danh từ chỉ người trong các từ dưới đây (Bài $index):",
                 options = listOf("Học sinh", "Bút chì", "Giáo viên", "Bác sĩ", "Thước kẻ"),
                 correctAnswersList = listOf("Học sinh", "Giáo viên", "Bác sĩ"),
                 explanation = "Học sinh, giáo viên, bác sĩ là các danh từ chỉ người."
             )
             "sx" -> Question(
                 id = id, grade = grade, subject = "v", difficulty = difficulty, type = "sx",
-                question = "[$stage Lớp $grade] Câu $index: Sắp xếp các từ sau thành câu hoàn chỉnh:",
+                question = "[$stage Lớp $grade] Sắp xếp các từ sau thành câu hoàn chỉnh (Bài $index):",
                 sequenceItems = listOf("chăm ngoan", "Học sinh", "rất", "lớp $grade"),
                 correctSequence = listOf("Học sinh", "lớp $grade", "rất", "chăm ngoan"),
                 explanation = "Sắp xếp từ tạo câu đúng ngữ pháp."
             )
             else -> {
-                val vPairsList = listOf(
+                val vPairs = listOf(
                     listOf("Học sinh", "Chăm chỉ", "Đọc sách") to listOf("Danh từ", "Tính từ", "Động từ"),
-                    listOf("Xe đạp", "Vui vẻ", "Nhà cửa") to listOf("Từ ghép", "Từ láy", "Từ ghép tổng hợp"),
-                    listOf("Ăn quả", "Uống nước", "Lá lành") to listOf("nhớ trồng cây", "nhớ nguồn", "đùm lá rách"),
-                    listOf("Trung thực", "Nhân hậu", "Quê hương") to listOf("Thật thà", "Yêu thương", "Nơi sinh"),
-                    listOf("Mặt trời", "Mùa xuân", "Cây bàng") to listOf("Sưởi ấm", "Tươi vui", "Tỏa bóng")
+                    listOf("Xe đạp", "Vui vẻ", "Nhà cửa") to listOf("Từ ghép phân loại", "Từ láy", "Từ ghép tổng hợp"),
+                    listOf("Ăn quả", "Uống nước", "Lá lành") to listOf("nhớ kẻ trồng cây", "nhớ nguồn", "đùm lá rách"),
+                    listOf("Trung thực", "Nhân hậu", "Quê hương") to listOf("Thật thà, ngay thẳng", "Yêu thương, đùm bọc", "Nơi sinh ra và lớn lên")
                 )
-                val pair = vPairsList[(index - 1) % vPairsList.size]
+                val pair = vPairs[(index - 1) % vPairs.size]
                 val left = pair.first
                 val right = pair.second
+                val matches = left.zip(right).toMap()
+
                 Question(
                     id = id, grade = grade, subject = "v", difficulty = difficulty, type = "noi",
-                    question = "[$stage Lớp $grade] Câu $index: Nối từ ở cột trái với ý nghĩa / loại từ ở cột phải:",
+                    question = "[$stage Lớp $grade] Nối từ ở cột trái với từ loại / ý nghĩa ở cột phải (Bài $index):",
                     matchingLeft = left,
                     matchingRight = right,
-                    correctMatches = left.zip(right).toMap(),
-                    explanation = "Nối từ vựng và ngữ nghĩa Tiếng Việt chính xác."
+                    correctMatches = matches,
+                    explanation = "Phân loại từ loại và ngữ nghĩa Tiếng Việt."
                 )
             }
         }
@@ -347,48 +338,50 @@ object QuestionBank {
         return when (type) {
             "tn" -> Question(
                 id = id, grade = grade, subject = "a", difficulty = difficulty, type = "tn",
-                question = "[$stage Grade $grade] Question $index: Choose the correct answer: What ______ your name?",
+                question = "[$stage Grade $grade] Choose the correct answer (Ex $index): What ______ your name?",
                 options = listOf("is", "are", "am", "be"),
                 answer = "is",
                 explanation = "Verb 'to be' with singular noun 'name' is 'is'."
             )
             "dt" -> Question(
                 id = id, grade = grade, subject = "a", difficulty = difficulty, type = "dt",
-                question = "[$stage Grade $grade] Question $index: Fill in the blank: How ______ are you?",
+                question = "[$stage Grade $grade] Fill in the blank (Ex $index): How ______ are you? - I'm fine, thank you.",
                 answer = "are",
                 explanation = "Complete greeting question: 'How are you?'."
             )
             "chon" -> Question(
                 id = id, grade = grade, subject = "a", difficulty = difficulty, type = "chon",
-                question = "[$stage Grade $grade] Question $index: Select ALL English vocabulary words related to school items:",
+                question = "[$stage Grade $grade] Select ALL English vocabulary words related to school items (Ex $index):",
                 options = listOf("pencil", "dog", "ruler", "cat", "book"),
                 correctAnswersList = listOf("pencil", "ruler", "book"),
                 explanation = "Pencil, ruler, and book are school items."
             )
             "sx" -> Question(
                 id = id, grade = grade, subject = "a", difficulty = difficulty, type = "sx",
-                question = "[$stage Grade $grade] Question $index: Reorder words to make a complete sentence:",
+                question = "[$stage Grade $grade] Reorder words to make a complete sentence (Ex $index):",
                 sequenceItems = listOf("my", "is", "This", "school"),
                 correctSequence = listOf("This", "is", "my", "school"),
                 explanation = "Correct sentence structure: This + is + my + school."
             )
             else -> {
-                val aPairsList = listOf(
+                val aPairs = listOf(
                     listOf("Teacher", "Student", "School") to listOf("Giáo viên", "Học sinh", "Trường học"),
                     listOf("Doctor", "Pilot", "Architect") to listOf("Bác sĩ", "Phi công", "Kiến trúc sư"),
-                    listOf("A piece of cake", "Turn off", "Look after") to listOf("Rất dễ dàng", "Tắt thiết bị", "Chăm sóc"),
+                    listOf("A piece of cake", "Turn off", "Look after") to listOf("Rất dễ dàng", "Tắt thiết bị điện", "Chăm sóc"),
                     listOf("Delicious", "Generous", "Ancient") to listOf("Ngon miệng", "Rộng lượng", "Cổ kính")
                 )
-                val pair = aPairsList[(index - 1) % aPairsList.size]
+                val pair = aPairs[(index - 1) % aPairs.size]
                 val left = pair.first
                 val right = pair.second
+                val matches = left.zip(right).toMap()
+
                 Question(
                     id = id, grade = grade, subject = "a", difficulty = difficulty, type = "noi",
-                    question = "[$stage Grade $grade] Question $index: Match English words with Vietnamese meanings:",
+                    question = "[$stage Grade $grade] Match English words with their Vietnamese meanings (Ex $index):",
                     matchingLeft = left,
                     matchingRight = right,
-                    correctMatches = left.zip(right).toMap(),
-                    explanation = "English vocabulary and meaning matching."
+                    correctMatches = matches,
+                    explanation = "English to Vietnamese vocabulary matching."
                 )
             }
         }
@@ -404,46 +397,48 @@ object QuestionBank {
         return when (type) {
             "tn" -> Question(
                 id = id, grade = grade, subject = "tta", difficulty = difficulty, type = "tn",
-                question = "[$stage Grade $grade] Question $index: Math in English: What is $num1 multiplied by $num2?",
+                question = "[$stage Grade $grade] Math in English: What is $num1 multiplied by $num2?",
                 options = listOf("$ans", "${ans + 2}", "${ans - 1}", "${ans + 5}"),
                 answer = "$ans",
                 explanation = "$num1 x $num2 = $ans."
             )
             "dt" -> Question(
                 id = id, grade = grade, subject = "tta", difficulty = difficulty, type = "dt",
-                question = "[$stage Grade $grade] Question $index: Fill in the number: $ans divided by $num1 equals ...",
+                question = "[$stage Grade $grade] Fill in the number: $ans divided by $num1 equals ...",
                 answer = "$num2",
                 explanation = "$ans / $num1 = $num2."
             )
             "chon" -> Question(
                 id = id, grade = grade, subject = "tta", difficulty = difficulty, type = "chon",
-                question = "[$stage Grade $grade] Question $index: Select ALL even numbers from the list below:",
+                question = "[$stage Grade $grade] Select ALL even numbers from the list below:",
                 options = listOf("${num1 * 2}", "${num1 * 2 + 1}", "${num2 * 2}", "9"),
                 correctAnswersList = listOf("${num1 * 2}", "${num2 * 2}"),
                 explanation = "Even numbers are divisible by 2."
             )
             "sx" -> Question(
                 id = id, grade = grade, subject = "tta", difficulty = difficulty, type = "sx",
-                question = "[$stage Grade $grade] Question $index: Arrange numbers in ascending order:",
+                question = "[$stage Grade $grade] Arrange numbers in ascending order:",
                 sequenceItems = listOf("${ans + 10}", "$ans", "${ans + 5}", "${ans + 2}"),
                 correctSequence = listOf("$ans", "${ans + 2}", "${ans + 5}", "${ans + 10}"),
                 explanation = "Ascending order means from smallest to largest."
             )
             else -> {
-                val ttaPairsList = listOf(
+                val ttaPairs = listOf(
                     listOf("Addition", "Subtraction", "Multiplication") to listOf("Phép cộng", "Phép trừ", "Phép nhân"),
                     listOf("Numerator", "Denominator", "Fraction") to listOf("Tử số", "Mẫu số", "Phân số"),
                     listOf("Perimeter", "Area", "Volume") to listOf("Chu vi", "Diện tích", "Thể tích")
                 )
-                val pair = ttaPairsList[(index - 1) % ttaPairsList.size]
+                val pair = ttaPairs[(index - 1) % ttaPairs.size]
                 val left = pair.first
                 val right = pair.second
+                val matches = left.zip(right).toMap()
+
                 Question(
                     id = id, grade = grade, subject = "tta", difficulty = difficulty, type = "noi",
-                    question = "[$stage Grade $grade] Question $index: Match Math terms with meanings:",
+                    question = "[$stage Grade $grade] Match the Math terms with their meanings (Ex $index):",
                     matchingLeft = left,
                     matchingRight = right,
-                    correctMatches = left.zip(right).toMap(),
+                    correctMatches = matches,
                     explanation = "Math terminology in English."
                 )
             }
