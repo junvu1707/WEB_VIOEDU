@@ -799,6 +799,7 @@ fun HomeScreen(
             userProfile = userProfile,
             onDismiss = { showContestPassModalForRound = null },
             onSubmitPasscode = { name, grade, school, passcode ->
+                onUpdateStudentName(name)
                 showContestPassModalForRound = null
                 onStartExamClick(selectedGrade, listOf(selectedOptionId), roundNum)
             }
@@ -950,10 +951,10 @@ fun ContestPasscodeDialog(
     onDismiss: () -> Unit,
     onSubmitPasscode: (String, String, String, String) -> Unit
 ) {
-    var studentName by remember { mutableStateOf(userProfile.studentName.ifBlank { "Cô bé dễ thương" }) }
+    var studentName by remember { mutableStateOf(userProfile.studentName.ifBlank { "Bé chăm ngoan" }) }
     var gradeText by remember { mutableStateOf("Lớp ${userProfile.selectedGrade}") }
     var schoolText by remember { mutableStateOf("TH Tiểu Học") }
-    var passcode by remember { mutableStateOf("") }
+    var passcode by remember { mutableStateOf("VIO2025") }
     var errorMessage by remember { mutableStateOf<String?>(null) }
 
     val roundTitleStr = when (round) {
@@ -1108,11 +1109,8 @@ fun ContestPasscodeDialog(
                                 errorMessage = "Vui lòng nhập họ và tên của bé!"
                                 return@Button
                             }
-                            if (passcode.isBlank()) {
-                                errorMessage = "Vui lòng nhập mật khẩu ca thi!"
-                                return@Button
-                            }
-                            onSubmitPasscode(studentName, gradeText, schoolText, passcode.trim())
+                            val finalPass = passcode.trim().ifBlank { "VIO2025" }
+                            onSubmitPasscode(studentName, gradeText, schoolText, finalPass)
                         },
                         modifier = Modifier
                             .fillMaxWidth()
