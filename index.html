@@ -1111,7 +1111,11 @@
             document.getElementById('examStageAvatarImg').src = stageAvatarUrl;
 
             // Show Exam Modal
-            document.getElementById('examModal').classList.remove('hidden');
+            const examModal = document.getElementById('examModal');
+            if (examModal) {
+                examModal.classList.remove('hidden');
+                examModal.style.display = 'flex';
+            }
             document.getElementById('examTitle').innerText = `Lớp ${currentGrade} • ${getRoundName(roundNum)}`;
             const subjName = (selectedExamOption === 'ta') ? 'Môn: Tiếng Anh' : 'Môn: Kết hợp';
             document.getElementById('examSubjectBadge').innerText = subjName;
@@ -1463,7 +1467,11 @@
         function exitExam() {
             if (confirm("Bé có chắc chắn muốn thoát bài thi không?")) {
                 if (examTimerInterval) clearInterval(examTimerInterval);
-                document.getElementById('examModal').classList.add('hidden');
+                const examModal = document.getElementById('examModal');
+                if (examModal) {
+                    examModal.classList.add('hidden');
+                    examModal.style.display = 'none';
+                }
                 document.body.style.overflow = 'auto';
             }
         }
