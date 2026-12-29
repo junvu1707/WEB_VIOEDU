@@ -1829,7 +1829,11 @@
                 contestModal.style.display = 'none';
             }
 
-            startExam(selectedContestRound);
+            try {
+                startExam(selectedContestRound);
+            } catch (e) {
+                console.error("Start exam error:", e);
+            }
 
             const examModal = document.getElementById('examModal');
             if (examModal) {
