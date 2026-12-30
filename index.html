@@ -695,7 +695,7 @@
                 </div>
                 <div class="flex justify-between pt-6 border-t mt-auto">
                     <button onclick="prevQ()" class="px-6 py-3 bg-slate-200 hover:bg-slate-300 rounded-2xl font-black text-xs sm:text-sm shadow-sm" ${currentQuestionIdx === 0 ? 'disabled style="opacity:0.5"' : ''}>&larr; Câu trước</button>
-                    <button onclick="nextQ()" class="px-6 py-3 bg-amber-500 hover:bg-amber-600 text-white rounded-2xl font-black text-xs sm:text-sm shadow-md">Câu sau &rarr;</button>
+                    <button onclick="nextQ()" class="px-6 py-3 text-white rounded-2xl font-black text-xs sm:text-sm shadow-md hover:brightness-105" style="background: linear-gradient(90deg, #F87171 0%, #FB923C 100%);">Câu sau &rarr;</button>
                 </div>
             `;
             renderExamNavGrid();
