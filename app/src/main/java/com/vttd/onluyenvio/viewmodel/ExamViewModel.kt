@@ -101,7 +101,8 @@ class ExamViewModel(application: Application) : AndroidViewModel(application) {
                 grade = grade,
                 selectedSubjects = selectedSubjects,
                 round = round,
-                questionCount = questionCount
+                questionCount = questionCount,
+                isAdmin = preferencesRepo.userProfile.value.isAdmin
             )
 
             val durationSecs = preferencesRepo.userProfile.value.freeExamDurationMins * 60

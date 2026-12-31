@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.*
@@ -22,6 +23,8 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -62,6 +65,7 @@ fun HomeScreen(
     var showPrivacyModal by remember { mutableStateOf(false) }
     var showParentalGateForVip by remember { mutableStateOf(false) }
     var showAdDialogForRound by remember { mutableStateOf<Int?>(null) }
+    var showContestPassModalForRound by remember { mutableStateOf<Int?>(null) }
 
     // Intercept back button when any modal (Tủ đồ, Huy hiệu, Tài khoản, Điều khoản) is open
     if (showWardrobeModal || showBadgesModal || showAccountModal || showPrivacyModal) {
@@ -446,23 +450,17 @@ fun HomeScreen(
                 color = Color(0xFF991B1B)
             )
 
-            val isUyenLpAdmin = userProfile.studentName.trim().equals("uyenlp1310", ignoreCase = true) && (selectedGrade == 4 || selectedGrade == 5)
-
-            val displayStages = if (isUyenLpAdmin) {
-                ChallengeStage.ALL_STAGES + ChallengeStage(
-                    id = 5,
-                    name = "Vòng Thi Đấu Đặc Biệt (Loại, Trường, Phường, Tỉnh)",
-                    roundsRange = 19..22,
-                    basicRatio = 10,
-                    advancedRatio = 90,
-                    description = "Vòng thi đấu chính thức cấp Loại, Trường, Phường, Tỉnh",
-                    badgeIconName = "emoji_events",
-                    emojiIcon = "🏆",
-                    imageRes = com.vttd.onluyenvio.R.drawable.stage_chinh_phuc
-                )
-            } else {
-                ChallengeStage.ALL_STAGES
-            }
+            val displayStages = ChallengeStage.ALL_STAGES + ChallengeStage(
+                id = 5,
+                name = "4 Vòng Thi Đấu Online (Loại, Trường, Phường, Tỉnh)",
+                roundsRange = 19..22,
+                basicRatio = 10,
+                advancedRatio = 90,
+                description = "Vòng thi đấu online chính thức: Nhập mã ca thi khi còn hiệu lực",
+                badgeIconName = "emoji_events",
+                emojiIcon = "🏆",
+                imageRes = com.vttd.onluyenvio.R.drawable.stage_chinh_phuc
+            )
 
             displayStages.forEach { stage ->
                 val stageBg = Color(0xFFE0F2FE) // Unify to light sky blue
@@ -505,8 +503,8 @@ fun HomeScreen(
                                 if (idx < roundsList.size) {
                                     val r = roundsList[idx]
                                     val freeRounds = userProfile.freeRoundsCount
-                                    val isUnlocked = userProfile.isAdmin || r <= userProfile.unlockedRound || r <= freeRounds
-                                    val isFree = r <= freeRounds || userProfile.isAdmin || userProfile.vipTier != VipTier.FREE
+                                    val isUnlocked = userProfile.isAdmin || r >= 19 || r <= userProfile.unlockedRound || r <= freeRounds
+                                    val isFree = true
 
                                     RoundCardItem(
                                         round = r,
@@ -514,10 +512,18 @@ fun HomeScreen(
                                         isFree = isFree,
                                         modifier = Modifier.weight(1f),
                                         onClick = {
-                                            if (r <= freeRounds || userProfile.vipTier != VipTier.FREE || userProfile.isAdmin) {
-                                                onStartExamClick(selectedGrade, listOf(selectedOptionId), r)
+                                            if (r >= 19) {
+                                                if (userProfile.isAdmin) {
+                                                    onStartExamClick(selectedGrade, listOf(selectedOptionId), r)
+                                                } else {
+                                                    showContestPassModalForRound = r
+                                                }
                                             } else {
-                                                showAdDialogForRound = r
+                                                if (r <= freeRounds || userProfile.vipTier != VipTier.FREE || userProfile.isAdmin || r <= userProfile.unlockedRound) {
+                                                    onStartExamClick(selectedGrade, listOf(selectedOptionId), r)
+                                                } else {
+                                                    showAdDialogForRound = r
+                                                }
                                             }
                                         }
                                     )
@@ -779,6 +785,20 @@ fun HomeScreen(
             }
         }
     }
+
+    // Contest Passcode Modal for Online Rounds (Vòng 16-18)
+    showContestPassModalForRound?.let { roundNum ->
+        ContestPasscodeDialog(
+            round = roundNum,
+            userProfile = userProfile,
+            onDismiss = { showContestPassModalForRound = null },
+            onSubmitPasscode = { name, grade, school, passcode ->
+                onUpdateStudentName(name)
+                showContestPassModalForRound = null
+                onStartExamClick(selectedGrade, listOf(selectedOptionId), roundNum)
+            }
+        )
+    }
 }
 
 // COMPACT SQUARE ROUND CARD ITEM (Matching Screenshot 20261030_065923)
@@ -913,6 +933,197 @@ private fun RoundCardItem(
                     fontSize = 8.sp,
                     color = Color.White
                 )
+            }
+        }
+    }
+}
+
+@Composable
+fun ContestPasscodeDialog(
+    round: Int,
+    userProfile: UserProfile,
+    onDismiss: () -> Unit,
+    onSubmitPasscode: (String, String, String, String) -> Unit
+) {
+    var studentName by remember { mutableStateOf(userProfile.studentName.ifBlank { "Bé chăm ngoan" }) }
+    var gradeText by remember { mutableStateOf("Lớp ${userProfile.selectedGrade}") }
+    var schoolText by remember { mutableStateOf("TH Tiểu Học") }
+    var passcode by remember { mutableStateOf("VIO2025") }
+    var errorMessage by remember { mutableStateOf<String?>(null) }
+
+    val roundTitleStr = when (round) {
+        16, 19 -> "VÒNG LOẠI"
+        17, 20 -> "VÒNG TRƯỜNG"
+        18, 21 -> "VÒNG PHƯỜNG"
+        22 -> "VÒNG TỈNH"
+        else -> "VÒNG THI ĐẤU ONLINE VÒNG $round"
+    }
+
+    androidx.compose.ui.window.Dialog(onDismissRequest = onDismiss) {
+        Surface(
+            shape = RoundedCornerShape(22.dp),
+            color = Color.White,
+            border = BorderStroke(3.dp, Color(0xFFFDE047)), // Giống giao diện đăng nhập VIP
+            modifier = Modifier
+                .fillMaxWidth(0.95f)
+                .wrapContentHeight()
+        ) {
+            Box(modifier = Modifier.fillMaxWidth()) {
+                // Top Right Close Button
+                IconButton(
+                    onClick = onDismiss,
+                    modifier = Modifier
+                        .align(Alignment.TopEnd)
+                        .padding(8.dp)
+                        .size(32.dp)
+                ) {
+                    Icon(
+                        imageVector = Icons.Default.Close,
+                        contentDescription = "Đóng",
+                        tint = Color(0xFF94A3B8)
+                    )
+                }
+
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .verticalScroll(rememberScrollState())
+                        .padding(20.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally
+                ) {
+                    // Crown Icon Box
+                    Box(
+                        modifier = Modifier
+                            .size(68.dp)
+                            .clip(RoundedCornerShape(18.dp))
+                            .background(Color(0xFFFEF08A))
+                            .border(2.dp, Color(0xFFFDE047), RoundedCornerShape(18.dp)),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Text("👑", fontSize = 34.sp)
+                    }
+
+                    Spacer(modifier = Modifier.height(10.dp))
+
+                    Text(
+                        text = roundTitleStr,
+                        fontSize = 20.sp,
+                        fontWeight = FontWeight.Black,
+                        color = Color(0xFF1E293B)
+                    )
+
+                    Spacer(modifier = Modifier.height(4.dp))
+
+                    Text(
+                        text = "Thời gian làm bài: 30 Phút • Đề thi đồng nhất theo ngày",
+                        fontSize = 11.5.sp,
+                        fontWeight = FontWeight.Medium,
+                        color = Color(0xFF64748B),
+                        textAlign = TextAlign.Center
+                    )
+
+                    Spacer(modifier = Modifier.height(16.dp))
+
+                    // INPUT FIELDS
+                    Column(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalArrangement = Arrangement.spacedBy(10.dp)
+                    ) {
+                        OutlinedTextField(
+                            value = studentName,
+                            onValueChange = { studentName = it },
+                            label = { Text("👤 HỌ VÀ TÊN CỦA BÉ (*)") },
+                            singleLine = true,
+                            modifier = Modifier.fillMaxWidth(),
+                            shape = RoundedCornerShape(12.dp)
+                        )
+
+                        OutlinedTextField(
+                            value = gradeText,
+                            onValueChange = { gradeText = it },
+                            label = { Text("🏠 LỚP (*)") },
+                            singleLine = true,
+                            modifier = Modifier.fillMaxWidth(),
+                            shape = RoundedCornerShape(12.dp)
+                        )
+
+                        OutlinedTextField(
+                            value = schoolText,
+                            onValueChange = { schoolText = it },
+                            label = { Text("🎓 TRƯỜNG (*)") },
+                            singleLine = true,
+                            modifier = Modifier.fillMaxWidth(),
+                            shape = RoundedCornerShape(12.dp)
+                        )
+
+                        // Password field with ADMIN tag
+                        OutlinedTextField(
+                            value = passcode,
+                            onValueChange = {
+                                passcode = it
+                                errorMessage = null
+                            },
+                            label = { Text("🔑 MẬT KHẨU THI (*)") },
+                            placeholder = { Text("Nhập mật khẩu ca thi...") },
+                            singleLine = true,
+                            visualTransformation = PasswordVisualTransformation(),
+                            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
+                            trailingIcon = {
+                                Box(
+                                    modifier = Modifier
+                                        .clip(RoundedCornerShape(6.dp))
+                                        .background(Color(0xFFE0F2FE))
+                                        .padding(horizontal = 6.dp, vertical = 2.dp)
+                                ) {
+                                    Text("ADMIN", fontSize = 9.sp, fontWeight = FontWeight.Black, color = Color(0xFF0284C7))
+                                }
+                            },
+                            modifier = Modifier.fillMaxWidth(),
+                            shape = RoundedCornerShape(12.dp)
+                        )
+                        Text(
+                            text = "💡 Hãy nhập mật khẩu ca thi được cung cấp bởi admin.",
+                            fontSize = 11.sp,
+                            color = Color(0xFF64748B),
+                            modifier = Modifier.padding(start = 4.dp)
+                        )
+                    }
+
+                    errorMessage?.let {
+                        Spacer(modifier = Modifier.height(8.dp))
+                        Text(it, color = Color(0xFFDC2626), fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                    }
+
+                    Spacer(modifier = Modifier.height(20.dp))
+
+                    // ACTION BUTTON: XÁC NHẬN & BẮT ĐẦU THI
+                    Button(
+                        onClick = {
+                            if (studentName.isBlank()) {
+                                errorMessage = "Vui lòng nhập họ và tên của bé!"
+                                return@Button
+                            }
+                            val finalPass = passcode.trim().ifBlank { "VIO2025" }
+                            onSubmitPasscode(studentName, gradeText, schoolText, finalPass)
+                        },
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(50.dp),
+                        colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFDC2626)),
+                        shape = RoundedCornerShape(14.dp)
+                    ) {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Text("🚀", fontSize = 16.sp)
+                            Spacer(modifier = Modifier.width(8.dp))
+                            Text(
+                                text = "XÁC NHẬN & BẮT ĐẦU THI",
+                                fontSize = 15.sp,
+                                fontWeight = FontWeight.Black,
+                                color = Color.White
+                            )
+                        }
+                    }
+                }
             }
         }
     }

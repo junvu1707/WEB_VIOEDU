@@ -173,8 +173,12 @@ class PreferencesRepository(context: Context) {
     }
 
     fun purchaseVip(tier: VipTier) {
-        prefs.edit { putString("vip_tier", tier.name) }
-        _userProfile.update { it.copy(vipTier = tier) }
+        val newUnlockedRound = if (tier != VipTier.FREE) 18 else prefs.getInt("unlocked_round", 3)
+        prefs.edit {
+            putString("vip_tier", tier.name)
+            putInt("unlocked_round", newUnlockedRound)
+        }
+        _userProfile.update { it.copy(vipTier = tier, unlockedRound = newUnlockedRound) }
     }
 
     fun selectAvatar(avatarId: String) {
@@ -413,7 +417,9 @@ class PreferencesRepository(context: Context) {
         prefs.edit {
             putString("activated_code", parsed.rawCode)
             putString("parent_email", cleanEmail)
+            putInt("unlocked_round", 18)
         }
+        _userProfile.update { it.copy(unlockedRound = 18) }
 
         sendActivationFormSubmitEmail(
             code = parsed.rawCode,
@@ -423,7 +429,7 @@ class PreferencesRepository(context: Context) {
             accountName = userProfile.value.displayName
         )
 
-        return Pair(true, "Kích hoạt thành công gói ${parsed.tierName}! Cảm ơn phụ huynh!")
+        return Pair(true, "🎉 Chúc mừng bé đã mở khóa 18 thử thách!")
     }
 
     private fun sendActivationFormSubmitEmail(

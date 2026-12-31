@@ -3,6 +3,7 @@ package com.vttd.onluyenvio.ui.components
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -34,6 +35,7 @@ fun LoginActivationModal(
     var activationCode by remember { mutableStateOf("") }
     var parentEmail by remember { mutableStateOf("") }
     var emailPassword by remember { mutableStateOf("") }
+    var rememberLogin by remember { mutableStateOf(true) }
 
     var feedbackMessage by remember { mutableStateOf<String?>(null) }
     var isSuccessFeedback by remember { mutableStateOf(false) }
@@ -78,13 +80,13 @@ fun LoginActivationModal(
                         Spacer(modifier = Modifier.width(10.dp))
                         Column {
                             Text(
-                                text = "Kích Hoạt Tài Khoản VIP",
+                                text = "ĐĂNG NHẬP MÃ KÍCH HOẠT VIP",
                                 fontSize = 18.sp,
                                 fontWeight = FontWeight.Black,
                                 color = Color(0xFF0369A1)
                             )
                             Text(
-                                text = "Đăng ký & Kích hoạt chính thức",
+                                text = "Mở khóa 18 vòng thi • Tự động ghi nhớ lần sau",
                                 fontSize = 11.5.sp,
                                 fontWeight = FontWeight.Bold,
                                 color = Color(0xFF0284C7)
@@ -247,7 +249,26 @@ fun LoginActivationModal(
                     )
                 }
 
-                Spacer(modifier = Modifier.height(16.dp))
+                Spacer(modifier = Modifier.height(10.dp))
+
+                // Checkbox: Ghi nhớ đăng nhập
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Checkbox(
+                        checked = rememberLogin,
+                        onCheckedChange = { rememberLogin = it }
+                    )
+                    Text(
+                        text = "Ghi nhớ đăng nhập (Lần sau tự động vào học)",
+                        fontSize = 12.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = Color(0xFF334155)
+                    )
+                }
+
+                Spacer(modifier = Modifier.height(12.dp))
 
                 // ACTION BUTTON
                 Button(
@@ -286,13 +307,27 @@ fun LoginActivationModal(
                         Icon(Icons.Default.CheckCircle, contentDescription = null, tint = Color.White)
                         Spacer(modifier = Modifier.width(8.dp))
                         Text(
-                            text = "🚀 KÍCH HOẠT TÀI KHOẢN NGAY",
+                            text = "🚀 Đăng Nhập Ngay",
                             fontSize = 14.5.sp,
                             fontWeight = FontWeight.Black,
                             color = Color.White
                         )
                     }
                 }
+
+                Spacer(modifier = Modifier.height(10.dp))
+
+                Text(
+                    text = "Chưa có Mã Kích Hoạt? Đăng ký mua VIP tại đây →",
+                    fontSize = 12.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = Color(0xFF0284C7),
+                    textAlign = TextAlign.Center,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clickable { onDismiss() }
+                        .padding(vertical = 4.dp)
+                )
             }
         }
     }
