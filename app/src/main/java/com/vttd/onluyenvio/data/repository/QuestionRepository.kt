@@ -216,6 +216,7 @@ class QuestionRepository(private val context: Context? = null) {
                         resultList.add(q)
                     }
                     if (resultList.isNotEmpty()) {
+                        saveToInternalStorage(fileName, jsonStr)
                         Log.d("QuestionRepository", "Successfully loaded ${resultList.size} questions from GitHub ($url)")
                         break
                     }
@@ -225,6 +226,15 @@ class QuestionRepository(private val context: Context? = null) {
             }
         }
         return resultList
+    }
+
+    private fun saveToInternalStorage(fileName: String, jsonStr: String) {
+        val ctx = context ?: return
+        try {
+            File(ctx.filesDir, fileName).writeText(jsonStr)
+        } catch (e: Exception) {
+            Log.e("QuestionRepository", "Error caching $fileName to internal storage", e)
+        }
     }
 
     private fun tryFetchFromAssets(ctx: Context, grade: Int, stageCode: String): List<Question> {
