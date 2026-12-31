@@ -347,40 +347,55 @@
         </div>
     </div>
 
-    <div id="loginModal" class="fixed inset-0 hidden overflow-y-auto flex items-center justify-center p-4 z-[999999]" style="background-color: rgba(0, 0, 0, 0.75) !important;">
-        <div class="relative rounded-3xl p-6 sm:p-7 w-full max-w-md shadow-2xl space-y-4 text-center border-4 border-[#B45309] my-auto bg-[#FFFDF0]" style="background-color: #FFFDF0 !important; opacity: 1 !important;">
-            <button onclick="closeLoginModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full border border-amber-300 bg-white text-slate-500 font-bold flex items-center justify-center shadow hover:bg-slate-100 z-10">&times;</button>
-            <h3 class="text-xl font-black uppercase text-[#78350F]">ĐĂNG NHẬP MÃ KÍCH HOẠT VIP</h3>
-            <p class="text-xs font-bold text-slate-600">Nhập thông tin để mở khóa trọn bộ vòng 4 đến 18</p>
-            
+    <div id="loginModal" class="fixed inset-0 hidden overflow-y-auto flex items-center justify-center p-4" style="background-color: rgba(0, 0, 0, 0.75) !important; z-index: 999999 !important;">
+        <div class="relative rounded-3xl p-6 sm:p-7 w-full max-w-md shadow-2xl space-y-4 text-center my-auto" style="background-color: #FFFDF0 !important; border: 4px solid #B45309 !important; opacity: 1 !important;">
+            <button onclick="closeLoginModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-white font-bold flex items-center justify-center shadow z-10" style="border: 1px solid #FCD34D; color: #64748B;">&times;</button>
+            <h3 class="text-xl font-black uppercase" style="color: #78350F;">ĐĂNG NHẬP MÃ KÍCH HOẠT VIP</h3>
+            <p class="text-xs font-bold" style="color: #475569;">Xác thực tài khoản Google và khóa mã VIP theo thiết bị</p>
+
+            <div id="googleAuthBox" class="rounded-2xl p-3 text-left space-y-2" style="background-color: #F0F9FF; border: 2px solid #7DD3FC;">
+                <div class="flex items-center justify-between gap-2">
+                    <div class="text-xs font-bold" style="color: #0C4A6E;">
+                        <div>👤 Tài khoản Google:</div>
+                        <div id="googleAuthEmail" class="font-black" style="color: #0369A1;">Chưa đăng nhập</div>
+                    </div>
+                    <button type="button" id="googleSignInBtn" onclick="handleGoogleLoginClick()" class="px-3 py-2 rounded-xl text-white font-black text-xs shadow flex-shrink-0" style="background-color: #0284C7;">Đăng nhập Google</button>
+                    <button type="button" id="googleSignOutBtn" onclick="handleGoogleLogoutClick()" class="hidden px-3 py-2 rounded-xl font-black text-xs shadow flex-shrink-0" style="background-color: #E2E8F0; color: #334155;">Đăng xuất</button>
+                </div>
+            </div>
+
             <form onsubmit="handleActivationSubmit(event)" class="space-y-3 text-left text-xs font-bold">
                 <div>
-                    <label class="block text-slate-900 mb-1">🔑 Mã kích hoạt (Liên hệ Admin SĐT/Zalo: 0972.170.786):</label>
-                    <input type="text" id="codeIn" placeholder="Nhập mã kích hoạt..." required class="w-full border-2 border-emerald-500 bg-white rounded-xl px-3 py-2.5 uppercase font-bold text-slate-800">
+                    <label class="block mb-1" style="color: #0F172A;">🔑 Mã kích hoạt (Liên hệ Zalo: 0972.170.786):</label>
+                    <input type="text" id="codeIn" placeholder="VD: V14_X7K92_001 hoặc V30_SVIP1_001" required class="w-full bg-white rounded-xl px-3 py-2.5 uppercase font-bold" style="border: 2px solid #10B981; color: #0F172A;">
                 </div>
                 <div>
-                    <label class="block text-slate-900 mb-1">👤 Tên bé (*):</label>
-                    <input type="text" id="studentNameIn" placeholder="Nhập tên của bé..." required class="w-full border-2 border-amber-300 bg-white rounded-xl px-3 py-2.5 font-bold text-slate-800">
+                    <label class="block mb-1" style="color: #0F172A;">👤 Tên bé (*):</label>
+                    <input type="text" id="studentNameIn" placeholder="Nhập tên của bé..." required class="w-full bg-white rounded-xl px-3 py-2.5 font-bold" style="border: 2px solid #FCD34D; color: #0F172A;">
                 </div>
-                <div>
-                    <label class="block text-slate-900 mb-1">📧 Email (*):</label>
-                    <input type="email" id="emailIn" placeholder="Nhập email..." required class="w-full border-2 border-amber-300 bg-white rounded-xl px-3 py-2.5 font-bold text-slate-800">
+                <div class="rounded-xl p-2.5 text-[11px] font-bold" style="background-color: #FEF2F2; border: 1px solid #FCA5A5; color: #991B1B;">
+                    ⚠️ Mỗi mã VIP chỉ được kích hoạt và sử dụng trên <b>1 thiết bị duy nhất</b>. Hệ thống tự động kiểm tra qua Firebase.
                 </div>
-                <div>
-                    <label class="block text-slate-900 mb-1">🔒 Mật khẩu (*):</label>
-                    <input type="password" id="passIn" placeholder="Nhập mật khẩu..." required class="w-full border-2 border-amber-300 bg-white rounded-xl px-3 py-2.5 font-bold text-slate-800">
-                </div>
-                <button type="submit" class="w-full py-3.5 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-black font-black text-xs shadow-lg uppercase tracking-wide">
-                    Đăng Nhập &amp; Mở Khóa
+                <div id="loginFeedback" class="hidden rounded-xl p-2.5 text-xs font-extrabold text-center"></div>
+                <button type="submit" id="activateSubmitBtn" class="w-full py-3.5 rounded-2xl text-white font-black text-xs shadow-lg uppercase tracking-wide" style="background-color: #059669;">
+                    🚀 Kích Hoạt VIP &amp; Mở Khóa
                 </button>
             </form>
 
-            <div class="pt-2 border-t border-amber-200 text-center">
-                <span class="text-xs font-bold text-slate-600">Chưa có mã? </span>
-                <button type="button" onclick="closeLoginModal(); openVipModal();" class="text-xs font-black text-red-600 hover:underline">Ấn đăng ký để mua gói VIP</button>
+            <div id="adminVipPanel" class="hidden rounded-2xl p-3 text-left space-y-2" style="background-color: #FFFBEB; border: 2px solid #F59E0B;">
+                <div class="flex items-center justify-between">
+                    <span class="text-xs font-black" style="color: #78350F;">🛡️ Quản Lý Mã Thiết Bị (Admin)</span>
+                    <button type="button" onclick="loadAdminVipList()" class="px-2.5 py-1 rounded-lg text-white font-black text-[11px]" style="background-color: #D97706;">Tải DS</button>
+                </div>
+                <div id="adminVipList" class="space-y-1.5 max-h-40 overflow-y-auto text-[11px] font-bold" style="color: #334155;"></div>
             </div>
-            
-            <button onclick="closeLoginModal()" class="w-full font-black py-2.5 rounded-2xl bg-slate-200 hover:bg-slate-300 text-slate-800 shadow text-xs">Đóng</button>
+
+            <div class="pt-2 text-center" style="border-top: 1px solid #FDE68A;">
+                <span class="text-xs font-bold" style="color: #475569;">Chưa có mã? </span>
+                <button type="button" onclick="closeLoginModal(); openVipModal();" class="text-xs font-black hover:underline" style="color: #DC2626;">Ấn đăng ký để mua gói VIP</button>
+            </div>
+
+            <button onclick="closeLoginModal()" class="w-full font-black py-2.5 rounded-2xl shadow text-xs" style="background-color: #E2E8F0; color: #1E293B;">Đóng</button>
         </div>
     </div>
 
@@ -429,17 +444,17 @@
                 <div class="w-20 h-20 mx-auto rounded-full bg-white shadow-md overflow-hidden" style="border: 4px solid #F59E0B;">
                     <img id="resAvatar" src="assets/chibi/chibi_f8.webp" class="w-full h-full object-contain">
                 </div>
-                <div id="resBadgeTitle" class="inline-block text-white font-black text-xs px-4 py-1.5 rounded-full shadow" style="background-color: #DC2626;">BẢNG VÀNG SIÊU TRẠNG NHÍ</div>
+                <div id="resBadgeTitle" class="inline-block text-white font-black text-xs px-4 py-1.5 rounded-full shadow" style="background-color: #DC2626;">BẢNG XẾP HẠNG VIO</div>
                 <div id="resSubCode" class="text-xs font-bold" style="color: #475569;">Khối Lớp 4 • Mã Bộ Đề: Vòng Thi</div>
-                <h2 id="resEncourageTitle" class="text-2xl font-black" style="color: #BE123C;">Bé cố gắng lên nhé</h2>
+                <h2 id="resEncourageTitle" class="text-2xl font-black" style="color: #BE123C;">🌱 Mầm Xanh Khám Phá</h2>
                 <p id="resEncourageSub" class="text-xs font-bold" style="color: #475569;">Thí sinh <b id="resStudentNameDisplay">Cô bé dễ thương</b> vừa nộp bài thi.</p>
             </div>
 
             <div class="rounded-2xl p-4 text-center shadow space-y-2" style="background: linear-gradient(90deg, #FCD34D 0%, #FACC15 100%); border: 2px solid #F59E0B; color: #451A03;">
-                <div class="inline-block font-extrabold text-[11px] px-3 py-1 rounded-full" style="background-color: #78350F; color: #FDE68A;">🎓 GIẤY KHEN TRẠNG NGUYÊN NHÍ</div>
+                <div class="inline-block font-extrabold text-[11px] px-3 py-1 rounded-full" style="background-color: #78350F; color: #FDE68A;">🎓 GIẤY KHEN THÀNH TÍCH VIO</div>
                 <div class="font-black text-sm">🎉 Chúc mừng bé <span id="certStudentName">Cô bé dễ thương</span> đã hoàn thành bài thi!</div>
-                <p class="text-[11px] font-bold" style="color: #78350F;">Bé hãy nhấp nút bên dưới để xem và tải Giấy Khen HD có danh hiệu, điểm số và hình đại diện Chibi của bé!</p>
-                <button onclick="alert('Đã tải giấy khen về máy thành công!')" class="font-black text-xs px-5 py-2.5 rounded-xl shadow" style="background-color: #78350F; color: #FEF3C7;">🎓 XEM & TẢI GIẤY KHEN CỦA BÉ (.PNG)</button>
+                <p class="text-[11px] font-bold" style="color: #78350F;">Bé hãy nhấp nút bên dưới để xem và tải Giấy Khen HD có danh hiệu, giải thưởng và hình đại diện Chibi của bé!</p>
+                <button onclick="openCertificateModal()" class="font-black text-xs px-5 py-2.5 rounded-xl shadow" style="background-color: #78350F; color: #FEF3C7;">🎓 XEM &amp; TẢI GIẤY KHEN CỦA BÉ (.PNG)</button>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -476,6 +491,22 @@
             <button onclick="returnHome()" class="w-full py-3.5 rounded-2xl text-white font-black text-sm shadow" style="background-color: #F59E0B;">
                 🏠 VỀ TRANG CHỦ
             </button>
+        </div>
+    </div>
+
+    <!-- CERTIFICATE PREVIEW & DOWNLOAD MODAL -->
+    <div id="certificateModal" class="fixed inset-0 hidden overflow-y-auto flex items-center justify-center p-3 sm:p-6" style="background-color: rgba(15, 23, 42, 0.85) !important; z-index: 99999999 !important;">
+        <div class="relative rounded-3xl p-4 sm:p-6 w-full max-w-4xl shadow-2xl space-y-4 my-auto" style="background-color: #FFFDF0 !important; border: 4px solid #F59E0B !important; opacity: 1 !important;">
+            <div class="flex items-center justify-between">
+                <div class="font-black text-sm sm:text-base" style="color: #78350F;">🎓 GIẤY KHEN VINH DANH VIO</div>
+                <button onclick="closeCertificateModal()" class="w-9 h-9 rounded-full bg-white font-black text-lg flex items-center justify-center shadow" style="border: 2px solid #F59E0B; color: #475569;">&times;</button>
+            </div>
+            <div id="certLoadingText" class="text-center py-10 font-bold text-sm hidden" style="color: #78350F;">⏳ Đang tạo giấy khen cho bé...</div>
+            <img id="certPreviewImg" alt="Giấy khen Vio" class="w-full h-auto rounded-2xl shadow-lg block" style="border: 2px solid #F59E0B;">
+            <div class="flex flex-col sm:flex-row gap-3 justify-center pt-1">
+                <button onclick="downloadCertificatePng()" class="px-6 py-3 rounded-2xl text-white font-black text-sm shadow" style="background-color: #059669;">⬇️ Tải Giấy Khen (.PNG)</button>
+                <button onclick="closeCertificateModal()" class="px-6 py-3 rounded-2xl font-black text-sm shadow" style="background-color: #FDE68A; color: #78350F;">✕ Đóng</button>
+            </div>
         </div>
     </div>
 
@@ -554,6 +585,8 @@
         let freeRounds = 3;
         let isVip = false;
         let studentName = "Cô bé dễ thương";
+        let studentClass = "";
+        let studentSchool = "Trường Tiểu học & THCS";
         let activeAvatarId = "chibi_f8";
         let userStars = 440;
         let selectedExamOption = 'kethop';
@@ -563,10 +596,13 @@
         let examTimeRemaining = 1800;
         let examTimerInterval = null;
         let activeExamRound = 1;
+        let activeExamRoundName = "Thử thách 1";
         let examStartTime = 0;
+        let lastExamResult = null;
+        let lastCertDataUrl = "";
 
         const CHIBI_LIST = [
-            { id: "chibi_f1", name: "Siêu Trạng Nhí", file: "chibi_f1.webp", free: true, price: 0 },
+            { id: "chibi_f1", name: "Thần Đồng Vio", file: "chibi_f1.webp", free: true, price: 0 },
             { id: "chibi_f8", name: "Cô bé dễ thương", file: "chibi_f8.webp", free: true, price: 0 },
             { id: "chibi_m3", name: "Hoàng tử hào hoa", file: "chibi_m3.webp", free: true, price: 0 },
             { id: "chibi_m2", name: "Chú bé dễ thương", file: "chibi_m2.webp", free: true, price: 0 },
@@ -612,11 +648,12 @@
             const container = document.getElementById('stagesContainer');
             if (!container) return;
 
+            const officialAvatar = "/assets/aistudio/pngtree-cute-chibi-elementary-school-girl-cartoon-vector-illustration-holding-bag-in-vector-png-image_19859706_4f9764ce.webp";
             const officialRounds = [
-                { name: "Vòng Loại", file: "chibi_f1.webp" },
-                { name: "Vòng Trường", file: "chibi_f1.webp" },
-                { name: "Vòng Phường", file: "chibi_f1.webp" },
-                { name: "Vòng Tỉnh", file: "chibi_f1.webp" }
+                { name: "Vòng Loại" },
+                { name: "Vòng Trường" },
+                { name: "Vòng Phường" },
+                { name: "Vòng Tỉnh" }
             ];
 
             let officialHtml = `
@@ -630,11 +667,10 @@
                         ${officialRounds.map((off, idx) => `
                             <div class="bg-white border-2 border-emerald-300 rounded-2xl p-3 text-center relative shadow-sm space-y-2">
                                 <span class="top-badge-locked">🔒</span>
-                                <div class="w-16 h-16 mx-auto rounded-full bg-amber-50 border border-amber-300 flex items-center justify-center text-2xl mt-1 overflow-hidden">
-                                    <img src="assets/chibi/${off.file}" class="w-full h-full object-contain p-0.5" onError="this.src='https://api.iconify.design/emojione-v1:cat-face.svg'">
+                                <div class="w-20 h-20 mx-auto rounded-full bg-amber-50 border border-amber-300 flex items-center justify-center text-2xl mt-1 overflow-hidden">
+                                    <img src="${officialAvatar}" class="w-full h-full object-contain p-1" onError="this.src='https://api.iconify.design/emojione-v1:cat-face.svg'">
                                 </div>
-                                <div class="font-extrabold text-xs text-slate-900">${off.name}</div>
-                                <div class="text-[11px] font-bold text-slate-500">Thi Online • 30 phút</div>
+                                <div class="font-extrabold text-sm text-slate-900">${off.name}</div>
                                 <button onclick="openOfficialExamModal('${off.name}', ${200 + idx})" class="btn-kham-pha-orange">Thi Thử &gt;</button>
                             </div>
                         `).join('')}
@@ -668,11 +704,13 @@
             container.innerHTML = officialHtml + stagesHtml;
         }
 
+        let vipTierLabel = 'VIP';
+
         function updateUI() {
             document.getElementById('selectedGradeLabel').innerText = `Lớp ${currentGrade}`;
             document.getElementById('optGradeLabel').innerText = `Lớp ${currentGrade}`;
             document.getElementById('headerGradeTag').innerText = `Lớp ${currentGrade}`;
-            document.getElementById('headerVipTag').innerText = isVip ? 'VIP' : 'Thường';
+            document.getElementById('headerVipTag').innerText = isVip ? vipTierLabel : 'Thường';
             document.getElementById('headerStudentName').innerText = studentName;
             document.getElementById('headerStars').innerText = userStars;
             const activeChibiObj = CHIBI_LIST.find(c => c.id === activeAvatarId) || CHIBI_LIST[1];
@@ -694,7 +732,14 @@
 
         function openVipModal() { document.getElementById('vipModal').classList.remove('hidden'); }
         function closeVipModal() { document.getElementById('vipModal').classList.add('hidden'); }
-        function openLoginModal() { document.getElementById('loginModal').classList.remove('hidden'); }
+        function openLoginModal() {
+            const nameInput = document.getElementById('studentNameIn');
+            if (nameInput && !nameInput.value.trim()) nameInput.value = studentName;
+            const fb = document.getElementById('loginFeedback');
+            if (fb) fb.classList.add('hidden');
+            if (window.vioFirebase) window.vioFirebase.refreshAuthUI();
+            document.getElementById('loginModal').classList.remove('hidden');
+        }
         function closeLoginModal() { document.getElementById('loginModal').classList.add('hidden'); }
         function openAdminModal() {}
         function closeAdminModal() {}
@@ -840,12 +885,20 @@
                 alert("Vui lòng nhập mật khẩu ca thi!");
                 return;
             }
+            const nameIn = document.getElementById('officialStudentName').value.trim();
+            const classIn = document.getElementById('officialClassIn').value.trim();
+            const schoolIn = document.getElementById('officialSchoolIn').value.trim();
+            if (nameIn) studentName = nameIn;
+            if (classIn) studentClass = classIn;
+            if (schoolIn) studentSchool = schoolIn;
+            updateUI();
             closeOfficialExamModal();
             startOfficialExam(pendingOfficialRound, pendingOfficialName);
         }
 
         async function startOfficialExam(roundNum, roundName) {
             activeExamRound = roundNum;
+            activeExamRoundName = roundName;
             examStartTime = Date.now();
             document.body.style.overflow = 'hidden';
             document.getElementById('examModal').classList.remove('hidden');
@@ -876,6 +929,7 @@
 
         async function startExam(roundNum) {
             activeExamRound = roundNum;
+            activeExamRoundName = `Thử thách ${roundNum}`;
             examStartTime = Date.now();
             document.body.style.overflow = 'hidden';
             document.getElementById('examModal').classList.remove('hidden');
@@ -1313,6 +1367,374 @@
             }
         }
 
+        function getVioRank(score, maxScore) {
+            const pct = maxScore > 0 ? (score / maxScore) * 100 : 0;
+            if (pct >= 95) return { name: "Thần Đồng Vio", title: "🏆 Thần Đồng Vio", prize: "Giải Nhất", advice: "Xuất sắc tuyệt đỉnh!", achievement: "Đã đạt thành tích xuất sắc trong Cuộc Thi Ôn Luyện Vio Online" };
+            if (pct >= 85) return { name: "Ngôi Sao Vio", title: "🌟 Ngôi Sao Vio", prize: "Giải Nhì", advice: "Thành tích rất ấn tượng!", achievement: "Đã đạt thành tích nổi bật trong Cuộc Thi Ôn Luyện Vio Online" };
+            if (pct >= 70) return { name: "Chiến Binh Tri Thức Vio", title: "🥇 Chiến Binh Tri Thức Vio", prize: "Giải Ba", advice: "Bé làm bài rất tốt!", achievement: "Đã đạt thành tích tốt trong Cuộc Thi Ôn Luyện Vio Online" };
+            if (pct >= 50) return { name: "Ong Chăm Chỉ Vio", title: "📘 Ong Chăm Chỉ Vio", prize: "Giải Khuyến Khích", advice: "Bé đang tiến bộ rõ rệt!", achievement: "Đã hoàn thành tốt bài thi trong Cuộc Thi Ôn Luyện Vio Online" };
+            return { name: "Mầm Xanh Khám Phá", title: "🌱 Mầm Xanh Khám Phá", prize: "Giải Khuyến Khích", advice: "Bé cố gắng lên nhé!", achievement: "Đã tích cực tham gia Cuộc Thi Ôn Luyện Vio Online" };
+        }
+
+        function formatTodayVN() {
+            const d = new Date();
+            const dd = String(d.getDate()).padStart(2, '0');
+            const mm = String(d.getMonth() + 1).padStart(2, '0');
+            return `${dd}/${mm}/${d.getFullYear()}`;
+        }
+
+        function loadImageSafe(src) {
+            return new Promise(resolve => {
+                if (!src) return resolve(null);
+                const img = new Image();
+                if (/^https?:\/\//i.test(src) && !src.startsWith(window.location.origin)) {
+                    img.crossOrigin = 'anonymous';
+                }
+                img.onload = () => resolve(img);
+                img.onerror = () => resolve(null);
+                img.src = src;
+            });
+        }
+
+        function drawStarShape(ctx, cx, cy, spikes, outerR, innerR, fill, stroke) {
+            ctx.beginPath();
+            for (let i = 0; i < spikes * 2; i++) {
+                const r = i % 2 === 0 ? outerR : innerR;
+                const angle = (Math.PI * i) / spikes - Math.PI / 2;
+                const x = cx + Math.cos(angle) * r;
+                const y = cy + Math.sin(angle) * r;
+                if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+            }
+            ctx.closePath();
+            if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+            if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = 2; ctx.stroke(); }
+        }
+
+        function drawScallopedCircle(ctx, cx, cy, r, lobes, fill, stroke) {
+            ctx.beginPath();
+            const steps = lobes * 12;
+            for (let i = 0; i <= steps; i++) {
+                const a = (i / steps) * Math.PI * 2;
+                const rad = r + Math.sin(a * lobes) * (r * 0.045);
+                const x = cx + Math.cos(a) * rad;
+                const y = cy + Math.sin(a) * rad;
+                if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+            }
+            ctx.closePath();
+            ctx.fillStyle = fill;
+            ctx.fill();
+            ctx.strokeStyle = stroke;
+            ctx.lineWidth = 4;
+            ctx.stroke();
+        }
+
+        function drawCertificateFrame(ctx, W, H) {
+            const bg = ctx.createRadialGradient(W / 2, H / 2, 120, W / 2, H / 2, W * 0.65);
+            bg.addColorStop(0, '#FFFDF7');
+            bg.addColorStop(1, '#FDF6E3');
+            ctx.fillStyle = bg;
+            ctx.fillRect(0, 0, W, H);
+
+            ctx.strokeStyle = '#C99635';
+            ctx.lineWidth = 6;
+            ctx.strokeRect(24, 24, W - 48, H - 48);
+
+            ctx.strokeStyle = '#E2B857';
+            ctx.lineWidth = 3;
+            ctx.strokeRect(38, 38, W - 76, H - 76);
+
+            ctx.strokeStyle = '#D4A23E';
+            ctx.lineWidth = 1.5;
+            ctx.strokeRect(48, 48, W - 96, H - 96);
+
+            [[36, 36], [W - 36, 36], [36, H - 36], [W - 36, H - 36]].forEach(([x, y]) => {
+                ctx.beginPath();
+                ctx.arc(x, y, 22, 0, Math.PI * 2);
+                ctx.fillStyle = '#F7D26A';
+                ctx.fill();
+                ctx.strokeStyle = '#B88322';
+                ctx.lineWidth = 3;
+                ctx.stroke();
+                drawStarShape(ctx, x, y, 5, 13, 6, '#FFF7CC', '#B88322');
+            });
+
+            const dots = [
+                [90, 210, '#F59E0B'], [115, 290, '#EF4444'], [85, 360, '#10B981'],
+                [1305, 200, '#F59E0B'], [1320, 480, '#EC4899'], [1295, 620, '#3B82F6'],
+                [110, 760, '#F59E0B'], [1290, 790, '#10B981']
+            ];
+            dots.forEach(([x, y, c]) => {
+                ctx.beginPath();
+                ctx.arc(x, y, 6, 0, Math.PI * 2);
+                ctx.fillStyle = c;
+                ctx.fill();
+            });
+            drawStarShape(ctx, 1300, 195, 5, 14, 6, '#FCD34D', '#B45309');
+            drawStarShape(ctx, 100, 815, 5, 13, 6, '#FCD34D', '#B45309');
+        }
+
+        function drawCertificateRibbon(ctx, cx, cy, w, h, text) {
+            const left = cx - w / 2;
+            const right = cx + w / 2;
+            const top = cy - h / 2;
+            const bottom = cy + h / 2;
+            const notch = 24;
+
+            ctx.beginPath();
+            ctx.moveTo(left, top);
+            ctx.lineTo(right, top);
+            ctx.lineTo(right - notch, cy);
+            ctx.lineTo(right, bottom);
+            ctx.lineTo(left, bottom);
+            ctx.lineTo(left + notch, cy);
+            ctx.closePath();
+
+            const grad = ctx.createLinearGradient(left, top, left, bottom);
+            grad.addColorStop(0, '#FCE38A');
+            grad.addColorStop(0.5, '#F5C451');
+            grad.addColorStop(1, '#E8AD36');
+            ctx.fillStyle = grad;
+            ctx.fill();
+            ctx.strokeStyle = '#C28624';
+            ctx.lineWidth = 3;
+            ctx.stroke();
+
+            ctx.strokeStyle = '#FFF3C4';
+            ctx.lineWidth = 1.5;
+            ctx.strokeRect(left + 32, top + 7, w - 64, h - 14);
+
+            ctx.fillStyle = '#B91C1C';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            let fontSize = 36;
+            ctx.font = `900 ${fontSize}px Georgia, "Times New Roman", serif`;
+            while (ctx.measureText(text).width > w - 90 && fontSize > 22) {
+                fontSize -= 2;
+                ctx.font = `900 ${fontSize}px Georgia, "Times New Roman", serif`;
+            }
+            ctx.fillText(text, cx, cy + 2);
+        }
+
+        function drawAwardMedallion(ctx, cx, cy) {
+            ctx.fillStyle = '#E0A832';
+            ctx.strokeStyle = '#B88322';
+            ctx.lineWidth = 2.5;
+            [[-28, -58, -10], [28, 58, 10]].forEach(([x1, x2, x3]) => {
+                ctx.beginPath();
+                ctx.moveTo(cx + x1 * 0.4, cy + 45);
+                ctx.lineTo(cx + x2, cy + 135);
+                ctx.lineTo(cx + x1, cy + 115);
+                ctx.lineTo(cx + x3, cy + 135);
+                ctx.lineTo(cx, cy + 55);
+                ctx.closePath();
+                ctx.fill();
+                ctx.stroke();
+            });
+
+            drawScallopedCircle(ctx, cx, cy, 68, 18, '#F6CE65', '#C28624');
+            ctx.beginPath();
+            ctx.arc(cx, cy, 55, 0, Math.PI * 2);
+            ctx.strokeStyle = '#B88322';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+
+            [-22, 0, 22].forEach((dx, i) => {
+                drawStarShape(ctx, cx + dx, cy - (i === 1 ? 24 : 20), 5, i === 1 ? 10 : 8, i === 1 ? 4.5 : 3.5, '#FFF7CC', '#B45309');
+            });
+
+            ctx.fillStyle = '#78350F';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.font = '800 13px sans-serif';
+            ctx.fillText('ÔN LUYỆN VIO', cx, cy + 6);
+            ctx.font = '700 12px sans-serif';
+            ctx.fillText('2026 - 2027', cx, cy + 24);
+        }
+
+        async function renderCertificateCanvas(data) {
+            const W = 1400, H = 990;
+            const canvas = document.createElement('canvas');
+            canvas.width = W;
+            canvas.height = H;
+            const ctx = canvas.getContext('2d');
+
+            drawCertificateFrame(ctx, W, H);
+            const avatarImg = await loadImageSafe(data.avatarSrc);
+
+            // Top-left emblem & organizer
+            ctx.beginPath();
+            ctx.arc(128, 122, 46, 0, Math.PI * 2);
+            ctx.fillStyle = '#FFFDF5';
+            ctx.fill();
+            ctx.strokeStyle = '#D9A438';
+            ctx.lineWidth = 4;
+            ctx.stroke();
+            if (avatarImg) {
+                ctx.save();
+                ctx.beginPath();
+                ctx.arc(128, 122, 40, 0, Math.PI * 2);
+                ctx.clip();
+                ctx.drawImage(avatarImg, 88, 82, 80, 80);
+                ctx.restore();
+            } else {
+                drawStarShape(ctx, 128, 122, 5, 24, 11, '#F59E0B', '#B45309');
+            }
+
+            ctx.textAlign = 'left';
+            ctx.textBaseline = 'alphabetic';
+            ctx.fillStyle = '#0F294A';
+            ctx.font = '900 24px Georgia, "Times New Roman", serif';
+            ctx.fillText('BAN TỔ CHỨC CUỘC THI VIO', 192, 114);
+            ctx.fillStyle = '#334155';
+            ctx.font = '600 21px Georgia, "Times New Roman", serif';
+            ctx.fillText('Nền Tảng Ôn Luyện Vio Online', 192, 144);
+
+            // Top-right national header
+            ctx.textAlign = 'center';
+            ctx.fillStyle = '#0F294A';
+            ctx.font = '900 24px Georgia, "Times New Roman", serif';
+            ctx.fillText('CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM', 1055, 112);
+            ctx.font = '700 22px Georgia, "Times New Roman", serif';
+            ctx.fillText('Độc lập – Tự do – Hạnh phúc', 1055, 144);
+            ctx.strokeStyle = '#0F294A';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(955, 156);
+            ctx.lineTo(1155, 156);
+            ctx.stroke();
+
+            // Main Title: strictly "VINH DANH"
+            ctx.fillStyle = '#B91C1C';
+            ctx.font = '900 66px Georgia, "Times New Roman", serif';
+            ctx.fillText('VINH DANH', W / 2, 246);
+
+            // Gold diamond divider
+            ctx.strokeStyle = '#D4A23E';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(510, 272);
+            ctx.lineTo(684, 272);
+            ctx.moveTo(716, 272);
+            ctx.lineTo(890, 272);
+            ctx.stroke();
+            ctx.fillStyle = '#D4A23E';
+            ctx.beginPath();
+            ctx.moveTo(700, 262);
+            ctx.lineTo(710, 272);
+            ctx.lineTo(700, 282);
+            ctx.lineTo(690, 272);
+            ctx.closePath();
+            ctx.fill();
+
+            const classText = /^lớp/i.test(data.studentClass) ? data.studentClass : `Lớp: ${data.studentClass}`;
+            const schoolText = /^trường/i.test(data.studentSchool) ? data.studentSchool : `Trường: ${data.studentSchool}`;
+            ctx.fillStyle = '#0F294A';
+            ctx.font = 'italic 900 50px Georgia, "Times New Roman", serif';
+            ctx.fillText(`Em: ${data.studentName}`, 620, 344);
+
+            ctx.fillStyle = '#1E293B';
+            ctx.font = '700 26px Georgia, "Times New Roman", serif';
+            ctx.fillText(`${classText}  •  ${schoolText}`, 620, 396);
+
+            // Right scalloped portrait frame with Chibi avatar
+            const px = 1175, py = 390, pr = 112;
+            drawScallopedCircle(ctx, px, py, pr, 20, '#F6CE65', '#C28624');
+            ctx.beginPath();
+            ctx.arc(px, py, pr - 16, 0, Math.PI * 2);
+            ctx.fillStyle = '#FFFDF5';
+            ctx.fill();
+            ctx.strokeStyle = '#D9A438';
+            ctx.lineWidth = 3;
+            ctx.stroke();
+            if (avatarImg) {
+                ctx.save();
+                ctx.beginPath();
+                ctx.arc(px, py, pr - 20, 0, Math.PI * 2);
+                ctx.clip();
+                ctx.drawImage(avatarImg, px - (pr - 20), py - (pr - 20), (pr - 20) * 2, (pr - 20) * 2);
+                ctx.restore();
+            }
+
+            // Golden ribbon with Vio title & prize (NO score numbers)
+            const ribbonText = `${data.rank.name.toUpperCase()} • ${data.rank.prize.toUpperCase()}`;
+            drawCertificateRibbon(ctx, 620, 496, 800, 78, ribbonText);
+
+            // Praise & Achievement lines
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'alphabetic';
+            ctx.fillStyle = '#0F294A';
+            ctx.font = '900 28px Georgia, "Times New Roman", serif';
+            ctx.fillText(data.rank.advice, W / 2, 582);
+
+            ctx.fillStyle = '#0F6E57';
+            ctx.font = '800 30px Georgia, "Times New Roman", serif';
+            ctx.fillText(data.rank.achievement, W / 2, 634);
+
+            ctx.fillStyle = '#1E293B';
+            ctx.font = '700 25px Georgia, "Times New Roman", serif';
+            ctx.fillText(`${data.roundName} • Năm học 2026 - 2027`, W / 2, 678);
+
+            // Bottom-left metadata
+            ctx.textAlign = 'left';
+            ctx.fillStyle = '#1E293B';
+            ctx.font = '600 22px Georgia, "Times New Roman", serif';
+            ctx.fillText('Vào sổ vinh danh số: 2026/VIO', 92, 770);
+            ctx.fillText(`Ngày ${data.dateStr}`, 92, 804);
+
+            // Bottom-center gold award seal
+            drawAwardMedallion(ctx, W / 2, 795);
+
+            // Bottom-right organizer (NO signature, NO stamp)
+            ctx.textAlign = 'center';
+            ctx.fillStyle = '#1E293B';
+            ctx.font = '600 22px Georgia, "Times New Roman", serif';
+            ctx.fillText(`Ngày ${data.dateStr}`, 1105, 770);
+            ctx.fillStyle = '#0F294A';
+            ctx.font = '900 24px Georgia, "Times New Roman", serif';
+            ctx.fillText('TM. BAN TỔ CHỨC ÔN LUYỆN VIO', 1105, 808);
+
+            return canvas.toDataURL('image/png');
+        }
+
+        async function openCertificateModal() {
+            const modal = document.getElementById('certificateModal');
+            const imgEl = document.getElementById('certPreviewImg');
+            const loadEl = document.getElementById('certLoadingText');
+            modal.classList.remove('hidden');
+            loadEl.classList.remove('hidden');
+            imgEl.classList.add('hidden');
+
+            const data = lastExamResult || {
+                rank: getVioRank(0, 300),
+                roundName: activeExamRoundName || `Thử thách ${activeExamRound}`,
+                studentName,
+                studentClass: studentClass || `Lớp ${currentGrade}`,
+                studentSchool: studentSchool || 'Trường Tiểu học & THCS',
+                avatarSrc: document.getElementById('avatarImageDisplay').src,
+                dateStr: formatTodayVN()
+            };
+
+            lastCertDataUrl = await renderCertificateCanvas(data);
+            imgEl.src = lastCertDataUrl;
+            loadEl.classList.add('hidden');
+            imgEl.classList.remove('hidden');
+        }
+
+        function closeCertificateModal() {
+            document.getElementById('certificateModal').classList.add('hidden');
+        }
+
+        function downloadCertificatePng() {
+            if (!lastCertDataUrl) return;
+            const safeName = (studentName || 'HocSinh').replace(/[^a-zA-Z0-9À-ỹ]+/g, '_');
+            const link = document.createElement('a');
+            link.href = lastCertDataUrl;
+            link.download = `GiayKhen_Vio_${safeName}.png`;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+
         function submitExam() {
             stopExamTimer();
             let correct = 0;
@@ -1320,6 +1742,7 @@
                 if (isQuestionCorrect(q, userExamAnswers[idx])) correct++;
             });
             let score = correct * 10;
+            let maxScore = currentQuestions.length * 10;
             let stars = correct * 10;
             userStars += stars;
 
@@ -1328,28 +1751,32 @@
             let secs = timeElapsedSecs % 60;
             let timeStr = `${mins} phút ${secs} giây`;
 
-            let badgeTitle = "BẢNG VÀNG SIÊU TRẠNG NHÍ";
-            let encourage = "Bé cố gắng lên nhé";
-            if (score >= 250) {
-                badgeTitle = "BẢNG VÀNG TRẠNG NGUYÊN XUẤT SẮC";
-                encourage = "Bé xuất sắc quá!";
-            } else if (score >= 180) {
-                badgeTitle = "BẢNG VÀNG HỌC SINH GIỎI";
-                encourage = "Bé làm bài rất tốt!";
-            }
+            const rank = getVioRank(score, maxScore);
+            const avatarSrc = document.getElementById('avatarImageDisplay').src;
 
-            document.getElementById('resBadgeTitle').innerText = badgeTitle;
+            lastExamResult = {
+                rank,
+                roundName: activeExamRoundName || `Thử thách ${activeExamRound}`,
+                studentName,
+                studentClass: studentClass || `Lớp ${currentGrade}`,
+                studentSchool: studentSchool || 'Trường Tiểu học & THCS',
+                avatarSrc,
+                dateStr: formatTodayVN()
+            };
+            lastCertDataUrl = "";
+
+            document.getElementById('resBadgeTitle').innerText = "BẢNG XẾP HẠNG VIO";
             document.getElementById('resSubCode').innerText = `Khối Lớp ${currentGrade} • Mã Bộ Đề: ${activeExamRound}`;
-            document.getElementById('resEncourageTitle').innerText = encourage;
+            document.getElementById('resEncourageTitle').innerText = `${rank.title} (${rank.prize})`;
             document.getElementById('resStudentNameDisplay').innerText = studentName;
             document.getElementById('certStudentName').innerText = studentName;
             document.getElementById('resScoreVal').innerText = score;
-            document.getElementById('resMaxScore').innerText = currentQuestions.length * 10;
+            document.getElementById('resMaxScore').innerText = maxScore;
             document.getElementById('resStarsVal').innerText = `+${stars} ⭐`;
             document.getElementById('resTimeVal').innerText = timeStr;
             document.getElementById('resCorrectVal').innerText = `${correct} / ${currentQuestions.length} câu`;
-            document.getElementById('resAdviceTitle').innerText = encourage;
-            document.getElementById('resAvatar').src = document.getElementById('avatarImageDisplay').src;
+            document.getElementById('resAdviceTitle').innerText = rank.advice;
+            document.getElementById('resAvatar').src = avatarSrc;
 
             exitExam();
             document.body.style.overflow = 'hidden';
@@ -1357,6 +1784,7 @@
         }
 
         function returnHome() {
+            closeCertificateModal();
             document.getElementById('resultModal').classList.add('hidden');
             document.body.style.overflow = 'auto';
             updateUI();
@@ -1401,18 +1829,397 @@
             renderQuestion();
         }
 
-        function handleActivationSubmit(e) {
-            e.preventDefault();
-            const nameVal = document.getElementById('studentNameIn').value.trim();
-            if (nameVal) {
-                studentName = nameVal;
-            }
-            isVip = true;
-            updateUI();
-            renderStagesSection();
-            closeLoginModal();
-            alert("Đăng nhập kích hoạt thành công! Đã mở khóa trọn bộ vòng thi.");
+        function setLoginFeedback(msg, isOk) {
+            const fb = document.getElementById('loginFeedback');
+            if (!fb) return;
+            fb.innerText = msg;
+            fb.style.backgroundColor = isOk ? '#DCFCE7' : '#FEE2E2';
+            fb.style.color = isOk ? '#166534' : '#991B1B';
+            fb.style.border = isOk ? '1px solid #86EFAC' : '1px solid #FCA5A5';
+            fb.classList.remove('hidden');
         }
+
+        function applyVipState(active, tierLabel, gradeVal, nameVal) {
+            isVip = !!active;
+            vipTierLabel = tierLabel || 'VIP';
+            if (nameVal) studentName = nameVal;
+            if (gradeVal >= 1 && gradeVal <= 9) currentGrade = gradeVal;
+            renderGradePills();
+            renderStagesSection();
+            updateUI();
+        }
+
+        async function handleGoogleLoginClick() {
+            if (!window.vioFirebase) {
+                setLoginFeedback('Đang khởi tạo kết nối Firebase, vui lòng thử lại sau 1 giây.', false);
+                return;
+            }
+            const res = await window.vioFirebase.signInGoogle();
+            if (!res.success) setLoginFeedback(res.message, false);
+            else setLoginFeedback('Đã đăng nhập Google! Hãy nhập mã VIP để kích hoạt trên thiết bị này.', true);
+        }
+
+        async function handleGoogleLogoutClick() {
+            if (!window.vioFirebase) return;
+            await window.vioFirebase.signOutGoogle();
+            applyVipState(false, 'VIP');
+            setLoginFeedback('Đã đăng xuất tài khoản Google.', true);
+        }
+
+        async function handleActivationSubmit(e) {
+            e.preventDefault();
+            if (!window.vioFirebase) {
+                setLoginFeedback('Đang kết nối Firebase, vui lòng thử lại sau giây lát.', false);
+                return;
+            }
+            const codeVal = document.getElementById('codeIn').value.trim();
+            const nameVal = document.getElementById('studentNameIn').value.trim();
+            const btn = document.getElementById('activateSubmitBtn');
+            btn.disabled = true;
+            btn.innerText = '⏳ Đang xác thực thiết bị trên Firebase...';
+
+            try {
+                const res = await window.vioFirebase.activateVipCode(codeVal, nameVal);
+                setLoginFeedback(res.message, res.success);
+                if (res.success && res.parsed) {
+                    applyVipState(true, res.parsed.tierLabel, res.parsed.targetGrade, nameVal || studentName);
+                    setTimeout(() => closeLoginModal(), 1200);
+                }
+            } catch (err) {
+                setLoginFeedback('Có lỗi kết nối khi xác thực mã VIP. Vui lòng thử lại.', false);
+            } finally {
+                btn.disabled = false;
+                btn.innerText = '🚀 Kích Hoạt VIP & Mở Khóa';
+            }
+        }
+
+        async function loadAdminVipList() {
+            if (!window.vioFirebase) return;
+            const listEl = document.getElementById('adminVipList');
+            listEl.innerHTML = '<div>⏳ Đang tải danh sách...</div>';
+            try {
+                const items = await window.vioFirebase.adminListActivations();
+                if (!items.length) {
+                    listEl.innerHTML = '<div>Chưa có mã nào được kích hoạt.</div>';
+                    return;
+                }
+                listEl.innerHTML = items.map(item => `
+                    <div class="p-2 rounded-xl bg-white flex items-center justify-between gap-2" style="border: 1px solid #FDE68A;">
+                        <div class="truncate">
+                            <div class="font-black" style="color: #78350F;">${escapeHtml(item.code)} (${escapeHtml(item.status)})</div>
+                            <div class="text-[10px]" style="color: #475569;">${escapeHtml(item.studentName)} • ${escapeHtml(item.deviceName)}</div>
+                        </div>
+                        <button type="button" onclick="handleAdminReleaseCode('${escapeHtml(item.code)}')" class="px-2 py-1 rounded-lg text-white font-black text-[10px] flex-shrink-0" style="background-color: #DC2626;">Gỡ máy</button>
+                    </div>
+                `).join('');
+            } catch {
+                listEl.innerHTML = '<div style="color:#DC2626;">Không thể tải danh sách mã.</div>';
+            }
+        }
+
+        async function handleAdminReleaseCode(codeId) {
+            if (!window.vioFirebase) return;
+            try {
+                await window.vioFirebase.adminReleaseDevice(codeId);
+                setLoginFeedback(`Đã gỡ khóa thiết bị cho mã ${codeId}.`, true);
+                loadAdminVipList();
+            } catch {
+                setLoginFeedback('Không thể gỡ khóa mã này.', false);
+            }
+        }
+    </script>
+
+    <script type="module">
+        import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.4.0/firebase-app.js';
+        import { getAuth, GoogleAuthProvider, onAuthStateChanged, signInWithPopup, signOut } from 'https://www.gstatic.com/firebasejs/11.4.0/firebase-auth.js';
+        import {
+            getFirestore,
+            collection,
+            deleteDoc,
+            doc,
+            getDoc,
+            getDocFromServer,
+            getDocs,
+            limit,
+            query,
+            serverTimestamp,
+            setDoc,
+            updateDoc
+        } from 'https://www.gstatic.com/firebasejs/11.4.0/firebase-firestore.js';
+
+        const ADMIN_EMAIL = 'junvu1707@gmail.com';
+        const VIP_CODE_PATTERN = /^V([123])([0-9])_([A-Z0-9]{5})_([0-9]{3,7})$/;
+        const DEVICE_ID_KEY = 'vioedu_device_id';
+        const VIP_SESSION_KEY = 'vioedu_vip_session';
+
+        const OperationType = {
+            CREATE: 'create',
+            UPDATE: 'update',
+            DELETE: 'delete',
+            LIST: 'list',
+            GET: 'get',
+            WRITE: 'write'
+        };
+
+        let auth = null;
+        let db = null;
+        const googleProvider = new GoogleAuthProvider();
+
+        function handleFirestoreError(error, operationType, path) {
+            const errInfo = {
+                error: error instanceof Error ? error.message : String(error),
+                authInfo: {
+                    userId: auth?.currentUser?.uid,
+                    email: auth?.currentUser?.email,
+                    emailVerified: auth?.currentUser?.emailVerified,
+                    isAnonymous: auth?.currentUser?.isAnonymous,
+                    tenantId: auth?.currentUser?.tenantId,
+                    providerInfo: auth?.currentUser?.providerData?.map(p => ({
+                        providerId: p.providerId,
+                        email: p.email
+                    })) || []
+                },
+                operationType,
+                path
+            };
+            console.error('Firestore Error: ', JSON.stringify(errInfo));
+            throw new Error(JSON.stringify(errInfo));
+        }
+
+        function parseVipCode(rawCode) {
+            const code = String(rawCode || '').trim().toUpperCase();
+            const match = VIP_CODE_PATTERN.exec(code);
+            if (!match) return null;
+            const pkg = match[1];
+            const gradeDigit = parseInt(match[2], 10);
+            const vipTier = pkg === '3' ? 'SIEU_VIP' : pkg === '2' ? 'VIP_LEVEL_2' : 'VIP_LEVEL_1';
+            const tierLabel = pkg === '3' ? 'SIÊU VIP' : pkg === '2' ? 'VIP 2' : 'VIP 1';
+            return {
+                code,
+                vipTier,
+                tierLabel,
+                targetGrade: gradeDigit >= 1 && gradeDigit <= 9 ? gradeDigit : 4
+            };
+        }
+
+        function getOrCreateDeviceId() {
+            const existing = localStorage.getItem(DEVICE_ID_KEY);
+            if (existing && /^[a-zA-Z0-9_-]{8,128}$/.test(existing)) return existing;
+            const rand = (typeof crypto !== 'undefined' && crypto.randomUUID)
+                ? crypto.randomUUID().replace(/-/g, '')
+                : `${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 12)}`;
+            const id = `dev_${rand}`.slice(0, 64);
+            localStorage.setItem(DEVICE_ID_KEY, id);
+            return id;
+        }
+
+        function getDeviceLabel() {
+            const ua = navigator.userAgent || 'Web';
+            const os = /Android/i.test(ua) ? 'Android' : /iPhone|iPad|iPod/i.test(ua) ? 'iOS' : /Windows/i.test(ua) ? 'Windows' : /Mac/i.test(ua) ? 'macOS' : 'Web';
+            const br = /SamsungBrowser/i.test(ua) ? 'Samsung Browser' : /Edg/i.test(ua) ? 'Edge' : /Chrome/i.test(ua) ? 'Chrome' : /Safari/i.test(ua) ? 'Safari' : 'Browser';
+            return `${os} - ${br}`.slice(0, 120);
+        }
+
+        function refreshAuthUI() {
+            const user = auth?.currentUser || null;
+            const emailEl = document.getElementById('googleAuthEmail');
+            const inBtn = document.getElementById('googleSignInBtn');
+            const outBtn = document.getElementById('googleSignOutBtn');
+            const adminPanel = document.getElementById('adminVipPanel');
+            if (!emailEl || !inBtn || !outBtn) return;
+
+            if (user) {
+                emailEl.innerText = user.email || user.displayName || 'Đã đăng nhập';
+                inBtn.classList.add('hidden');
+                outBtn.classList.remove('hidden');
+                if (adminPanel) {
+                    if (user.email === ADMIN_EMAIL && user.emailVerified) adminPanel.classList.remove('hidden');
+                    else adminPanel.classList.add('hidden');
+                }
+            } else {
+                emailEl.innerText = 'Chưa đăng nhập';
+                inBtn.classList.remove('hidden');
+                outBtn.classList.add('hidden');
+                if (adminPanel) adminPanel.classList.add('hidden');
+            }
+        }
+
+        async function verifySavedSession() {
+            const user = auth?.currentUser;
+            const raw = localStorage.getItem(VIP_SESSION_KEY);
+            if (!user || !user.emailVerified || !raw) {
+                window.applyVipState(false, 'VIP');
+                return;
+            }
+            let saved;
+            try { saved = JSON.parse(raw); } catch { localStorage.removeItem(VIP_SESSION_KEY); return; }
+            const parsed = parseVipCode(saved.code);
+            if (!parsed) { localStorage.removeItem(VIP_SESSION_KEY); return; }
+
+            const deviceId = getOrCreateDeviceId();
+            const path = `vip_activations/${parsed.code}`;
+            try {
+                const snap = await getDoc(doc(db, 'vip_activations', parsed.code));
+                if (snap.exists()) {
+                    const data = snap.data();
+                    if (data.status === 'active' && data.deviceId === deviceId && data.ownerUid === user.uid) {
+                        window.applyVipState(true, parsed.tierLabel, data.targetGrade, data.studentName);
+                        return;
+                    }
+                }
+                localStorage.removeItem(VIP_SESSION_KEY);
+                window.applyVipState(false, 'VIP');
+            } catch (error) {
+                try { handleFirestoreError(error, OperationType.GET, path); } catch {}
+                localStorage.removeItem(VIP_SESSION_KEY);
+                window.applyVipState(false, 'VIP');
+            }
+        }
+
+        async function initFirebaseVip() {
+            try {
+                const cfg = await fetch('/firebase-applet-config.json').then(r => r.json());
+                const app = initializeApp(cfg);
+                auth = getAuth(app);
+                db = getFirestore(app, cfg.firestoreDatabaseId);
+
+                try {
+                    await getDocFromServer(doc(db, 'test', 'connection'));
+                } catch (error) {
+                    if (error instanceof Error && error.message.includes('the client is offline')) {
+                        console.error('Please check your Firebase configuration.');
+                    }
+                }
+
+                onAuthStateChanged(auth, () => {
+                    refreshAuthUI();
+                    verifySavedSession();
+                });
+
+                window.vioFirebase = {
+                    refreshAuthUI,
+                    async signInGoogle() {
+                        try {
+                            await signInWithPopup(auth, googleProvider);
+                            refreshAuthUI();
+                            return { success: true };
+                        } catch {
+                            return { success: false, message: 'Không thể đăng nhập Google. Vui lòng cho phép cửa sổ bật lên và thử lại.' };
+                        }
+                    },
+                    async signOutGoogle() {
+                        localStorage.removeItem(VIP_SESSION_KEY);
+                        await signOut(auth);
+                        refreshAuthUI();
+                    },
+                    async activateVipCode(rawCode, rawStudentName) {
+                        const parsed = parseVipCode(rawCode);
+                        if (!parsed) {
+                            return { success: false, message: 'Mã kích hoạt sai định dạng! Mẫu đúng: V14_X7K92_001 hoặc V30_SVIP1_001.' };
+                        }
+                        let user = auth.currentUser;
+                        if (!user) {
+                            try {
+                                const cred = await signInWithPopup(auth, googleProvider);
+                                user = cred.user;
+                                refreshAuthUI();
+                            } catch {
+                                return { success: false, message: 'Vui lòng đăng nhập tài khoản Google trước khi kích hoạt mã VIP.' };
+                            }
+                        }
+                        if (!user.emailVerified) {
+                            return { success: false, message: 'Tài khoản Google chưa xác minh email nên không thể kích hoạt.' };
+                        }
+
+                        const deviceId = getOrCreateDeviceId();
+                        const deviceName = getDeviceLabel();
+                        const studentNameVal = (String(rawStudentName || '').trim() || user.displayName || 'Học sinh Vio').slice(0, 80);
+                        const path = `vip_activations/${parsed.code}`;
+                        const ref = doc(db, 'vip_activations', parsed.code);
+
+                        let snap;
+                        try {
+                            snap = await getDoc(ref);
+                        } catch (error) {
+                            try { handleFirestoreError(error, OperationType.GET, path); } catch {}
+                            return { success: false, message: 'Mã VIP này đã được kích hoạt trên thiết bị/tài khoản khác! Mỗi mã chỉ dùng cho 1 thiết bị.' };
+                        }
+
+                        if (snap.exists()) {
+                            const data = snap.data();
+                            if (data.status !== 'active') {
+                                return { success: false, message: 'Mã VIP này đã bị khóa. Vui lòng liên hệ Admin Zalo 0972.170.786.' };
+                            }
+                            if (data.deviceId !== deviceId) {
+                                return { success: false, message: 'Mã VIP này đã được kích hoạt trên một thiết bị khác! Mỗi mã chỉ dùng cho 1 thiết bị.' };
+                            }
+                            try {
+                                await updateDoc(ref, {
+                                    deviceName,
+                                    studentName: studentNameVal,
+                                    lastSeenAt: serverTimestamp()
+                                });
+                            } catch (error) {
+                                handleFirestoreError(error, OperationType.UPDATE, path);
+                            }
+                        } else {
+                            try {
+                                await setDoc(ref, {
+                                    code: parsed.code,
+                                    ownerUid: user.uid,
+                                    deviceId,
+                                    deviceName,
+                                    studentName: studentNameVal,
+                                    vipTier: parsed.vipTier,
+                                    targetGrade: parsed.targetGrade,
+                                    status: 'active',
+                                    createdAt: serverTimestamp(),
+                                    lastSeenAt: serverTimestamp()
+                                });
+                            } catch (error) {
+                                handleFirestoreError(error, OperationType.CREATE, path);
+                            }
+                        }
+
+                        localStorage.setItem(VIP_SESSION_KEY, JSON.stringify({
+                            code: parsed.code,
+                            vipTier: parsed.vipTier,
+                            tierLabel: parsed.tierLabel,
+                            targetGrade: parsed.targetGrade,
+                            studentName: studentNameVal
+                        }));
+
+                        return {
+                            success: true,
+                            message: `Kích hoạt ${parsed.tierLabel} thành công và đã gắn cố định với thiết bị này!`,
+                            parsed
+                        };
+                    },
+                    async adminListActivations() {
+                        const path = 'vip_activations';
+                        try {
+                            const q = query(collection(db, path), limit(50));
+                            const snap = await getDocs(q);
+                            return snap.docs.map(d => ({ id: d.id, ...d.data() }));
+                        } catch (error) {
+                            handleFirestoreError(error, OperationType.LIST, path);
+                        }
+                    },
+                    async adminReleaseDevice(codeId) {
+                        const path = `vip_activations/${codeId}`;
+                        try {
+                            await deleteDoc(doc(db, 'vip_activations', codeId));
+                        } catch (error) {
+                            handleFirestoreError(error, OperationType.DELETE, path);
+                        }
+                    }
+                };
+            } catch (e) {
+                console.error('Firebase init failed:', e);
+            }
+        }
+
+        initFirebaseVip();
     </script>
 </body>
 </html>

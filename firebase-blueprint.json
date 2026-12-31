@@ -1,0 +1,115 @@
+{
+  "entities": {
+    "VipActivation": {
+      "title": "VipActivation",
+      "description": "Ràng buộc 1 mã kích hoạt VIP với duy nhất 1 thiết bị và 1 tài khoản sở hữu.",
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "string",
+          "description": "Mã kích hoạt VIP viết hoa chuẩn định dạng",
+          "minLength": 13,
+          "maxLength": 17,
+          "pattern": "^V[123][0-9]_[A-Z0-9]{5}_[0-9]{3,7}$"
+        },
+        "ownerUid": {
+          "type": "string",
+          "description": "UID người dùng Firebase sở hữu mã kích hoạt",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "deviceId": {
+          "type": "string",
+          "description": "Mã định danh duy nhất của thiết bị đã kích hoạt",
+          "minLength": 8,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "deviceName": {
+          "type": "string",
+          "description": "Tên mô tả ngắn của thiết bị / trình duyệt",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "studentName": {
+          "type": "string",
+          "description": "Tên hiển thị của học sinh",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "vipTier": {
+          "type": "string",
+          "description": "Hạng gói VIP được giải mã từ mã kích hoạt",
+          "enum": ["VIP_LEVEL_1", "VIP_LEVEL_2", "SIEU_VIP"]
+        },
+        "targetGrade": {
+          "type": "integer",
+          "description": "Khối lớp từ 1 đến 9"
+        },
+        "status": {
+          "type": "string",
+          "description": "Trạng thái hoạt động của mã kích hoạt",
+          "enum": ["active", "revoked"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Thời điểm kích hoạt ban đầu (server timestamp)"
+        },
+        "lastSeenAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Thời điểm xác thực thiết bị gần nhất (server timestamp)"
+        }
+      },
+      "required": [
+        "code",
+        "ownerUid",
+        "deviceId",
+        "deviceName",
+        "studentName",
+        "vipTier",
+        "targetGrade",
+        "status",
+        "createdAt",
+        "lastSeenAt"
+      ]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Danh sách quản trị viên có quyền gỡ khóa hoặc thu hồi mã thiết bị.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "UID quản trị viên",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "role": {
+          "type": "string",
+          "description": "Vai trò quản trị",
+          "enum": ["admin"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Thời điểm cấp quyền (server timestamp)"
+        }
+      },
+      "required": ["uid", "role", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/vip_activations/{codeId}": {
+      "schema": { "$ref": "#/entities/VipActivation" },
+      "description": "Lưu trạng thái ràng buộc 1 mã VIP - 1 thiết bị, dùng chính mã VIP làm document ID để chống kích hoạt trùng."
+    },
+    "/admins/{adminUid}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Bảng phân quyền quản trị viên."
+    }
+  }
+}

@@ -1,0 +1,128 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global Safety Net (Default Deny)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function incoming() { return request.resource.data; }
+    function existing() { return resource.data; }
+    function isSignedIn() { return request.auth != null; }
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+    function isValidVipCode(code) {
+      return code is string && code.size() >= 13 && code.size() <= 17 && code.matches('^V[123][0-9]_[A-Z0-9]{5}_[0-9]{3,7}$');
+    }
+    function isBootstrappedAdmin() {
+      return isVerifiedUser() && request.auth.token.email == 'junvu1707@gmail.com';
+    }
+    function isAdmin() {
+      return isBootstrappedAdmin() || (isVerifiedUser() && exists(/databases/$(database)/documents/admins/$(request.auth.uid)));
+    }
+    function matchesCodeTier(codeId, tier) {
+      return (codeId.matches('^V1.*') && tier == 'VIP_LEVEL_1')
+        || (codeId.matches('^V2.*') && tier == 'VIP_LEVEL_2')
+        || (codeId.matches('^V3.*') && tier == 'SIEU_VIP');
+    }
+
+    function isValidVipActivation(data, codeId) {
+      return data.keys().hasAll([
+          'code', 'ownerUid', 'deviceId', 'deviceName', 'studentName',
+          'vipTier', 'targetGrade', 'status', 'createdAt', 'lastSeenAt'
+        ])
+        && data.keys().hasOnly([
+          'code', 'ownerUid', 'deviceId', 'deviceName', 'studentName',
+          'vipTier', 'targetGrade', 'status', 'createdAt', 'lastSeenAt'
+        ])
+        && isValidVipCode(data.code)
+        && data.code == codeId
+        && isValidId(data.ownerUid)
+        && data.deviceId is string && data.deviceId.size() >= 8 && data.deviceId.size() <= 128 && data.deviceId.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.deviceName is string && data.deviceName.size() >= 1 && data.deviceName.size() <= 120
+        && data.studentName is string && data.studentName.size() >= 1 && data.studentName.size() <= 80
+        && data.vipTier in ['VIP_LEVEL_1', 'VIP_LEVEL_2', 'SIEU_VIP']
+        && matchesCodeTier(codeId, data.vipTier)
+        && data.targetGrade is int && data.targetGrade >= 1 && data.targetGrade <= 9
+        && data.status in ['active', 'revoked']
+        && data.createdAt is timestamp
+        && data.lastSeenAt is timestamp;
+    }
+
+    function isValidAdminUser(data, adminUid) {
+      return data.keys().hasAll(['uid', 'role', 'createdAt'])
+        && data.keys().hasOnly(['uid', 'role', 'createdAt'])
+        && isValidId(data.uid)
+        && data.uid == adminUid
+        && data.role == 'admin'
+        && data.createdAt is timestamp;
+    }
+
+    match /vip_activations/{codeId} {
+      allow get: if isVerifiedUser()
+        && isValidVipCode(codeId)
+        && (resource == null || existing().ownerUid == request.auth.uid || isAdmin());
+
+      allow list: if isVerifiedUser()
+        && (existing().ownerUid == request.auth.uid || isAdmin());
+
+      allow create: if isVerifiedUser()
+        && isValidVipCode(codeId)
+        && isValidVipActivation(incoming(), codeId)
+        && incoming().ownerUid == request.auth.uid
+        && incoming().status == 'active'
+        && incoming().createdAt == request.time
+        && incoming().lastSeenAt == request.time;
+
+      allow update: if isVerifiedUser()
+        && isValidVipCode(codeId)
+        && isValidVipActivation(incoming(), codeId)
+        && incoming().code == existing().code
+        && incoming().ownerUid == existing().ownerUid
+        && incoming().createdAt == existing().createdAt
+        && incoming().lastSeenAt == request.time
+        && (
+          (
+            isAdmin()
+            && incoming().diff(existing()).affectedKeys().hasOnly(['deviceId', 'deviceName', 'studentName', 'status', 'lastSeenAt'])
+          )
+          || (
+            existing().ownerUid == request.auth.uid
+            && existing().status == 'active'
+            && incoming().deviceId == existing().deviceId
+            && incoming().vipTier == existing().vipTier
+            && incoming().targetGrade == existing().targetGrade
+            && incoming().status == 'active'
+            && incoming().diff(existing()).affectedKeys().hasOnly(['deviceName', 'studentName', 'lastSeenAt'])
+          )
+        );
+
+      allow delete: if isVerifiedUser()
+        && isValidVipCode(codeId)
+        && isAdmin();
+    }
+
+    match /admins/{adminUid} {
+      allow get: if isVerifiedUser()
+        && isValidId(adminUid)
+        && (request.auth.uid == adminUid || isBootstrappedAdmin());
+
+      allow list: if isBootstrappedAdmin();
+
+      allow create: if isBootstrappedAdmin()
+        && isValidId(adminUid)
+        && isValidAdminUser(incoming(), adminUid)
+        && incoming().createdAt == request.time;
+
+      allow update: if false;
+
+      allow delete: if isBootstrappedAdmin()
+        && isValidId(adminUid);
+    }
+  }
+}
