@@ -32,12 +32,12 @@ object QuestionBank {
     }
 
     fun normalizeSubject(subj: String): String {
-        return when (subj.lowercase()) {
-            "toan", "t" -> "t"
-            "tv", "v", "ngu_van", "van" -> "v"
-            "ta", "a", "tieng_anh" -> "a"
-            "tta" -> "tta"
-            else -> subj.lowercase()
+        return when (subj.trim().lowercase()) {
+            "toan", "toán", "math", "t" -> "t"
+            "tv", "v", "ngu_van", "van", "tieng_viet", "tiếng việt" -> "v"
+            "ta", "a", "en", "eng", "english", "tieng_anh", "tieng anh", "tiếng anh" -> "a"
+            "tta", "mt", "math_en", "toan_tieng_anh", "toán tiếng anh" -> "tta"
+            else -> subj.trim().lowercase()
         }
     }
 

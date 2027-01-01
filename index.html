@@ -768,7 +768,100 @@
             closeWardrobeModal();
         }
 
+        function normalizeSubjectCode(rawSubj) {
+            const s = String(rawSubj ?? '').trim().toLowerCase();
+            if (['a', 'ta', 'en', 'eng', 'english', 'tieng_anh', 'tieng anh', 'tiếng anh'].includes(s)) return 'a';
+            if (['tta', 'mt', 'math_en', 'toan_tieng_anh', 'toan tieng anh', 'toán tiếng anh'].includes(s)) return 'tta';
+            if (['v', 'tv', 'van', 'ngu_van', 'tieng_viet', 'tieng viet', 'tiếng việt'].includes(s)) return 'v';
+            if (['t', 'toan', 'toán', 'math'].includes(s)) return 't';
+            return s;
+        }
+
+        function isPureEnglishQuestion(q) {
+            return normalizeSubjectCode(q?.subject ?? q?.mon) === 'a';
+        }
+
+        function generateEnglishFallbackQuestions(grade, count = 30) {
+            const bank = [
+                { type: 'tn', question: 'Choose the correct word: She ___ to school every morning.', options: ['go', 'goes', 'going', 'gone'], answer: 'goes' },
+                { type: 'tn', question: 'Choose the opposite of "happy":', options: ['sad', 'tall', 'fast', 'bright'], answer: 'sad' },
+                { type: 'tn', question: 'Which word means "quả táo"?', options: ['banana', 'apple', 'orange', 'grape'], answer: 'apple' },
+                { type: 'tn', question: 'Complete the sentence: They ___ playing football now.', options: ['is', 'am', 'are', 'be'], answer: 'are' },
+                { type: 'tn', question: 'What is the plural form of "child"?', options: ['childs', 'children', 'childrens', 'childes'], answer: 'children' },
+                { type: 'tn', question: 'Choose the correct preposition: The book is ___ the table.', options: ['on', 'at', 'to', 'for'], answer: 'on' },
+                { type: 'tn', question: 'Which animal can fly?', options: ['fish', 'dog', 'bird', 'cat'], answer: 'bird' },
+                { type: 'tn', question: 'Choose the correct answer: ___ is your name?', options: ['What', 'Where', 'When', 'Why'], answer: 'What' },
+                { type: 'tn', question: 'Yesterday, I ___ my grandmother.', options: ['visit', 'visits', 'visited', 'visiting'], answer: 'visited' },
+                { type: 'tn', question: 'Choose the odd one out:', options: ['Monday', 'Tuesday', 'Friday', 'January'], answer: 'January' },
+                { type: 'tn', question: 'He is ___ than his brother.', options: ['tall', 'taller', 'tallest', 'more tall'], answer: 'taller' },
+                { type: 'tn', question: 'How ___ books do you have?', options: ['much', 'many', 'old', 'long'], answer: 'many' },
+                { type: 'tn', question: 'Choose the correct article: I saw ___ elephant at the zoo.', options: ['a', 'an', 'the', 'no article'], answer: 'an' },
+                { type: 'tn', question: 'What color is the sky on a sunny day?', options: ['green', 'blue', 'purple', 'brown'], answer: 'blue' },
+                { type: 'tn', question: 'She ___ English very well.', options: ['speak', 'speaks', 'speaking', 'spoke'], answer: 'speaks' },
+                { type: 'tn', question: 'My father is a ___. He works in a hospital.', options: ['teacher', 'farmer', 'doctor', 'driver'], answer: 'doctor' },
+                { type: 'tn', question: 'Choose the correct question: ___ do you live?', options: ['Who', 'Where', 'What', 'Which'], answer: 'Where' },
+                { type: 'tn', question: 'There ___ two pencils in my bag.', options: ['is', 'am', 'are', 'be'], answer: 'are' },
+                { type: 'tn', question: 'We ___ go to school on Sunday.', options: ["don't", "doesn't", "isn't", "aren't"], answer: "don't" },
+                { type: 'tn', question: 'Choose the past tense of "eat":', options: ['eated', 'ate', 'eaten', 'eating'], answer: 'ate' },
+                { type: 'chon', question: 'Select ALL words that are fruits:', options: ['apple', 'mango', 'banana', 'pencil', 'table'], correctAnswersList: ['apple', 'mango', 'banana'] },
+                { type: 'chon', question: 'Select ALL words that are colors:', options: ['red', 'blue', 'yellow', 'chair', 'book'], correctAnswersList: ['red', 'blue', 'yellow'] },
+                { type: 'chon', question: 'Select ALL school subjects:', options: ['English', 'Music', 'Science', 'Kitchen', 'Garden'], correctAnswersList: ['English', 'Music', 'Science'] },
+                { type: 'dt', question: 'Fill in the missing letter to make the word for "trường học": sch_ol', answer: 'o' },
+                { type: 'dt', question: 'Write the English word for "con mèo":', answer: 'cat' },
+                { type: 'dt', question: 'Complete with "am", "is", or "are": I ___ a student.', answer: 'am' },
+                { type: 'sx', question: 'Arrange the words to make a correct sentence:', sequenceItems: ['school', 'I', 'to', 'go'], correctSequence: ['I', 'go', 'to', 'school'] },
+                { type: 'sx', question: 'Arrange the words to make a correct sentence:', sequenceItems: ['English', 'likes', 'She', 'learning'], correctSequence: ['She', 'likes', 'learning', 'English'] },
+                { type: 'noi', question: 'Match the English words with their Vietnamese meanings:', matchingLeft: ['Teacher', 'Student', 'Library'], matchingRight: ['Giáo viên', 'Học sinh', 'Thư viện'], correctMatches: { Teacher: 'Giáo viên', Student: 'Học sinh', Library: 'Thư viện' } },
+                { type: 'noi', question: 'Match the English words with their opposites:', matchingLeft: ['Big', 'Hot', 'Fast'], matchingRight: ['Small', 'Cold', 'Slow'], correctMatches: { Big: 'Small', Hot: 'Cold', Fast: 'Slow' } }
+            ];
+            return shuffleArray(bank).slice(0, count).map((q, idx) => ({
+                ...q,
+                id: `en_fb_${grade}_${idx + 1}`,
+                grade,
+                subject: 'a',
+                difficulty: 1
+            }));
+        }
+
+        async function buildEnglishExamPool(grade, stageCode, preferHighDiff, targetCount = 30) {
+            const seen = new Set();
+            const collectUnique = (items, dest) => {
+                for (const q of items) {
+                    if (!isPureEnglishQuestion(q)) continue;
+                    const key = String(q.id || q.question || '').trim();
+                    if (!key || seen.has(key)) continue;
+                    seen.add(key);
+                    dest.push(q);
+                }
+            };
+
+            const primaryRaw = await fetchQuestionsWithPriority(grade, stageCode);
+            const primaryEn = primaryRaw.filter(isPureEnglishQuestion);
+            const pool = [];
+
+            if (preferHighDiff) {
+                collectUnique(shuffleArray(primaryEn.filter(q => (q.difficulty || 1) >= 3)), pool);
+            }
+            collectUnique(shuffleArray(primaryEn), pool);
+
+            if (pool.length < targetCount) {
+                const otherStages = ['c1', 'c2', 'c3', 'c4'].filter(s => s !== stageCode);
+                for (const stg of otherStages) {
+                    if (pool.length >= targetCount) break;
+                    const extraRaw = await fetchQuestionsWithPriority(grade, stg);
+                    collectUnique(shuffleArray(extraRaw), pool);
+                }
+            }
+
+            if (pool.length < targetCount) {
+                collectUnique(generateEnglishFallbackQuestions(grade, targetCount), pool);
+            }
+
+            return shuffleArray(pool).slice(0, targetCount);
+        }
+
         function generateFallbackQuestions(grade, round) {
+            if (selectedExamOption === 'ta') return generateEnglishFallbackQuestions(grade, 30);
             const list = [];
             for (let i = 1; i <= 30; i++) {
                 const a = (i * 3) % 15 + 2;
@@ -776,6 +869,7 @@
                 const correctVal = a + b * (i % 2 === 0 ? 2 : 1);
                 list.push({
                     id: i,
+                    subject: 't',
                     question: `Tính giá trị biểu thức: ${a} + ${b} × 2 = ?`,
                     options: [String(correctVal - 2), String(correctVal), String(correctVal + 2), String(correctVal + 4)],
                     answer: 1,
@@ -900,23 +994,30 @@
             activeExamRound = roundNum;
             activeExamRoundName = roundName;
             examStartTime = Date.now();
+            const isEnglishMode = selectedExamOption === 'ta';
             document.body.style.overflow = 'hidden';
             document.getElementById('examModal').classList.remove('hidden');
-            document.getElementById('examTitle').innerText = `Lớp ${currentGrade} • ${roundName}`;
-            document.getElementById('questionContainer').innerHTML = `<div class="text-center py-20 font-bold text-amber-900 text-lg">⏳ Đang tải ngân hàng câu hỏi độ khó cao (${roundName} - Lớp ${currentGrade})...</div>`;
+            document.getElementById('examTitle').innerText = isEnglishMode
+                ? `Lớp ${currentGrade} • Tiếng Anh • ${roundName}`
+                : `Lớp ${currentGrade} • ${roundName}`;
+            document.getElementById('questionContainer').innerHTML = `<div class="text-center py-20 font-bold text-amber-900 text-lg">⏳ Đang tải ngân hàng câu hỏi ${isEnglishMode ? 'Tiếng Anh' : 'độ khó cao'} (${roundName} - Lớp ${currentGrade})...</div>`;
 
             // Stage code mapping: 200->c1, 201->c2, 202->c3, 203->c4
             const stageIndex = roundNum - 200;
             const stageCodes = ['c1', 'c2', 'c3', 'c4'];
             const stageCode = stageCodes[stageIndex] || 'c4';
 
-            const rawData = await fetchQuestionsWithPriority(currentGrade, stageCode);
-            if (rawData.length > 0) {
-                let highDiff = rawData.filter(q => (q.difficulty || 1) >= 3);
-                if (highDiff.length < 10) highDiff = rawData;
-                currentQuestions = shuffleArray(highDiff).slice(0, 30);
+            if (isEnglishMode) {
+                currentQuestions = await buildEnglishExamPool(currentGrade, stageCode, true, 30);
             } else {
-                currentQuestions = generateFallbackQuestions(currentGrade, roundNum);
+                const rawData = await fetchQuestionsWithPriority(currentGrade, stageCode);
+                if (rawData.length > 0) {
+                    let highDiff = rawData.filter(q => (q.difficulty || 1) >= 3);
+                    if (highDiff.length < 10) highDiff = rawData;
+                    currentQuestions = shuffleArray(highDiff).slice(0, 30);
+                } else {
+                    currentQuestions = generateFallbackQuestions(currentGrade, roundNum);
+                }
             }
 
             currentQuestions = prepareQuestions(currentQuestions);
@@ -931,17 +1032,24 @@
             activeExamRound = roundNum;
             activeExamRoundName = `Thử thách ${roundNum}`;
             examStartTime = Date.now();
+            const isEnglishMode = selectedExamOption === 'ta';
             document.body.style.overflow = 'hidden';
             document.getElementById('examModal').classList.remove('hidden');
-            document.getElementById('examTitle').innerText = `Lớp ${currentGrade} • Thử thách ${roundNum}`;
-            document.getElementById('questionContainer').innerHTML = `<div class="text-center py-20 font-bold text-amber-900 text-lg">⏳ Đang tải ngân hàng câu hỏi...</div>`;
+            document.getElementById('examTitle').innerText = isEnglishMode
+                ? `Lớp ${currentGrade} • Tiếng Anh • Thử thách ${roundNum}`
+                : `Lớp ${currentGrade} • Thử thách ${roundNum}`;
+            document.getElementById('questionContainer').innerHTML = `<div class="text-center py-20 font-bold text-amber-900 text-lg">⏳ Đang tải ngân hàng câu hỏi${isEnglishMode ? ' Tiếng Anh' : ''}...</div>`;
 
             const stageCode = roundNum <= 6 ? 'c1' : roundNum <= 12 ? 'c2' : roundNum <= 15 ? 'c3' : 'c4';
-            const rawData = await fetchQuestionsWithPriority(currentGrade, stageCode);
-            if (rawData.length > 0) {
-                currentQuestions = shuffleArray(rawData).slice(0, 30);
+            if (isEnglishMode) {
+                currentQuestions = await buildEnglishExamPool(currentGrade, stageCode, false, 30);
             } else {
-                currentQuestions = generateFallbackQuestions(currentGrade, roundNum);
+                const rawData = await fetchQuestionsWithPriority(currentGrade, stageCode);
+                if (rawData.length > 0) {
+                    currentQuestions = shuffleArray(rawData).slice(0, 30);
+                } else {
+                    currentQuestions = generateFallbackQuestions(currentGrade, roundNum);
+                }
             }
 
             currentQuestions = prepareQuestions(currentQuestions);

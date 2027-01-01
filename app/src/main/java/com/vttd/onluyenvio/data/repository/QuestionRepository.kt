@@ -129,6 +129,14 @@ class QuestionRepository(private val context: Context? = null) {
             questions = tryFetchFromAssets(context, grade, stageCode)
         }
 
+        val isEnglishOnly = selectedSubjects.isNotEmpty() &&
+            selectedSubjects.all { QuestionBank.normalizeSubject(it) == "a" }
+
+        if (isEnglishOnly) {
+            val englishPool = collectPureEnglishQuestions(grade, stageCode, questions, round, questionCount)
+            return@withContext englishPool.shuffled().take(questionCount)
+        }
+
         // 3. Ưu tiên 3: Dự phòng Test trong mã nguồn (QuestionBank) nếu chưa có đề
         val rawPool = if (questions.isNotEmpty()) {
             if (isAdmin) {
@@ -147,6 +155,49 @@ class QuestionRepository(private val context: Context? = null) {
 
         // Lấy ngẫu nhiên đúng số lượng câu hỏi (questionCount) và xáo trộn vị trí
         return@withContext rawPool.shuffled().take(questionCount)
+    }
+
+    private fun collectPureEnglishQuestions(
+        grade: Int,
+        primaryStage: String,
+        primaryLoaded: List<Question>,
+        round: Int,
+        questionCount: Int
+    ): List<Question> {
+        val seen = mutableSetOf<String>()
+        val result = mutableListOf<Question>()
+
+        fun addUnique(items: List<Question>) {
+            for (q in items) {
+                if (QuestionBank.normalizeSubject(q.subject) != "a") continue
+                val key = q.id.ifBlank { q.question }
+                if (seen.add(key)) result.add(q)
+            }
+        }
+
+        val primaryEn = primaryLoaded.filter { QuestionBank.normalizeSubject(it.subject) == "a" }
+        if (round >= 16) {
+            addUnique(primaryEn.filter { it.difficulty >= 3 }.shuffled())
+        }
+        addUnique(primaryEn.shuffled())
+
+        if (result.size < questionCount) {
+            val otherStages = listOf("c1", "c2", "c3", "c4").filter { it != primaryStage }
+            for (stg in otherStages) {
+                if (result.size >= questionCount) break
+                var extra = tryFetchFromGitHub(grade, stg)
+                if (extra.isEmpty() && context != null) extra = tryFetchFromInternalStorage(context, grade, stg)
+                if (extra.isEmpty() && context != null) extra = tryFetchFromAssets(context, grade, stg)
+                addUnique(extra.shuffled())
+            }
+        }
+
+        if (result.size < questionCount) {
+            val fallbackEn = QuestionBank.getQuestionsForGradeAndSubjects(grade, listOf("a"), round, questionCount)
+            addUnique(fallbackEn.shuffled())
+        }
+
+        return result
     }
 
     private fun extractJsonQuestionsArray(jsonStr: String): JSONArray? {
@@ -414,7 +465,10 @@ class QuestionRepository(private val context: Context? = null) {
         }
 
         if (result.size < targetCount) {
-            val remaining = (all - result.toSet()).shuffled()
+            val allowedSubjects = breakdown.keys
+            val remaining = (all - result.toSet())
+                .filter { QuestionBank.normalizeSubject(it.subject) in allowedSubjects }
+                .shuffled()
             result.addAll(remaining.take(targetCount - result.size))
         }
 
